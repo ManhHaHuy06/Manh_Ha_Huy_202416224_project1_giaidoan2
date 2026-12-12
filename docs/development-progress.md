@@ -61,3 +61,10 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 - Approval Basis: Constitution 2.0.0 và Quality Gate
 - Approval Status: Approved under delegated authority for F01 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. CI từ xa và E2E liên feature chưa đủ dependency được theo dõi riêng.
+
+## Phát triển song song F03
+
+- F01 đã tích hợp tại 9d100a4 và hồi quy đạt sau tích hợp.
+- F02 giữ trên nhánh codex/002-membership-staff tại 19a2ba3, chờ chủ dự án quyết định D07.
+- Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. T001–T003 là nhóm Implement tiếp theo.
+- Chưa có migration hoặc mã F03 ở mốc thiết kế. Hồi quy F01 gần nhất: build đạt, Jest 10/10, Vitest 2/2, Edge 10/10. CI GitHub chờ quyền riêng.
