@@ -1,0 +1,6 @@
+# Research — F02
+
+- Reuse F01 normalizer and Argon2id policy. Uniqueness belongs to PostgreSQL, not a check-then-insert. A customer account insert initializes profile and zero wallet within the same transaction, including F01 demo seed.
+- Own Profile/address writes lock the authenticated account. A partial unique index permits one default address, and switching clears the previous value before setting the selected address. Missing default is allowed. Derive ownership from the session and never accept a member ID for self writes.
+- Normal staff lock and creation of an open assignment share an account lock. Store only open coordination assignments keyed by owning domain and reference. F06/F08 must add/remove records with their own state changes in the same database transaction. A DB guard prevents assignment to locked actors and blocks staff lock while assigned. [PostgreSQL row locks](https://www.postgresql.org/docs/17/explicit-locking.html)
+- Record status changes with actor, target, reason and old/new status. F01 trigger revokes sessions on lock. Keep snapshots in the owning order feature. Customer search for cashier returns only stable ID, member code, display name and available points; support roles can also identify by phone, without unrestricted order history.

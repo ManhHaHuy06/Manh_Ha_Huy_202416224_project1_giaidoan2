@@ -2,7 +2,7 @@
 
 Mô hình phân tích, nguồn Business Baseline V1.1; không phải thiết kế kỹ thuật.
 
-Khóa khẩn cấp và hàng đang giao là điểm chặn D07, chưa đặc tả thành luồng triển khai.
+D07-A: MVP chỉ khóa sau khi bàn giao hoặc hoàn tất việc. Xử lý khẩn cấp ngoài ứng dụng, yêu cầu bị từ chối giữ nguyên công việc và hàng đang giao.
 
 ## Truy vết
 - FR-DLV-01 / UC-DLV-01 — Nhận đơn giao: Xem hàng chờ tối thiểu, nhận đơn bằng thao tác độc quyền
@@ -39,7 +39,7 @@ endif
 if (Đủ điều kiện khóa thông thường?) then (Có)
 :Khóa và thu hồi phiên;
 else (Không)
-:Từ chối hoặc làm rõ D07;
+:Từ chối;
 endif
 stop
 @enduml

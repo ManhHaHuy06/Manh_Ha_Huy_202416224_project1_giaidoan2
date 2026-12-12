@@ -2,8 +2,14 @@
 
 **Feature Branch**: codex/002-membership-staff
 **Created**: 2026-12-13
-**Status**: Draft — D07 chờ quyết định
+**Status**: Clarified — D07-A đã được chủ dự án xác nhận
 **Input**: Roadmap F02, Business Baseline V1.1, Constitution 2.0.0 và F01-C01–C10.
+
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: D07 — Khi nhân viên còn ticket hoặc đơn cần xử lý, có khóa khẩn cấp trong ứng dụng không? → A (chủ dự án): MVP chỉ khóa sau khi bàn giao hoặc hoàn tất; xử lý tình huống khẩn cấp ngoài ứng dụng. Từ chối khóa khi còn việc, giữ phân công, trạng thái công việc và lịch sử. Sau khóa hợp lệ, thu hồi toàn bộ phiên và không khôi phục phiên cũ khi mở khóa.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -22,7 +28,7 @@
 
 1. **Given** quản lý CSKH, **When** tra cứu, tạo hoặc sửa tài khoản nhân viên, **Then** chỉ quản lý bốn nhóm được Q97 xác nhận. Username trùng sau chuẩn hóa hoặc vai trò quản lý mới bị từ chối. (AT-STF-01, AT-STF-03, E2E-18)
 2. **Given** nhân viên không còn việc phụ trách, **When** quản lý CSKH khóa thông thường, **Then** trạng thái chuyển khóa, mọi phiên mất hiệu lực, lịch sử còn nguyên. Mở khóa chỉ cho phép xác thực mới. (AT-STF-02)
-3. **Given** vẫn còn đơn hoặc ticket phụ trách, **When** yêu cầu khóa thông thường, **Then** từ chối cho đến khi công việc bàn giao hoặc hoàn tất. Khóa khẩn cấp và xử lý hàng đang giao cần quyết định D07 trước khi triển khai phần liên quan. (UC-STF-02, BR-STF-01)
+3. **Given** vẫn còn đơn hoặc ticket phụ trách, **When** yêu cầu khóa thông thường, **Then** từ chối cho đến khi công việc bàn giao hoặc hoàn tất. Ứng dụng giữ nguyên phân công và không chuyển giao hay giải phóng hàng đang giao. Trường hợp khẩn cấp xử lý ngoài ứng dụng theo D07-A. (UC-STF-02, BR-STF-01)
 
 ### Edge Cases
 
@@ -43,7 +49,7 @@
 | FR-MEM-04 | Tra cứu theo mã, tên hoặc số điện thoại theo vai trò và mục đích. Thu ngân chỉ xác định hội viên. | BR-MEM-01, BR-AUTH-01 | UC-MEM-04 | AT-MEM-04 |
 | FR-MEM-05 | Quản lý khóa/mở hội viên có lý do, thu hồi phiên khi khóa, giữ lịch sử và nghĩa vụ cũ. | BR-MEM-01, BR-AUTH-01 | UC-MEM-05 | AT-MEM-05 |
 | FR-STF-01 | Quản lý tạo/sửa bốn nhóm nhân viên, không tạo quản lý khác. Áp dụng tính duy nhất của định danh và kiểm tra vai trò phía server. | BR-STF-01, BR-AUTH-01 | UC-STF-01 | AT-STF-01 |
-| FR-STF-02 | Quản lý khóa/mở nhân viên, kiểm tra công việc khi khóa thường, thu hồi phiên và bảo toàn lịch sử. Quy trình khóa khẩn cấp chờ D07. | BR-STF-01, BR-AUTH-01 | UC-STF-02 | AT-STF-02 |
+| FR-STF-02 | Quản lý khóa/mở nhân viên, kiểm tra công việc khi khóa thường, thu hồi phiên và bảo toàn lịch sử. Ứng dụng chỉ hỗ trợ khóa sau bàn giao hoặc hoàn tất theo D07-A. | BR-STF-01, BR-AUTH-01 | UC-STF-02 | AT-STF-02 |
 | FR-STF-03 | Quản lý xem danh sách bốn nhóm nhân viên theo quyền. | BR-STF-01 | UC-STF-03 | AT-STF-03 |
 
 NFR-02/03/06/07/09/11/12 áp dụng đối với dữ liệu tài khoản, quyền, đối tượng, truy vết, ngôn ngữ và giao diện. NFR-04 áp dụng tại đăng ký cạnh tranh và thao tác khóa ảnh hưởng phiên. [NFR](../../docs/06-non-functional-requirements.md) · [Ma trận quyền](../../docs/11-permission-matrix.md)
@@ -65,6 +71,6 @@ F01 là nền tảng xác thực, các quyết định F01-C01–C10 tiếp tụ
 
 ## Truy vết và Clarify
 
-D07 là điểm chặn cho quyết định khóa khẩn cấp khi còn đơn/ticket hoặc hàng đang giao. BR-STF-01 và UC-STF-02 chỉ đủ căn cứ cho khóa thông thường. Cần quyết định chủ dự án trước phần bị ảnh hưởng. [Quyết định](../../docs/12-business-decisions.md) · [Quy tắc](../../docs/04-business-rules.md) · [UC/AT](../../docs/08-use-case-specifications.md) · [E2E](../../docs/16-review-and-acceptance.md)
+D07-A đã được chủ dự án xác nhận. F02 thực thi khóa thông thường theo BR-STF-01 và UC-STF-02, kiểm chứng công việc mở bằng fixture cho đến khi F06/F08 có dữ liệu thật. F07 vẫn cần quyết định D11. [Quyết định](../../docs/12-business-decisions.md) · [Quy tắc](../../docs/04-business-rules.md) · [UC/AT](../../docs/08-use-case-specifications.md) · [E2E](../../docs/16-review-and-acceptance.md)
 
 Mô hình liên quan: [truy vết UML](../../docs/uml/traceability.md) · [use case định danh](../../docs/uml/use-case/identity.md) · [mô hình miền định danh](../../docs/uml/domain/identity.md) · [đăng ký](../../docs/uml/activity/membership.md) · [khóa nhân viên](../../docs/uml/activity/staff-lock.md).

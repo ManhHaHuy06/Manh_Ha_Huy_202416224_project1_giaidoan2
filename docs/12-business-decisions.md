@@ -78,7 +78,7 @@ Chỉ phường Hoàng Mai, Hai Bà Trưng, Đống Đa thuộc Hà Nội; phí 
 | D04 | Khách vãng lai mua POS, không gắn hội viên hồi tố; danh mục công khai; không mua online. |
 | D05 | Tồn ghi sổ gồm hàng đang giao đã giữ; chỉ xuất bán khi hoàn thành. Hàng giao lỗi giả định đã trả về trước giải phóng; hàng hỏng điều chỉnh riêng. |
 | D06 | Nhân viên CSKH ACTIVE và AVAILABLE mới nhận; tải gồm IN_PROGRESS, WAITING_CUSTOMER, RESOLVED; bằng tải ưu tiên lâu nhất chưa phân công, rồi mã; hàng chờ FIFO. |
-| D07 | Khóa tài khoản không xóa lịch sử. Nhân viên còn việc phải bàn giao/hoàn tất trước khóa thông thường; quy trình khóa khẩn cấp và xử lý hàng đang giao cần Clarify trước feature staff. |
+| D07 | Khóa tài khoản không xóa lịch sử. D07-A (chủ dự án xác nhận 2026-12-13): MVP chỉ khóa sau bàn giao hoặc hoàn tất việc. Khẩn cấp xử lý ngoài ứng dụng; yêu cầu khóa bị từ chối không đổi công việc hoặc hàng đang giao. |
 | D08 | Tiền VNĐ nguyên, múi giờ Asia/Ho_Chi_Minh; kỳ [start,end). 30 ngày đánh giá tính từ timestamp hoàn thành/đóng, hết hạn tại mốc +30 ngày. |
 | D09 | Khách bị khóa không thực hiện thao tác xác thực mới; đơn cũ và hoàn tiền vẫn xử lý. Ticket RESOLVED không tự đóng kể cả khách bị khóa; hiển thị tồn đọng. |
 | D10 | Mô phỏng thanh toán có thành công/thất bại/thử lại; hoàn tiền có trạng thái lỗi và thử lại an toàn; chưa thu thì không hoàn. |
@@ -89,4 +89,4 @@ Chỉ phường Hoàng Mai, Hai Bà Trưng, Đống Đa thuộc Hà Nội; phí 
 | D15 | Không OTP và xác nhận điểm POS bằng lời nói là giới hạn bảo mật demo; chỉ dữ liệu giả lập. Không tự bổ sung cơ chế xác minh. |
 | D16 | Địa chỉ chọn ba phường Hà Nội và nhập chi tiết; không xác minh địa lý tự động, không GPS; phí cố định 15.000, POS 0. |
 
-Dxx là phương án phân tích được đề xuất để nhất quán hóa, không phải quyết định được người dùng xác nhận từng mục. D07, D11 còn điểm chặn trước implement feature liên quan; các quy ước khác cần rà soát trong Clarify nếu có ảnh hưởng.
+Dxx là phương án phân tích được đề xuất để nhất quán hóa, không phải quyết định được người dùng xác nhận từng mục. D07-A đã được xác nhận. D11 còn điểm chặn trước Implement phần liên quan; các quy ước khác cần rà soát trong Clarify nếu có ảnh hưởng.

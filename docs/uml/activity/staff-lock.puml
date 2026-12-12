@@ -12,7 +12,7 @@ endif
 if (Đủ điều kiện khóa thông thường?) then (Có)
 :Khóa và thu hồi phiên;
 else (Không)
-:Từ chối hoặc làm rõ D07;
+:Từ chối;
 endif
 stop
 @enduml

@@ -16,7 +16,7 @@
 | BR-LOY-01 | 10.000 VNĐ tiền hàng thực trả = 1 điểm, làm tròn xuống; không tính phí; 1 điểm = 100 VNĐ, tối thiểu 100 nếu dùng, tối đa 20% sau khuyến mãi; không hết hạn; giữ khi xác nhận, trừ/cộng khi hoàn thành, giải phóng khi hủy/thất bại cuối; không sửa điểm thủ công. |
 | BR-SUP-01 | Ticket của hội viên, đơn liên quan của mình; chỉ văn bản; một nhân viên phụ trách; tự phân công Least Workload không giới hạn; ACTIVE/AVAILABLE; bằng tải theo D06; hàng chờ nếu không có; quản lý chuyển giao; chỉ khách đóng sau RESOLVED; khách có thể yêu cầu xử lý lại trước đóng. |
 | BR-REV-01 | Chủ đơn COMPLETED hoặc chủ ticket CLOSED được đánh giá riêng từng đối tượng một lần, 1–5 sao, nhận xét tùy chọn, trong 30 ngày; không chỉnh sửa; nội bộ. |
-| BR-STF-01 | Quản lý tạo/sửa/khóa/mở khóa bốn nhóm nhân viên; không tạo quản lý khác; giữ lịch sử; bàn giao/hoàn tất công việc trước khóa thông thường; khóa khẩn cấp cần Clarify D07. |
+| BR-STF-01 | Quản lý tạo/sửa/khóa/mở khóa bốn nhóm nhân viên; không tạo quản lý khác; giữ lịch sử; bàn giao/hoàn tất công việc trước khóa thông thường; khóa khẩn cấp xử lý ngoài ứng dụng theo D07-A. |
 | BR-RPT-01 | Chỉ quản lý; thống kê cơ bản theo từ điển; không chia 0; lọc kỳ và kênh khi phù hợp; tách đánh giá đơn/hỗ trợ. |
 
 ## Công thức và bất biến

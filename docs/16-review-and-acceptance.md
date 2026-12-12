@@ -25,7 +25,7 @@ BD-02 5→6 theo BD-04; BD-15 được Q97 thay thế: quản lý bốn nhóm. C
 | E2E-18 | Quản lý CSKH | Tạo tài khoản hàng hóa rồi tạo quản lý | Cho phép hàng hóa, từ chối quản lý |
 
 ## Cổng phê duyệt
-Tài liệu chưa được kiểm thử bằng code. D07 và D11 cần Clarify trước implement feature liên quan, không phải blocker cho phân tích. Phải bổ sung test dữ liệu biên, lỗi, phân quyền và cạnh tranh trong từng spec. Không tuyên bố nghiệm thu khi chỉ có tài liệu.
+Tài liệu chưa được kiểm thử bằng code. D07-A đã được xác nhận cho F02. D11 cần Clarify trước Implement phần liên quan của F07. Phải bổ sung test dữ liệu biên, lỗi, phân quyền và cạnh tranh trong từng spec. Không tuyên bố nghiệm thu khi chỉ có tài liệu.
 
 ## Kịch bản bổ sung V1.1
 | ID | Given | When | Then |
