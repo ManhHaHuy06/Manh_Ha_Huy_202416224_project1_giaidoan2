@@ -1,9 +1,8 @@
 import { Controller, Get, Module } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { required } from './config';
-import { createDatabase } from './database';
-import { AuthController } from './auth/auth.controller';
-import { AuthService } from './auth/auth.service';
+import { DatabaseModule } from './database.module';
+import { AuthModule } from './auth/auth.module';
+import { InventoryModule } from './inventory/inventory.module';
 
 @Controller('health')
 class HealthController {
@@ -17,10 +16,7 @@ class HealthController {
 }
 
 @Module({
-  controllers: [AuthController, HealthController],
-  providers: [AuthService, {
-    provide: DataSource,
-    useFactory: () => createDatabase(required('DATABASE_URL')).initialize(),
-  }],
+  imports: [DatabaseModule, AuthModule, InventoryModule],
+  controllers: [HealthController],
 })
 export class AppModule {}

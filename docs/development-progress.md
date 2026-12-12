@@ -67,4 +67,4 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 - F01 đã tích hợp tại 9d100a4 và hồi quy đạt sau tích hợp.
 - F02 giữ trên nhánh codex/002-membership-staff tại 19a2ba3, chờ chủ dự án quyết định D07.
 - Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. T001–T003 là nhóm Implement tiếp theo.
-- Chưa có migration hoặc mã F03 ở mốc thiết kế. Hồi quy F01 gần nhất: build đạt, Jest 10/10, Vitest 2/2, Edge 10/10. CI GitHub chờ quyền riêng.
+- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Giao diện và ca trình duyệt F03 chưa commit tại mốc API; đang chạy Compose và hồi quy trước T009. CI GitHub chờ quyền riêng.

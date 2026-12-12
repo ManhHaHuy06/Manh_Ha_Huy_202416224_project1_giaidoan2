@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException, ForbiddenException, BadRequestExcept
 import { randomBytes } from 'node:crypto';
 import { DataSource, EntityManager } from 'typeorm';
 import { verify } from 'argon2';
-import { acceptablePassword, canonicalIdentifier, digest, hashPassword } from './policy';
+import { acceptablePassword, canonicalIdentifier, digest, hashPassword, Role } from './policy';
 import { AccountView, LoginInput, PasswordInput } from './types';
 
 type Account = AccountView & { password_hash: string; status: string; auth_version: number };
@@ -101,6 +101,17 @@ export class AuthService {
     const account = await this.me(token);
     if (account.id !== id) throw new ForbiddenException('Bạn không có quyền truy cập tài khoản này.');
     return account;
+  }
+
+  authorizedTransaction<T>(
+    token: string | undefined, role: Role, action: (manager: EntityManager, actor: string) => Promise<T>,
+  ): Promise<T> {
+    return this.db.transaction(async manager => {
+      await this.accountFor(manager, token, true);
+      const account = await this.accountFor(manager, token);
+      if (account.role !== role) throw new ForbiddenException('Bạn không có quyền thực hiện thao tác.');
+      return action(manager, account.id);
+    });
   }
 
   async activity(token: string | undefined): Promise<void> {

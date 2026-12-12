@@ -2,21 +2,21 @@
 
 ## Phase 1 Setup
 
-- [ ] T001 Reuse the AUTH build, session and PostgreSQL integration environment in compose.yaml and apps/api.
+- [x] T001 Reuse the AUTH build, session and PostgreSQL integration environment in compose.yaml and apps/api.
 
 ## Phase 2 Foundation
 
-- [ ] T002 Create category/product and stock/price history migration in apps/api/src/migrations/inventory.ts, mapped to [all fields](data-model.md#f03-data-model).
+- [x] T002 Create category/product and stock/price history migration in apps/api/src/migrations/inventory.ts, mapped to [all fields](data-model.md#f03-data-model).
 
 ## Phase 3 US1 category, product and price
 
-- [ ] T003 [US1] Implement role/CSRF and category/product/price routes in apps/api/src/inventory and use lock discipline in research.md. [FR-INV-01–03]
+- [x] T003 [US1] Implement role/CSRF and category/product/price routes in apps/api/src/inventory and use lock discipline in research.md. [FR-INV-01–03]
 - [ ] T004 [US1] Implement management forms in apps/web/src/Inventory.tsx. Check validation, pricing history and disallowed state changes in apps/api/test/inventory.test.ts.
 
 ## Phase 4 US2 stock
 
 - [ ] T005 [US2] Implement stock movements, warning and history in apps/api/src/inventory, apps/web/src/Inventory.tsx. [FR-INV-04/05]
-- [ ] T006 [US2] Test PostgreSQL constraints and competing changes in apps/api/test/inventory.test.ts. [E2E-15/27]
+- [x] T006 [US2] Test PostgreSQL constraints and competing changes in apps/api/test/inventory.test.ts. [E2E-15/27]
 
 ## Phase 5 US3 public catalog
 
