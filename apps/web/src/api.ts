@@ -3,18 +3,27 @@ import axios from 'axios';
 export type Account = { id: string; name: string; role: string };
 export type Portal = 'customer' | 'staff';
 const api = axios.create({ baseURL: '/api/auth', timeout: 10000 });
+const crm = axios.create({ baseURL: '/api', timeout: 10000 });
 let proof: Promise<string> | undefined;
 
-async function write<T>(path: string, body?: unknown) {
+async function write<T>(path: string, body?: unknown, method: 'POST'|'PATCH' = 'POST', client = api) {
   proof ??= api.get<{ proof: string }>('/csrf').then(result => result.data.proof);
   try {
-    return (await api.post<T>(path, body, { headers: { 'x-csrf-token': await proof } })).data;
+    return (await client.request<T>({ url: path, method, data: body, headers: { 'x-csrf-token': await proof } })).data;
   } catch (error) {
     if (!axios.isAxiosError(error) || error.response?.status === 403) proof = undefined;
     throw error;
   } finally {
     if (path !== '/activity') proof = undefined;
   }
+}
+
+export async function getCrm<T>(path: string, params?: object, signal?: AbortSignal) {
+  return (await crm.get<T>(path, { params, signal })).data;
+}
+
+export function writeCrm<T>(method: 'POST'|'PATCH', path: string, body: unknown) {
+  return write<T>(path, body, method, crm);
 }
 
 export const auth = {

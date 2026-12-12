@@ -50,7 +50,7 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 ## Mốc Implement F01
 
 - T001–T003 nền tảng và schema tại ba5d20e. T004–T009 AUTH, portal và kiểm thử tại d1ef2b6. T010–T013 triển khai, vận hành và bổ sung Converge tại d3cb715 cùng commit nghiệm thu kế tiếp.
-- T012 đã ghi bằng chứng tại quickstart F01. Không còn thay đổi ngoài phạm vi F01. Tiếp theo tích hợp cục bộ, chạy hồi quy và chuyển F02. D07 phải được chủ dự án quyết định ở Clarify.
+- T012 đã ghi bằng chứng tại quickstart F01. Đã tích hợp, rồi chuyển sang F02 và F03.
 - Local PostgreSQL/Compose dùng volume riêng của dự án và DB kiểm thử riêng. Cấu hình tổng hợp nằm trong .env bị Git ignore. Node 24.24.0 đã giải nén trong TEMP supermarket-node-24.24.0. Bản cổng 8088 dùng stack và volume nghiệm thu riêng.
 
 ## Cổng kỹ thuật F01
@@ -66,5 +66,5 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 
 - F01 đã tích hợp tại 9d100a4 và hồi quy đạt sau tích hợp.
 - F02 giữ trên nhánh codex/002-membership-staff tại 19a2ba3, chờ chủ dự án quyết định D07.
-- Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. T001–T003 là nhóm Implement tiếp theo.
-- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Giao diện và ca trình duyệt F03 chưa commit tại mốc API; đang chạy Compose và hồi quy trước T009. CI GitHub chờ quyền riêng.
+- Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. Implement đã có mã và bằng chứng thực thi. Đang chốt T009.
+- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Mốc API 294e67d. Giao diện và ca trình duyệt chạy đạt trên Chrome Compose 11/11, trong đó 10 ca hồi quy F01. Đang chốt commit UI/E2E; bước kế tiếp Converge, kiểm tra gate và hồi quy main. CI GitHub chờ quyền riêng.
