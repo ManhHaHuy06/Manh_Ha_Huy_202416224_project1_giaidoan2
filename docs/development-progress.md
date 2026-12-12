@@ -5,11 +5,11 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Phạm vi đợt phát triển | F01–F10, dừng trước F11. |
-| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Clarify, đã có phê duyệt cơ chế tự chủ. Đang thực hiện Plan. |
+| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Clarify, đã có phê duyệt cơ chế tự chủ. Plan, Checklist, Tasks và Analyze hoàn tất. Đang triển khai. |
 | Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution ban đầu 1.0.0 tại `5263352`. |
 | Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
 | Còn lại | Tiếp tục Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing/Acceptance cho F01. Sau đó đi theo dependency F02–F10. |
-| Build, migration và kiểm thử | Chưa có ứng dụng, build, migration hay test runtime. Checklist đặc tả F01 15/16, mục còn lại chờ bằng chứng chạy ứng dụng. CI từ xa chưa chạy. |
+| Build, migration và kiểm thử | Chưa có ứng dụng, build, migration hay test runtime. Hai checklist yêu cầu đã được rà. Bằng chứng chạy ứng dụng thuộc T012, hiện đang chờ. CI từ xa chưa chạy. |
 | Quality Gate | F01 chưa đến cổng tích hợp kỹ thuật. F02–F10 chưa bắt đầu. |
 | Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đã được cấp sau Quality Gate. Push và merge GitHub cần quyền riêng. |
 

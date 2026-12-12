@@ -1,0 +1,7 @@
+# F01 data model
+
+- **Account**: UUID, display name, one baseline role, portal discriminator, canonical identifier, Argon2id hash, ACTIVE/LOCKED, integer auth version. Unique portal and canonical identifier. First manager unique at DB boundary. An existing manager is not overwritten by bootstrap. Mobile forms 0 and +84 map to +84 canonical form, usernames compare in lowercase.
+- **Session**: digest of a random opaque token, account FK, auth version, creation, last activity. At 30 minutes idle or eight hours absolute it becomes unusable. Lock and password change increment version transactionally; revocation persists through unlock and restart. Logout deletes only the current session. Account mutations use the account row lock or equivalent conditional write. Authentication compares current account version/status before authorizing.
+- **Login bucket**: scoped digest key, recent failure timestamps, restriction end. Same identifier in both supported representations shares its canonical key. Scoped pair includes client IP; identity bucket prevents resetting failures by changing IP. Unique keys and transaction locks serialize updates. Expired restrictions permit a fresh attempt. Success resets applicable buckets.
+- **Audit record**: actor/account ID when known, operation, success/failure and timestamp. No password, cookie, CSRF proof or raw sensitive credential.
+- **CSRF proof** is a signed transient cookie/header pair, not an account or persisted session.

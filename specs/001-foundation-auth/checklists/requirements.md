@@ -26,7 +26,7 @@
 
 - [x] FR-AUTH-01–03 có AT tương ứng. FND-01–07 có cách kiểm chứng.
 - [x] Bốn user story bao phủ đăng nhập, đăng xuất, đổi mật khẩu và khởi chạy nền tảng.
-- [ ] Kết quả nghiệm thu bằng phần mềm đang chờ các giai đoạn triển khai. Từng success criterion đã có cách kiểm chứng.
+- [x] Từng success criterion có cách kiểm chứng và nhiệm vụ nghiệm thu tương ứng. Kết quả chạy thực tế thuộc Quality Gate (T012).
 - [x] Thiết kế schema, endpoint, cấu trúc thư mục, phiên bản vá và cấu hình triển khai dành cho Plan.
 
 ## Notes
