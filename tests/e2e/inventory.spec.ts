@@ -45,4 +45,10 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await page.getByRole('link', { name:itemName }).click();
   await expect(page.getByRole('heading', { name:'Chi tiết sản phẩm' })).toBeVisible();
   await expect(page.getByText(/Khả dụng: 2/)).toBeVisible();
+  await page.setViewportSize({ width:360,height:800 });
+  await expect(page.getByRole('heading', { name:'Chi tiết sản phẩm' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/ton-kho');
+  await expect(page.getByRole('button', { name:'Thêm danh mục' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

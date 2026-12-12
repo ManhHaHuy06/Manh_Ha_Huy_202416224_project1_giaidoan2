@@ -5,8 +5,8 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Phạm vi đợt phát triển | F01–F10, dừng trước F11. |
-| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Acceptance Verification kỹ thuật. Chuẩn bị tích hợp main cục bộ. |
-| Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution ban đầu 1.0.0 tại `5263352`. |
+| Feature và giai đoạn hiện tại | F01 đã tích hợp main. F03 đạt Acceptance Verification kỹ thuật và đang tích hợp local. F02 chờ D07. |
+| Nhánh và mốc feature | F01 main 9d100a4, F02 codex/002-membership-staff 19a2ba3, F03 codex/003-inventory-catalog với mốc API 294e67d và UI d436c2a. |
 | Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
 | Còn lại | Tích hợp cục bộ F01 và chạy hồi quy, sau đó Specify/Clarify F02. |
 | Build, migration và kiểm thử | Build và typecheck đạt. PostgreSQL 17 migration/seed đạt. Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. CI từ xa chưa chạy. |
@@ -24,7 +24,7 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | --- | --- | --- |
 | F01 | — | Acceptance Verification kỹ thuật đạt. |
 | F02 | F01 | Chờ F01. D07 cần Clarify trước phần liên quan. |
-| F03 | F01 | Chờ F01. |
+| F03 | F01 | Qua cổng kỹ thuật. Chờ hồi quy sau tích hợp local. |
 | F04 | F02, F03 | Chờ hồ sơ, hàng hóa và truy cập. |
 | F05 | F02, F03, F04 | Chờ nền tảng bán hàng. |
 | F06 | F05 | Chờ đơn hàng và thanh toán. |
@@ -33,7 +33,7 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | F09 | F06, F07, F08 | Chờ mua hàng, giao hàng và hỗ trợ. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn dữ liệu báo cáo. |
 
-**E2E-34 đã chạy và đạt trên Edge local và Chrome Compose.** 33 ca còn lại chờ các feature liên quan. E2E-18 và E2E-28 cần F02 để chạy đầy đủ. Những ca bán hàng, giao hàng, hỗ trợ, đánh giá và báo cáo còn lại chờ các feature sở hữu theo danh mục nghiệm thu. Mỗi feature cập nhật mã ca, phụ thuộc thực tế và kết quả sau khi kiểm thử. [Roadmap](15-feature-roadmap.md) · [34 ca E2E](16-review-and-acceptance.md)
+**Đã kiểm chứng E2E-34 (Playwright), E2E-15 (HTTP với fixture giữ hàng) và E2E-27 (HTTP và UI tại ngưỡng).** 31 ca còn lại chờ tích hợp các feature liên quan. E2E-18 và E2E-28 cần F02 để chạy đầy đủ. Những ca bán hàng, giao hàng, hỗ trợ, đánh giá và báo cáo còn lại chờ các feature sở hữu theo danh mục nghiệm thu. Mỗi feature cập nhật mã ca, phụ thuộc thực tế và kết quả sau khi kiểm thử. [Roadmap](15-feature-roadmap.md) · [34 ca E2E](16-review-and-acceptance.md)
 
 ## Tiếp tục
 
@@ -67,4 +67,13 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 - F01 đã tích hợp tại 9d100a4 và hồi quy đạt sau tích hợp.
 - F02 giữ trên nhánh codex/002-membership-staff tại 19a2ba3, chờ chủ dự án quyết định D07.
 - Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. Implement đã có mã và bằng chứng thực thi. Đang chốt T009.
-- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Mốc API 294e67d. Giao diện và ca trình duyệt chạy đạt trên Chrome Compose 11/11, trong đó 10 ca hồi quy F01. Đang chốt commit UI/E2E; bước kế tiếp Converge, kiểm tra gate và hồi quy main. CI GitHub chờ quyền riêng.
+- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Mốc API 294e67d. Giao diện và ca trình duyệt chạy đạt trên Chrome Compose 11/11, trong đó 10 ca hồi quy F01. Mốc UI/E2E d436c2a. Converge T010 đã thêm kiểm tra viewport hẹp và đồng bộ mô tả row lock. Edge Compose 11/11. Bước kế tiếp hồi quy main sau tích hợp. CI GitHub chờ quyền riêng.
+
+## Cổng kỹ thuật F03 và bước tiếp tục
+
+- Approval Authority: Project Owner
+- Approval Mechanism: Delegated Approval
+- Technical Verification: Codex Agent
+- Approval Basis: Constitution 2.0.0 và Quality Gate
+- Approval Status: Approved under delegated authority for F03 local integration.
+- T001–T010 hoàn tất, bằng chứng tại quickstart F03. Kiểm tra main sau fast-forward, rồi chờ D07. Khi chủ dự án trả lời, tiếp tục nhánh F02 tại 19a2ba3, đồng bộ main để lấy F03, đặt feature pointer về specs/002-membership-staff và ghi quyết định vào Clarify trước Plan. Không có thay đổi F02 chưa commit. F04 cần F02 và F03.
