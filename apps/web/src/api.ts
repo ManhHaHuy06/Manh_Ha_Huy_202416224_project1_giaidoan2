@@ -1,0 +1,37 @@
+import axios from 'axios';
+
+export type Account = { id: string; name: string; role: string };
+export type Portal = 'customer' | 'staff';
+const api = axios.create({ baseURL: '/api/auth', timeout: 10000 });
+let proof: Promise<string> | undefined;
+
+async function write<T>(path: string, body?: unknown) {
+  proof ??= api.get<{ proof: string }>('/csrf').then(result => result.data.proof);
+  try {
+    return (await api.post<T>(path, body, { headers: { 'x-csrf-token': await proof } })).data;
+  } catch (error) {
+    if (!axios.isAxiosError(error) || error.response?.status === 403) proof = undefined;
+    throw error;
+  } finally {
+    if (path !== '/activity') proof = undefined;
+  }
+}
+
+export const auth = {
+  login: (portal: Portal, values: { identifier: string; password: string }) => write<Account>('/login', { portal, ...values }),
+  me: async () => (await api.get<Account>('/me')).data,
+  landing: async (role: string) => (await api.get<Account>('/landing/' + encodeURIComponent(role))).data,
+  activity: () => write<void>('/activity'),
+  logout: () => write<void>('/logout'),
+  changePassword: (input: { currentPassword: string; newPassword: string }) => write<void>('/password', input),
+};
+
+export function messageFor(error: unknown) {
+  return axios.isAxiosError<{ message?: string }>(error)
+    ? error.response?.data?.message ?? 'Không kết nối được. Vui lòng thử lại.'
+    : 'Đã xảy ra lỗi. Vui lòng thử lại.';
+}
+
+export function isUnauthenticated(error: unknown) {
+  return axios.isAxiosError(error) && error.response?.status === 401;
+}

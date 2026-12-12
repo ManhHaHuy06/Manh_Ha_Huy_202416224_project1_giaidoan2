@@ -1,0 +1,156 @@
+import { Alert, Button, Form, Input, Spin, Tag } from 'antd';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
+import { Account, auth, isUnauthenticated, messageFor, Portal } from './api';
+
+const destinations: Record<string, string> = {
+  CUSTOMER: 'Mua sắm',
+  SUPPORT_STAFF: 'Chăm sóc khách hàng',
+  SUPPORT_MANAGER: 'Quản lý',
+  DELIVERY_STAFF: 'Giao hàng',
+  CASHIER: 'Bán hàng tại quầy',
+  INVENTORY_STAFF: 'Quản lý hàng hóa',
+};
+
+function portalFor(role: string): Portal { return role === 'CUSTOMER' ? 'customer' : 'staff'; }
+function loginPath(portal: Portal) { return portal === 'customer' ? '/dang-nhap' : '/noi-bo/dang-nhap'; }
+function landingPath(role: string) { return '/khu-vuc/' + role; }
+
+function Login({ portal }: { portal: Portal }) {
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const customer = portal === 'customer';
+
+  async function submit(values: { identifier: string; password: string }) {
+    setBusy(true);
+    setError('');
+    try {
+      const account = await auth.login(portal, values);
+      navigate(landingPath(account.role), { replace: true });
+    } catch (cause) {
+      setError(messageFor(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main className="entry">
+    <aside className="entry-brand" aria-label="Supermarket CRM">
+      <span className="brand-mark" aria-hidden="true">SC</span>
+      <p>Supermarket CRM</p>
+    </aside>
+    <section className="entry-content" aria-labelledby="login-title">
+      <div className="entry-form">
+        <h1 id="login-title">{customer ? 'Đăng nhập hội viên' : 'Đăng nhập nội bộ'}</h1>
+        {error && <Alert type="error" showIcon title={error} />}
+        <Form layout="vertical" onFinish={submit} requiredMark={false}>
+          <Form.Item name="identifier" label={customer ? 'Số điện thoại' : 'Tên đăng nhập'}
+            rules={[{ required: true, message: 'Vui lòng nhập định danh đăng nhập.' }]}>
+            <Input autoComplete="username" inputMode={customer ? 'tel' : 'text'} maxLength={128} size="large" />
+          </Form.Item>
+          <Form.Item name="password" label="Mật khẩu" rules={[{ required: true, message: 'Vui lòng nhập mật khẩu.' }]}>
+            <Input.Password autoComplete="current-password" maxLength={256} size="large" />
+          </Form.Item>
+          <Button type="primary" htmlType="submit" loading={busy} block size="large">Đăng nhập</Button>
+        </Form>
+        <Link to={loginPath(customer ? 'staff' : 'customer')}>
+          {customer ? 'Dành cho nhân viên và quản lý' : 'Dành cho hội viên'}
+        </Link>
+      </div>
+    </section>
+  </main>;
+}
+
+function Landing() {
+  const { role = '' } = useParams<{ role: string }>();
+  const navigate = useNavigate();
+  const [account, setAccount] = useState<Account>();
+  const [error, setError] = useState('');
+  const [changing, setChanging] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const lastActivity = useRef(0);
+  const login = loginPath(portalFor(role));
+
+  useEffect(() => {
+    let active = true;
+    setAccount(undefined);
+    setError('');
+    void auth.landing(role).then(value => { if (active) setAccount(value); })
+      .catch(cause => {
+        if (!active) return;
+        if (isUnauthenticated(cause)) navigate(login, { replace: true });
+        else setError(messageFor(cause));
+      });
+    return () => { active = false; };
+  }, [role, login, navigate]);
+
+  useEffect(() => {
+    if (!account) return;
+    function activity() {
+      const now = Date.now();
+      if (now - lastActivity.current < 15000) return;
+      lastActivity.current = now;
+      void auth.activity().catch(cause => {
+        if (isUnauthenticated(cause)) navigate(login, { replace: true });
+      });
+    }
+    window.addEventListener('pointerdown', activity);
+    window.addEventListener('keydown', activity);
+    return () => {
+      window.removeEventListener('pointerdown', activity);
+      window.removeEventListener('keydown', activity);
+    };
+  }, [account, login, navigate]);
+
+  async function action(run: () => Promise<void>) {
+    setError('');
+    setBusy(true);
+    try {
+      await run();
+      navigate(login, { replace: true });
+    } catch (cause) {
+      if (isUnauthenticated(cause)) navigate(login, { replace: true });
+      else setError(messageFor(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main className="workspace">
+    <header className="workspace-header"><span className="brand-mark" aria-hidden="true">SC</span> Supermarket CRM</header>
+    <section className="workspace-content" aria-labelledby="landing-title">
+      <h1 id="landing-title">{destinations[role] ?? 'Khu vực tài khoản'}</h1>
+      {error && <Alert type="error" showIcon title={error} />}
+      {!account && !error && <Spin aria-label="Đang tải tài khoản" />}
+      {!account && error && <Link to={login}>Về trang đăng nhập</Link>}
+      {account && <>
+        <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
+        <div className="actions">
+          <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
+          <Button type="primary" onClick={() => void action(auth.logout)} loading={busy && !changing}>Đăng xuất</Button>
+        </div>
+        {changing && <Form className="password-form" layout="vertical" requiredMark={false}
+          onFinish={values => action(() => auth.changePassword(values))}>
+          <Form.Item name="currentPassword" label="Mật khẩu hiện tại" rules={[{ required: true }]}>
+            <Input.Password autoComplete="current-password" />
+          </Form.Item>
+          <Form.Item name="newPassword" label="Mật khẩu mới" extra="Sử dụng từ 15 đến 64 ký tự."
+            rules={[{ required: true }]}>
+            <Input.Password autoComplete="new-password" />
+          </Form.Item>
+          <Button htmlType="submit" type="primary" loading={busy}>Lưu mật khẩu</Button>
+        </Form>}
+      </>}
+    </section>
+  </main>;
+}
+
+export function App() {
+  return <Routes>
+    <Route path="/dang-nhap" element={<Login key="customer" portal="customer" />} />
+    <Route path="/noi-bo/dang-nhap" element={<Login key="staff" portal="staff" />} />
+    <Route path="/khu-vuc/:role" element={<Landing />} />
+    <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
+  </Routes>;
+}
