@@ -40,3 +40,30 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Agent local state and credentials
+/.agents/*
+!/.agents/skills/
+
+# Codex local state
+/.codex/
+
+# Credentials
+credentials.json
+auth.json
+*.pfx
+*.p12
+
+# Test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.playwright/
+playwright-report/
+test-results/
+
+# Additional local databases
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
