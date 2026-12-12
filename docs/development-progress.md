@@ -5,12 +5,12 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Phạm vi đợt phát triển | F01–F10, dừng trước F11. |
-| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Clarify, đã có phê duyệt cơ chế tự chủ. Plan, Checklist, Tasks và Analyze hoàn tất. Đang triển khai. |
+| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Acceptance Verification kỹ thuật. Chuẩn bị tích hợp main cục bộ. |
 | Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution ban đầu 1.0.0 tại `5263352`. |
 | Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
-| Còn lại | Tiếp tục Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing/Acceptance cho F01. Sau đó đi theo dependency F02–F10. |
-| Build, migration và kiểm thử | Ứng dụng F01 đang triển khai. Build frontend/backend và migration/seed PostgreSQL 17 local đã chạy. Lần kiểm thử gần nhất: Jest 10/10 (gồm HTTP trên PostgreSQL thật, đồng thời và mở lại backend), Vitest 2/2, Edge local 10/10 và Chrome Compose 10/10. Đang chạy lại Compose với corpus offline sau Converge. Hai checklist yêu cầu đã được rà. Bằng chứng chạy ứng dụng thuộc T012, hiện đang chờ. CI từ xa chưa chạy. |
-| Quality Gate | F01 chưa đến cổng tích hợp kỹ thuật. F02–F10 chưa bắt đầu. |
+| Còn lại | Tích hợp cục bộ F01 và chạy hồi quy, sau đó Specify/Clarify F02. |
+| Build, migration và kiểm thử | Build và typecheck đạt. PostgreSQL 17 migration/seed đạt. Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. CI từ xa chưa chạy. |
+| Quality Gate | F01 đạt cổng tích hợp kỹ thuật theo ủy quyền. F02–F10 chưa bắt đầu. |
 | Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đã được cấp sau Quality Gate. Push và merge GitHub cần quyền riêng. |
 
 ## Quyết định và vấn đề mở
@@ -22,7 +22,7 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 
 | Feature | Phụ thuộc | Trạng thái |
 | --- | --- | --- |
-| F01 | — | Clarify xong. Nghiệm thu runtime AUTH và Foundation đang chờ triển khai. |
+| F01 | — | Acceptance Verification kỹ thuật đạt. |
 | F02 | F01 | Chờ F01. D07 cần Clarify trước phần liên quan. |
 | F03 | F01 | Chờ F01. |
 | F04 | F02, F03 | Chờ hồ sơ, hàng hóa và truy cập. |
@@ -47,11 +47,17 @@ Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc
 - Approval Basis: Constitution 2.0.0 và Quality Gate
 - Quyết định quản trị đã được chủ dự án phê duyệt ngày 2026-12-13. Trạng thái của từng cổng kỹ thuật được ghi khi vượt cổng.
 
-## Nhóm Implement đang thực hiện
+## Mốc Implement F01
 
-- T001–T003: Node 24.24.0, npm install, build hai workspace và migration PostgreSQL 17 đã kiểm chứng. Mốc nền tảng ba5d20e.
-- T004–T009: AUTH API, UI, bootstrap và test thực tế. Lỗi HTTP 403 ban đầu đến từ cách Supertest mở server riêng cho yêu cầu CSRF và yêu cầu ghi. Đã dùng một server lắng nghe cố định và lấy proof trước, ca tích hợp đã đạt. Vitest dùng stub matchMedia cho môi trường jsdom.
-- T010–T011: Compose/Nginx, Playwright, CI và hướng dẫn đã có. Edge local và Chrome Compose đạt 10/10 mỗi lượt, xác minh bootstrap CLI lặp và restart API Compose/PostgreSQL giữ phiên ở cả hai môi trường. CI từ xa chưa chạy.
-- T013 (Converge): nối corpus SHA-1 offline qua mount chỉ đọc, thêm test xác nhận dấu vân tay bị chặn. Unit/integration đã đạt. Đang chờ build lại Docker và chạy bộ Playwright trên một Compose project có volume mới. T012 chờ kết quả cuối trước khi đánh dấu Quality Gate.
-- Local PostgreSQL đang chạy với volume của dự án và DB kiểm thử riêng. Cấu hình tổng hợp nằm trong .env bị Git ignore. Node 24.24.0 được giải nén ngoài repo ở TEMP supermarket-node-24.24.0. Đọc npm scripts và Compose để tiếp tục, không in bí mật.
-- T012, tích hợp main, F02–F10 còn chờ. Chưa chạy CI từ xa hoặc xác nhận Quality Gate. Sau commit nhóm triển khai này, tiếp tục từ T012 và T013, không lặp lại Specify/Clarify.
+- T001–T003 nền tảng và schema tại ba5d20e. T004–T009 AUTH, portal và kiểm thử tại d1ef2b6. T010–T013 triển khai, vận hành và bổ sung Converge tại d3cb715 cùng commit nghiệm thu kế tiếp.
+- T012 đã ghi bằng chứng tại quickstart F01. Không còn thay đổi ngoài phạm vi F01. Tiếp theo tích hợp cục bộ, chạy hồi quy và chuyển F02. D07 phải được chủ dự án quyết định ở Clarify.
+- Local PostgreSQL/Compose dùng volume riêng của dự án và DB kiểm thử riêng. Cấu hình tổng hợp nằm trong .env bị Git ignore. Node 24.24.0 đã giải nén trong TEMP supermarket-node-24.24.0. Bản cổng 8088 dùng stack và volume nghiệm thu riêng.
+
+## Cổng kỹ thuật F01
+
+- Approval Authority: Project Owner
+- Approval Mechanism: Delegated Approval
+- Technical Verification: Codex Agent
+- Approval Basis: Constitution 2.0.0 và Quality Gate
+- Approval Status: Approved under delegated authority for F01 local integration.
+- Nghiệm thu cuối thuộc chủ dự án. CI từ xa và E2E liên feature chưa đủ dependency được theo dõi riêng.
