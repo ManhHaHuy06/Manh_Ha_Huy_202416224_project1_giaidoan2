@@ -1,0 +1,62 @@
+name: supermarket-crm
+x-api: &api
+  image: supermarket-crm-api:local
+  build:
+    context: .
+    dockerfile: deploy/api.Dockerfile
+  environment:
+    DATABASE_URL: postgresql://${POSTGRES_USER:-crm}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-crm}
+    SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
+    APP_ORIGIN: ${DEPLOY_ORIGIN:-http://127.0.0.1:8087}
+    API_HOST: 0.0.0.0
+    API_PORT: 3210
+    TRUST_PROXY: linklocal,uniquelocal
+    ENABLE_DEMO_SEED: ${ENABLE_DEMO_SEED:-false}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    PASSWORD_BLOCKLIST_FILE: /run/crm/password-blocklist.sha1
+    ENABLE_SWAGGER: ${ENABLE_SWAGGER:-false}
+  volumes:
+    - ${PASSWORD_BLOCKLIST_HOST_FILE:-./deploy/password-blocklist.sha1}:/run/crm/password-blocklist.sha1:ro
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-crm}
+      POSTGRES_DB: ${POSTGRES_DB:-crm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55437}:5432"
+    volumes:
+      - crm-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crm} -d ${POSTGRES_DB:-crm}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  migrate:
+    <<: *api
+    command: ["node", "apps/api/dist/migrate.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3210/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DEPLOY_PORT:-8087}:80"
+volumes:
+  crm-db:

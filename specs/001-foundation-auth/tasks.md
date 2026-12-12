@@ -31,8 +31,12 @@
 
 ## Final Phase: Converge, testing and acceptance
 
-- [ ] T012 Compare implementation and evidence against spec, resolve gaps and record real outcomes and waiting cross-feature E2E in specs/001-foundation-auth/acceptance.md and docs/development-progress.md.
+- [ ] T012 Compare implementation and evidence against spec, resolve gaps and record real outcomes and waiting cross-feature E2E in docs/development-progress.md and specs/001-foundation-auth/quickstart.md.
 
 ## Dependencies & Execution Order
 
 T001 → T002/T003 → US1 → US2/US3 → US4 → T012. API authorization and UI work can be reviewed separately against the same contract. Verify each story with real PostgreSQL where applicable. Bootstrap and deployment may be tested independently once the data model is in place. The first demonstrable slice is US1 with seeded accounts. Runtime evidence remains pending until tests actually run.
+
+## Phase 8: Convergence
+
+- [ ] T013 Wire the offline SHA-1 deny corpus into Compose and verify configured-corpus rejection independently of the built-in common-password set in apps/api/test/policy.test.ts per F01-C05 and SC-03 (partial).

@@ -1,0 +1,46 @@
+name: CRM checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: crm_test
+          POSTGRES_USER: crm
+          POSTGRES_PASSWORD: ci-synthetic-postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U crm -d crm_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://crm:ci-synthetic-postgres@127.0.0.1:5432/crm_test
+      DATABASE_URL: postgresql://crm:ci-synthetic-postgres@127.0.0.1:5432/crm_test
+      APP_ORIGIN: http://127.0.0.1:5173
+      SESSION_SECRET: ci-only-ephemeral-not-deployment-secret
+      ENABLE_DEMO_SEED: 'true'
+      DEMO_PASSWORD: ci-only-synthetic-credential-for-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance
+        run: |
+          npm run migrate
+          npm run seed
+          npm run start --workspace @crm/api &
+          npm run dev:web &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:5173/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:5173/api/health
+          npm run test:e2e

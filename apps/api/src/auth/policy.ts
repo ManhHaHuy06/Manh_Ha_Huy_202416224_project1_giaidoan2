@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { hash, argon2id } from 'argon2';
 
 export const roles = [
@@ -31,15 +32,20 @@ const common = new Set([
   'iloveyouiloveyou', 'adminadminadmin', 'changemechangeme',
 ]);
 let compromised: Set<string> | undefined;
+let loadedCorpus: string | undefined;
 
 export function acceptablePassword(password: string): boolean {
   const length = [...password].length;
   if (length < 15 || length > 64 || common.has(password.toLowerCase())) return false;
-  if (!compromised) {
-    const path = process.env.PASSWORD_BLOCKLIST_FILE;
-    compromised = new Set(path ? readFileSync(path, 'utf8').split(/\r?\n/)
+  const path = process.env.PASSWORD_BLOCKLIST_FILE;
+  if (!compromised || loadedCorpus !== path) {
+    const source = path && (existsSync(path) ? path : resolve('../../', path));
+    const hashes = source ? readFileSync(source, 'utf8').split(/\r?\n/)
       .map(line => line.split(':', 1)[0].trim().toUpperCase())
-      .filter(line => /^[A-F0-9]{40}$/.test(line)) : []);
+      .filter(line => /^[A-F0-9]{40}$/.test(line)) : [];
+    if (source && !hashes.length) throw new Error('The configured offline password corpus is empty.');
+    compromised = new Set(hashes);
+    loadedCorpus = path;
   }
   return !compromised.has(createHash('sha1').update(password).digest('hex').toUpperCase());
 }

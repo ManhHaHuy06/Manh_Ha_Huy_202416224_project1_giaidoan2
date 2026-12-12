@@ -148,3 +148,20 @@ it('serializes concurrent failures against the same canonical identity', async (
   expect(attempts.map(item => item.status).sort()).toEqual([401, 401, 401, 401, 401, 429]);
   expect((await login(agent(), 'cashier.demo')).status).toBe(429);
 });
+
+it('retains active sessions and demo data after reopening the backend', async () => {
+  const response = await login(agent(), 'manager.demo');
+  expect(response.status).toBe(200);
+  const cookies = response.get('set-cookie') as unknown as string[];
+  const session = cookies.find(value => value.startsWith('crm_session='))!.split(';')[0];
+  const accountId = response.body.id;
+
+  await app.close();
+  await db.destroy();
+  app = await createApp();
+  await app.listen(0, '127.0.0.1');
+  db = app.get(DataSource);
+
+  const current = await agent().get('/api/auth/me').set('Cookie', session).expect(200);
+  expect(current.body).toEqual({ id: accountId, name: 'Quản lý demo', role: 'SUPPORT_MANAGER' });
+});
