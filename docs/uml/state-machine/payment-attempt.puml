@@ -1,0 +1,10 @@
+@startuml
+title Trạng thái — payment-attempt
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> PENDING
+PENDING --> SUCCEEDED : kết quả thành công
+PENDING --> FAILED : kết quả thất bại
+SUCCEEDED --> [*]
+FAILED --> [*]
+@enduml

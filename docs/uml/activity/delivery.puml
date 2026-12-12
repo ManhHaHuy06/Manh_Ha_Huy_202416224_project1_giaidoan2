@@ -1,0 +1,29 @@
+@startuml
+title Vận chuyển và COD
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Nhân viên chọn đơn chờ giao;
+if (Nhận độc quyền thành công?) then (Có)
+:ASSIGNED;
+if (Trả đơn trước bắt đầu?) then (Có)
+:Ghi lý do, bỏ phụ trách, về hàng chờ;
+else (Không)
+:Bắt đầu giao, tăng số lần;
+if (Giao thành công và đã trả đủ?) then (Có)
+:COD xác nhận thu đủ nếu áp dụng;
+:COMPLETED và quyết toán một lần;
+else (Không)
+:Ghi lý do giao thất bại;
+if (Lần thứ nhất?) then (Có)
+:Về hàng chờ, giữ tài nguyên;
+else (Lần hai)
+:DELIVERY_FAILED, giải phóng, hoàn khoản đã thu;
+endif
+endif
+endif
+else (Không)
+:Từ chối nhận;
+endif
+stop
+@enduml

@@ -1,0 +1,2 @@
+# Đầu vào Constitution (chưa phải constitution)
+Thiết lập specification first, truy vết, phân quyền server và sở hữu, toàn vẹn tiền/tồn/điểm/lượt, snapshot, chống lặp và cạnh tranh, kiểm thử ngoại lệ, kiến trúc mô-đun đơn giản, tiếng Việt responsive, dữ liệu demo, bảo mật, không mở rộng phạm vi. Đọc docs/12 và AGENTS.md; ưu tiên C mới nhất. Quy định cổng duyệt spec/plan/tasks/test; D07/D11 phải Clarify trước triển khai. Chưa chọn stack hoặc viết code.

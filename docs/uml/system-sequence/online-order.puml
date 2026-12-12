@@ -1,0 +1,13 @@
+@startuml
+title System Sequence — online-order
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Khách hàng" as A
+participant "Hệ thống" as S
+A -> S : Xác nhận giỏ, địa chỉ, ưu đãi, điểm, phương thức
+S --> A : Kiểm tra và giữ nguyên tử; trả mã đơn hoặc lỗi
+A -> S : Yêu cầu thanh toán mô phỏng nếu trả trước
+S --> A : Kết quả / trạng thái; thử lại trước hạn
+A -> S : Tra cứu đơn
+S --> A : Snapshot và trạng thái
+@enduml

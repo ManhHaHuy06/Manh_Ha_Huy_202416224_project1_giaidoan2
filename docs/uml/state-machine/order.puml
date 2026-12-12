@@ -1,0 +1,20 @@
+@startuml
+title Trạng thái — order
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> PENDING_PAYMENT : trả trước
+[*] --> READY_FOR_DELIVERY : COD
+[*] --> COMPLETED : POS thành công
+PENDING_PAYMENT --> READY_FOR_DELIVERY : trả trước hạn
+PENDING_PAYMENT --> CANCELLED : hủy / hết hạn
+READY_FOR_DELIVERY --> CANCELLED : chủ đơn [không phụ trách]
+READY_FOR_DELIVERY --> ASSIGNED : nhận độc quyền
+ASSIGNED --> READY_FOR_DELIVERY : trả trước bắt đầu
+ASSIGNED --> SHIPPING : bắt đầu / tăng lần
+SHIPPING --> READY_FOR_DELIVERY : lỗi lần 1
+SHIPPING --> DELIVERY_FAILED : lỗi lần 2
+SHIPPING --> COMPLETED : giao và trả đủ
+COMPLETED --> [*]
+CANCELLED --> [*]
+DELIVERY_FAILED --> [*]
+@enduml

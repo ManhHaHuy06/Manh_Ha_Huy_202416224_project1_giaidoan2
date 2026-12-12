@@ -1,0 +1,15 @@
+@startuml
+title System Sequence — support
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Khách hàng" as A
+participant "Hệ thống" as S
+A -> S : Tạo ticket
+S --> A : Mã ticket, trạng thái phân công hoặc chờ
+A -> S : Gửi tin nhắn văn bản
+S --> A : Tin nhắn đã lưu
+A -> S : Xác nhận đóng sau RESOLVED
+S --> A : CLOSED hoặc từ chối
+A -> S : Gửi đánh giá trong hạn
+S --> A : Đánh giá đã lưu hoặc từ chối
+@enduml

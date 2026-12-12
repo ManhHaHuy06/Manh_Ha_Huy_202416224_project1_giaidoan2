@@ -1,0 +1,15 @@
+@startuml
+title Trạng thái — delivery
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> WAITING
+WAITING --> ASSIGNED : nhận độc quyền
+WAITING --> CANCELLED : hủy đơn
+ASSIGNED --> WAITING : trả chưa giao
+ASSIGNED --> IN_TRANSIT : bắt đầu
+IN_TRANSIT --> DELIVERED
+IN_TRANSIT --> FAILED
+DELIVERED --> [*]
+FAILED --> [*]
+CANCELLED --> [*]
+@enduml

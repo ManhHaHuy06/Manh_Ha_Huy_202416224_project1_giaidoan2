@@ -1,0 +1,21 @@
+@startuml
+title Tiếp nhận và giải quyết ticket
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Khách tạo ticket văn bản;
+:OPEN;
+while (Chưa có nhân viên đủ điều kiện?) is (Có)
+:Chờ FIFO và thử lại khi có nhân viên sẵn sàng;
+endwhile (Không)
+:Phân công nguyên tử Least Workload;
+:IN_PROGRESS;
+repeat
+:Trao đổi văn bản, có thể chờ thông tin khách;
+:Nhân viên ghi kết quả RESOLVED;
+:Chờ khách xác nhận hoặc yêu cầu xử lý lại;
+repeat while (Khách yêu cầu xử lý lại?) is (Có) not (Xác nhận đóng)
+:CLOSED;
+:Khách có thể đánh giá một lần trong 30 ngày;
+stop
+@enduml

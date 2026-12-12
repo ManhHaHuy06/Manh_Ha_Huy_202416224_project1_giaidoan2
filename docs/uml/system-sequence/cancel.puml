@@ -1,0 +1,11 @@
+@startuml
+title System Sequence — cancel
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Khách hàng" as A
+participant "Hệ thống" as S
+A -> S : Yêu cầu hủy đơn của mình
+S --> A : Hủy và giải phóng nếu hợp lệ; trạng thái hoàn nếu có
+A -> S : Tra cứu đơn
+S --> A : Trạng thái đơn và hoàn tiền
+@enduml

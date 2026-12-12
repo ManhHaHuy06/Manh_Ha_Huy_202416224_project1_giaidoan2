@@ -1,0 +1,17 @@
+@startuml
+title Use Case — analytics
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+left to right direction
+actor "Quản lý CSKH" as SUPPORT_MANAGER
+rectangle "Supermarket CRM" {
+usecase "UC-RPT-01\nThống kê hội viên" as UC_RPT_01
+usecase "UC-RPT-02\nThống kê mua và đơn" as UC_RPT_02
+usecase "UC-RPT-03\nThống kê đánh giá và hỗ trợ" as UC_RPT_03
+usecase "UC-RPT-04\nThống kê điểm" as UC_RPT_04
+}
+SUPPORT_MANAGER -- UC_RPT_01
+SUPPORT_MANAGER -- UC_RPT_02
+SUPPORT_MANAGER -- UC_RPT_03
+SUPPORT_MANAGER -- UC_RPT_04
+@enduml

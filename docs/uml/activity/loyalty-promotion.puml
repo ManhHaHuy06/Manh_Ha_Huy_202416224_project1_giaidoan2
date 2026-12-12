@@ -1,0 +1,21 @@
+@startuml
+title Giữ và quyết toán quyền lợi
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Kiểm tra điều kiện ưu đãi và điểm khả dụng;
+:Tính D, Pmax, R, F, T tại server;
+if (Hợp lệ?) then (Có)
+:Giữ hàng, điểm, lượt cùng giao dịch;
+if (Đơn hoàn thành?) then (Có)
+:Tiêu thụ giữ, trừ tồn và điểm, cộng điểm mới;
+elseif (Đơn kết thúc không thành công?) then (Có)
+:Giải phóng toàn bộ giữ;
+else (Đang xử lý)
+:Tiếp tục giữ;
+endif
+else (Không)
+:Từ chối;
+endif
+stop
+@enduml

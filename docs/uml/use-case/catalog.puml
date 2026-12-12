@@ -1,0 +1,24 @@
+@startuml
+title Use Case — catalog
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+left to right direction
+actor "Thu ngân" as CASHIER
+actor "Nhân viên hàng hóa" as INVENTORY_STAFF
+actor "Khách chưa xác thực" as PUBLIC
+rectangle "Supermarket CRM" {
+usecase "UC-INV-01\nQuản lý danh mục" as UC_INV_01
+usecase "UC-INV-02\nQuản lý sản phẩm" as UC_INV_02
+usecase "UC-INV-03\nCập nhật giá" as UC_INV_03
+usecase "UC-INV-04\nBiến động tồn" as UC_INV_04
+usecase "UC-INV-05\nTra cứu tồn và lịch sử" as UC_INV_05
+usecase "UC-PRD-01\nTra cứu sản phẩm" as UC_PRD_01
+}
+INVENTORY_STAFF -- UC_INV_01
+INVENTORY_STAFF -- UC_INV_02
+INVENTORY_STAFF -- UC_INV_03
+INVENTORY_STAFF -- UC_INV_04
+INVENTORY_STAFF -- UC_INV_05
+PUBLIC -- UC_PRD_01
+CASHIER -- UC_PRD_01
+@enduml

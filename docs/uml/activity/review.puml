@@ -1,0 +1,14 @@
+@startuml
+title Đánh giá đơn hoặc hỗ trợ
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Khách chọn đơn hoặc ticket;
+if (Chủ sở hữu, trạng thái cuối hợp lệ, trong 30 ngày, chưa đánh giá?) then (Có)
+:Nhập 1–5 sao và nhận xét tùy chọn;
+:Ghi một đánh giá duy nhất;
+else (Không)
+:Từ chối;
+endif
+stop
+@enduml

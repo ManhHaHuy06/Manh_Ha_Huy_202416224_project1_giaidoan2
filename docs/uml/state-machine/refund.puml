@@ -1,0 +1,10 @@
+@startuml
+title Trạng thái — refund
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> PENDING
+PENDING --> SUCCEEDED
+PENDING --> FAILED
+FAILED --> PENDING : thử lại cùng nghĩa vụ
+SUCCEEDED --> [*]
+@enduml

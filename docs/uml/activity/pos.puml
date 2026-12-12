@@ -1,0 +1,26 @@
+@startuml
+title Bán hàng tại quầy
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Thu ngân chọn hàng theo mã/mã vạch;
+if (Có hội viên?) then (Có)
+:Tra cứu định danh tối thiểu;
+:Chọn ưu đãi và điểm nếu đủ điều kiện;
+:Ghi nhận đồng ý bằng lời nếu dùng điểm;
+else (Không)
+:Không ưu đãi, không điểm;
+endif
+:Kiểm tra và giữ tài nguyên nguyên tử;
+if (Giữ thành công?) then (Có)
+:Thanh toán tiền mặt/chuyển khoản mô phỏng;
+if (Thành công?) then (Có)
+:COMPLETED, quyết toán, lưu hóa đơn;
+else (Không)
+:Đối soát kết quả trước giải phóng;
+endif
+else (Không)
+:Từ chối, không giữ một phần;
+endif
+stop
+@enduml

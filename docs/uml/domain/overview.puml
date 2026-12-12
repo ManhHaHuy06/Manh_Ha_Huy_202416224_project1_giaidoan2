@@ -1,0 +1,29 @@
+@startuml
+title Mô hình miền tổng thể
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+class Customer
+class Employee
+class Account
+class Order
+class Product
+class LoyaltyAccount
+class Promotion
+class SupportTicket
+class Delivery
+class PaymentAttempt
+class OrderReview
+class SupportReview
+Account -- Customer
+Account -- Employee
+Customer -- Order
+Customer -- LoyaltyAccount
+Customer -- SupportTicket
+Order -- Product : qua OrderItem
+Order -- Promotion : qua OrderPromotion
+Order -- Delivery
+Order -- PaymentAttempt
+Order -- OrderReview
+SupportTicket -- SupportReview
+SupportTicket -- Employee
+@enduml

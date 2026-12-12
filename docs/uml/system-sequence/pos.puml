@@ -1,0 +1,11 @@
+@startuml
+title System Sequence — pos
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Thu ngân" as A
+participant "Hệ thống" as S
+A -> S : Chọn hàng, hội viên tùy chọn
+S --> A : Giỏ và quyền lợi hợp lệ
+A -> S : Xác nhận đồng ý dùng điểm và thanh toán
+S --> A : Kiểm tra giữ; kết quả và hóa đơn nếu thành công
+@enduml

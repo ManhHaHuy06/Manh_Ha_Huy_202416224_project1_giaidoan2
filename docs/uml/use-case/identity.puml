@@ -1,0 +1,54 @@
+@startuml
+title Use Case — identity
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+left to right direction
+actor "Khách hàng" as CUSTOMER
+actor "Nhân viên CSKH" as SUPPORT_STAFF
+actor "Quản lý CSKH" as SUPPORT_MANAGER
+actor "Nhân viên vận chuyển" as DELIVERY_STAFF
+actor "Thu ngân" as CASHIER
+actor "Nhân viên hàng hóa" as INVENTORY_STAFF
+actor "Khách chưa xác thực" as PUBLIC
+rectangle "Supermarket CRM" {
+usecase "UC-AUTH-01\nĐăng nhập" as UC_AUTH_01
+usecase "UC-AUTH-02\nĐăng xuất" as UC_AUTH_02
+usecase "UC-AUTH-03\nĐổi mật khẩu" as UC_AUTH_03
+usecase "UC-MEM-01\nĐăng ký hội viên" as UC_MEM_01
+usecase "UC-MEM-02\nQuản lý hồ sơ" as UC_MEM_02
+usecase "UC-MEM-03\nQuản lý địa chỉ" as UC_MEM_03
+usecase "UC-MEM-04\nTra cứu hội viên" as UC_MEM_04
+usecase "UC-MEM-05\nKhóa/mở khóa hội viên" as UC_MEM_05
+usecase "UC-STF-01\nTạo và sửa nhân viên" as UC_STF_01
+usecase "UC-STF-02\nKhóa và mở khóa" as UC_STF_02
+usecase "UC-STF-03\nTra cứu nhân viên" as UC_STF_03
+}
+CUSTOMER -- UC_AUTH_01
+SUPPORT_STAFF -- UC_AUTH_01
+SUPPORT_MANAGER -- UC_AUTH_01
+DELIVERY_STAFF -- UC_AUTH_01
+CASHIER -- UC_AUTH_01
+INVENTORY_STAFF -- UC_AUTH_01
+CUSTOMER -- UC_AUTH_02
+SUPPORT_STAFF -- UC_AUTH_02
+SUPPORT_MANAGER -- UC_AUTH_02
+DELIVERY_STAFF -- UC_AUTH_02
+CASHIER -- UC_AUTH_02
+INVENTORY_STAFF -- UC_AUTH_02
+CUSTOMER -- UC_AUTH_03
+SUPPORT_STAFF -- UC_AUTH_03
+SUPPORT_MANAGER -- UC_AUTH_03
+DELIVERY_STAFF -- UC_AUTH_03
+CASHIER -- UC_AUTH_03
+INVENTORY_STAFF -- UC_AUTH_03
+PUBLIC -- UC_MEM_01
+CUSTOMER -- UC_MEM_02
+CUSTOMER -- UC_MEM_03
+SUPPORT_STAFF -- UC_MEM_04
+SUPPORT_MANAGER -- UC_MEM_04
+CASHIER -- UC_MEM_04
+SUPPORT_MANAGER -- UC_MEM_05
+SUPPORT_MANAGER -- UC_STF_01
+SUPPORT_MANAGER -- UC_STF_02
+SUPPORT_MANAGER -- UC_STF_03
+@enduml

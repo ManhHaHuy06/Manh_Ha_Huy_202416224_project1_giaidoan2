@@ -1,0 +1,14 @@
+@startuml
+title Đăng ký hội viên
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Nhập tên, điện thoại, mật khẩu;
+:Chuẩn hóa và kiểm tra dữ liệu;
+if (Hợp lệ và số duy nhất?) then (Có)
+:Tạo tài khoản hội viên và ví 0 điểm;
+else (Không)
+:Từ chối, không tạo dữ liệu;
+endif
+stop
+@enduml

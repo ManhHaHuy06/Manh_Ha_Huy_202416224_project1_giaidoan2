@@ -1,0 +1,28 @@
+@startuml
+title Đặt hàng trực tuyến
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Khách xác nhận giỏ, địa chỉ, ưu đãi, điểm và phương thức;
+:Server kiểm tra ba phường, giá, tồn, điểm, lượt;
+if (Hợp lệ và giữ nguyên tử thành công?) then (Có)
+:Tạo đơn và snapshot, phí 15.000;
+if (COD?) then (Có)
+:READY_FOR_DELIVERY;
+else (Trả trước)
+:PENDING_PAYMENT, hạn 15 phút;
+while (Còn hạn và chưa hủy/chưa trả thành công?) is (Có)
+:Chờ hoặc thử thanh toán mô phỏng;
+endwhile (Không)
+if (Thanh toán thành công trước hạn?) then (Có)
+:READY_FOR_DELIVERY;
+else (Không)
+:Hủy hoặc giữ trạng thái đã hủy;
+:Giải phóng giữ một lần; hoàn khoản thu ngoại lệ nếu có;
+endif
+endif
+else (Không)
+:Từ chối, không giữ một phần;
+endif
+stop
+@enduml
