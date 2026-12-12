@@ -1,37 +1,29 @@
-# Đề xuất stack công nghệ
+# Stack Full-stack TypeScript và phiên bản đề xuất
 
-Trạng thái đề xuất chờ phê duyệt. Lựa chọn ưu tiên cho bài tập lớn là **Python 3.13, Django 5.2 LTS, giao diện Django Templates với CSS và JavaScript, PostgreSQL 17 và psycopg 3**. Dùng cùng major PostgreSQL khi phát triển, chạy tích hợp và triển khai demo. Chọn bản vá cụ thể khi thiết lập Foundation.
+Chủ dự án đã xác nhận nhóm công nghệ tại Giai đoạn 0.1. Các dòng phiên bản dưới đây là đề xuất để duyệt trước Constitution. Phiên bản vá cuối cùng và lockfile được xác lập tại Foundation.
 
-## So sánh
-
-| Quyết định | Phương án đề xuất và lý do | Phương án khả thi và đánh đổi |
+| Thành phần | Dòng ổn định đề xuất | Căn cứ tương thích kiểm tra ngày 13/12/2026 |
 |---|---|---|
-| Frontend | Django Templates, HTML ngữ nghĩa, CSS responsive, JavaScript theo trang. Form kiểm tra server. Tra cứu mã vạch tại quầy hỗ trợ nhập mã và thiết bị kiểu bàn phím khi có. Dùng ít trạng thái client và một origin. | React/TypeScript thuận tiện với UI có nhiều trạng thái cục bộ và component tái sử dụng. Cần hợp đồng API, chuỗi build và test thêm. Có thể chuyển nếu nhóm ưu tiên kỹ năng React và chấp nhận chi phí. |
-| Backend | Django 5.2 LTS dùng ORM, migration, auth/session, form và test có sẵn. Nhóm phải thống nhất quy ước dịch vụ để view và model dễ đọc. | ASP.NET Core MVC + EF Core phù hợp nhóm quen C# và tooling Windows. Spring Boot + Thymeleaf phù hợp nhóm quen Java. Hai phương án đều thực hiện được transaction và phiên server, cần cân nhắc kinh nghiệm nhóm và chi phí cấu hình. |
-| Dữ liệu | PostgreSQL 17 có khóa hàng, ràng buộc, truy vấn tổng hợp và công cụ backup phù hợp. Chi phí là vận hành một tiến trình DB, cấu hình kết nối và migration. | SQLite thuận tiện cho demo một máy nhưng khóa ghi khác PostgreSQL và Django không áp dụng select_for_update trên SQLite. MySQL/InnoDB khả thi nếu nhóm quen hệ sinh thái và kiểm chứng lại mức cô lập, khóa và truy vấn. |
-| Tác vụ nền | Management command cùng ứng dụng, tiến trình riêng với nhịp quét cấu hình được và trạng thái bền trong DB. Khôi phục được nếu tiến trình dừng. | Celery + Redis thuận tiện khi cần nhiều worker và lịch phức tạp, thêm broker và cách xử lý trùng việc. Chỉ cần cân nhắc nếu duyệt yêu cầu vận hành tương ứng. |
-| Kiểm thử | Django test runner và PostgreSQL cho unit/tích hợp. Dùng TransactionTestCase cho cạnh tranh, Playwright cho luồng trình duyệt. Ít phụ thuộc tại backend. | pytest-django có fixture linh hoạt và báo cáo tiện lợi nếu nhóm đã quen. Playwright cần cài browser tương ứng trong CI. |
+| Node.js và npm | Node.js 24 LTS, từ 24.11.0 trong dòng 24. npm đi cùng bản Node được chọn | Dòng 24 là LTS. Dùng cùng bản vá Node và npm trên dev, CI và image. [Lịch phát hành Node.js](https://nodejs.org/en/about/previous-releases) |
+| React và React DOM | 19.3.x, đồng bộ hai gói và dùng kiểu dữ liệu React 19 | React DOM 19.3.0 yêu cầu React ^19.3.0. Ant Design 6 chấp nhận React từ 18. [React Versions](https://react.dev/versions) · [React DOM](https://registry.npmjs.org/react-dom/19.3.0) · [Ant Design](https://registry.npmjs.org/antd/6.0.0) |
+| Vite | 8.x và @vitejs/plugin-react 6.x | Cả hai chấp nhận Node 24 và plugin 6 khai báo peer Vite 8. [Vite 8](https://vite.dev/blog/announcing-vite8) · [Plugin React](https://registry.npmjs.org/@vitejs%2fplugin-react/6.0.0) |
+| TypeScript | 5.9.x với strict, cùng dòng ở hai workspace | 5.9.3 tương thích Node đề xuất và nằm trong phạm vi >=4.3 <6 của ts-jest 29.4.6. Chạy typecheck riêng cho frontend. [TypeScript 5.9](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html) · [ts-jest](https://registry.npmjs.org/ts-jest/29.4.6) |
+| NestJS | 11.x với Express, các gói lõi cùng major, Swagger 11.x | Nest 11 yêu cầu Node >=20. Swagger 11.2.0 chấp nhận lõi từ 11.0.1 trong dòng 11. Ưu tiên dòng 11 cho bộ Jest và adapter đã đối chiếu. Nest 12 có thay đổi ESM cần xác minh nếu nâng major. [NestJS Migration](https://docs.nestjs.com/migration-guide) · [NestJS Core 11](https://registry.npmjs.org/@nestjs%2fcore/11.1.0) · [Swagger 11](https://registry.npmjs.org/@nestjs%2fswagger/11.2.0) |
+| TypeORM và driver | TypeORM 1.1.x, @nestjs/typeorm 11.0.3, pg 8.x thỏa ^8.5.1 | Metadata của TypeORM 1.1.2 chấp nhận Node >=24.11.0 trong dòng 24. Adapter khai báo Nest 11 và dải 1.x qua ^1.0.0-dev, bao gồm bản ổn định 1.1.2. Tag prerelease trong biểu thức peer không phải phiên bản đề xuất. Kiểm chứng tích hợp migration và transaction tại Foundation. [TypeORM 1.1.2](https://registry.npmjs.org/typeorm/1.1.2) · [Adapter 11.0.3](https://registry.npmjs.org/@nestjs%2ftypeorm/11.0.3) |
+| PostgreSQL | 17.x, cập nhật bản vá trong major 17 | Chính sách upstream công bố hỗ trợ tới 08/11/2029. Dev, integration và demo cùng major. TypeORM dùng driver pg và migration có kiểm soát. [Chính sách PostgreSQL](https://www.postgresql.org/support/versioning/) · [Driver PostgreSQL của TypeORM](https://typeorm.io/docs/drivers/postgres/) |
 
-Django 5.2 hỗ trợ Python 3.13 và PostgreSQL 17 nằm trong dải DB hỗ trợ. Django ORM dùng được khóa hàng trên PostgreSQL. [Django 5.2](https://docs.djangoproject.com/en/5.2/releases/5.2/) · [Cơ sở dữ liệu Django](https://docs.djangoproject.com/en/5.2/ref/databases/) · [Chính sách phiên bản PostgreSQL](https://www.postgresql.org/support/versioning/)
+Đã đối chiếu release notes, `engines` và `peerDependencies` cho các phiên bản đại diện. Đây là kiểm tra metadata, chưa có bản cài, build, migration hay test runtime. Khi tạo Foundation, chạy `npm ci` từ lockfile sau khi xác lập bộ dependency, kiểm tra build hai workspace, chạy Jest, kết nối PostgreSQL 17, chạy migration và thử khởi động worker. Kiểm tra binary Argon2id trên Windows và Linux image đã chọn. Nếu peer conflict, xử lý bằng bộ phiên bản ổn định tương thích và ghi lại lựa chọn.
 
-## Repository đề xuất
+## Thư viện theo trách nhiệm
 
-| Vị trí | Nội dung |
-|---|---|
-| `config/` | Thiết lập Django, route gốc, cấu hình theo môi trường. |
-| `apps/` | Các mô-đun nghiệp vụ. View/form và dịch vụ nằm trong mô-đun, migration cùng mô-đun sở hữu dữ liệu. |
-| `templates/`, `static/` | Bố cục dùng chung, CSS và JavaScript, thư mục con theo nghiệp vụ. |
-| `tests/` | Ca tích hợp liên mô-đun, trình duyệt và bộ dữ liệu tổng hợp. Unit test có thể nằm cạnh mô-đun. |
-| `docs/`, `specs/`, `.specify/` | Baseline, đặc tả từng feature và cấu hình Spec Kit hiện có. |
-| Root | `pyproject.toml`, lockfile, tệp mẫu cấu hình, Dockerfile/Compose khi thiết kế triển khai được duyệt. |
+- **SPA** dùng Ant Design 6, React Router 7, TanStack Query 5 và Axios 1. Recharts 3 dùng khi cần biểu đồ ở feature báo cáo. Chốt phiên bản vá và kiểm thử browser tại Plan tương ứng.
+- **API** dùng NestJS Swagger/OpenAPI, DTO với class-validator và class-transformer qua ValidationPipe. Đề xuất express-session + connect-pg-simple cho phiên PostgreSQL, node-argon2 cho Argon2id, cấu hình rate limit bền vững tại Foundation. Kiểm tra phiên và quyền bản ghi tại server. [Session NestJS](https://docs.nestjs.com/techniques/session)
+- **Test** dùng Jest 30 với transformer tương thích TypeScript 5.9, Supertest 7 cho API, Vitest 4.1.x với React Testing Library 16 cho SPA và Playwright cho E2E. Vitest 4.1.0 khai báo chấp nhận Vite 8. CI dùng GitHub Actions và PostgreSQL 17 thật cho migration, transaction và cạnh tranh. [Jest](https://registry.npmjs.org/jest/30.2.0) · [Vitest](https://registry.npmjs.org/vitest/4.1.0) · [React Testing Library](https://registry.npmjs.org/@testing-library%2freact/16.3.0)
 
-Đề xuất uv với `pyproject.toml` và `uv.lock`, khóa Python minor và version gói qua lockfile, tách phụ thuộc runtime/dev, CI cài theo lockfile. Phương án venv + pip với requirements khóa đầy đủ khả thi nếu nhóm muốn dùng công cụ sẵn có. Quản lý bản vá DB và image tách khỏi phụ thuộc Python. Commit migration với thay đổi model. Mỗi cập nhật dependency có mục đích và chạy lại các ca liên quan.
+## Môi trường và tái lập
 
-## Môi trường
+- **Dev** dùng Windows 11, PowerShell 7, VS Code, Codex, Node.js LTS và npm. Vite và NestJS watch chạy local, Vite proxy `/api`. PostgreSQL 17 chạy qua Docker Compose với volume bền, bind cổng DB vào loopback nếu backend local cần kết nối. Worker chạy local khi cần kiểm thử luồng tự động.
+- **Monorepo** đề xuất npm workspaces với một `package-lock.json` tại root. Tách dependency theo workspace. CI dùng `npm ci`, ghi phiên bản runtime và DB theo lần chạy. Migration và dependency changes được rà cùng diff, seed chỉ dữ liệu tổng hợp.
+- **Triển khai** dùng Nginx phục vụ SPA đã build và proxy API cùng origin. API, worker và PostgreSQL là container riêng trong Docker Network. Worker dùng cùng backend image với entrypoint riêng. Chỉ công bố cổng cần phục vụ web. PostgreSQL dùng persistent volume, healthcheck và cấu hình DB qua môi trường. Chạy migration có kiểm soát trước khi API/worker dùng schema mới, seed demo tách thành bước có chủ đích. Tắt `synchronize` và dùng TypeORM migrations. Đích vận hành sau cấu hình là `docker compose up -d --build`. Kiểm thử backup/restore với `pg_dump` và `pg_restore`. [TypeORM migrations](https://typeorm.io/docs/migrations/setup/) · [Docker Compose](https://docs.docker.com/compose/) · [PostgreSQL backup](https://www.postgresql.org/docs/17/backup.html)
 
-- **Phát triển Windows 11**: PowerShell 7, Python 3.13, môi trường ảo, PostgreSQL trong Docker Desktop nếu được duyệt. PostgreSQL cài cục bộ cùng major là phương án thay thế. Seed dữ liệu giả lập có thể chạy lại, tạo tài khoản quản lý đầu tiên theo D01 với thông tin xác thực từ môi trường.
-- **CI**: Đề xuất GitHub Actions runner Linux với PostgreSQL service riêng, kiểm tra migration, test backend, test đồng thời, test trình duyệt đã chọn. Lưu kết quả chạy và thông tin môi trường. Nhánh feature tích hợp lần lượt theo roadmap.
-- **Demo**: Đề xuất Linux + Compose, Django WSGI qua Gunicorn, tác vụ nền chạy riêng cùng image, PostgreSQL với volume bền. Dùng reverse proxy phục vụ static và HTTPS nếu demo truy cập qua mạng. Thực hiện migration có kiểm soát trước khi khởi động phiên bản mới, tắt DEBUG, kiểm tra cấu hình triển khai, kiểm thử restart và backup/restore dữ liệu tổng hợp. [Checklist triển khai Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
-- **Đo nghiệm thu**: Ghi cấu hình máy, major/patch phụ thuộc, dữ liệu 10.000 đơn, 50 phiên theo NFR-01, thời gian làm nóng và bộ truy vấn. Đo p95 tra cứu và báo cáo riêng, so mục tiêu 2 giây và 5 giây nếu được duyệt. Phiên bản browser và kích thước viewport được ghi cùng kết quả. [NFR](06-non-functional-requirements.md)
-
-Cổng phê duyệt cần xác nhận kinh nghiệm nhóm với Python/Django, khả năng dùng Docker, đích demo và môi trường đo. Nếu chọn .NET hoặc Java, giữ nguyên tiêu chí về giao dịch PostgreSQL, phiên có thể thu hồi, ranh giới mô-đun và truy vết. [Kiến trúc đề xuất](technical-architecture-proposal.md)
+Địa chỉ demo, cấu hình TLS, máy đo p95 và thời gian lưu backup sẽ được xác nhận qua Plan. [Quyết định](architecture-decisions.md) · [Kiến trúc chi tiết](technical-architecture-proposal.md)

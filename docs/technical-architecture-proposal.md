@@ -1,16 +1,13 @@
-# Đề xuất kiến trúc kỹ thuật
+# Kiến trúc kỹ thuật đã xác nhận
 
-Trạng thái đề xuất chờ phê duyệt. Căn cứ vào một siêu thị, sáu vai trò, giao dịch chung giữa online và POS, và các bất biến tồn/điểm/lượt. [Phạm vi](01-vision-and-scope.md) · [Quy tắc](04-business-rules.md) · [Trạng thái](10-state-models.md)
+Chủ dự án xác nhận định hướng Full-stack TypeScript tại Giai đoạn 0.1. Tài liệu mô tả cách áp dụng cho một siêu thị và sáu vai trò. [Quyết định kiến trúc](architecture-decisions.md) · [Phạm vi](01-vision-and-scope.md) · [Quy tắc](04-business-rules.md)
 
 ## Kiến trúc tổng thể
 
-| Phương án | Ưu điểm | Chi phí và đánh đổi |
-|---|---|---|
-| **Monolith mô-đun, PostgreSQL chung, render phía server** | Một giao dịch xuyên mô-đun, cùng nguồn dữ liệu báo cáo, cùng origin cho trình duyệt và phiên. Có thể kiểm thử dịch vụ nghiệp vụ cùng DB thật. | Cần giữ ranh giới ghi dữ liệu rõ. Phát hành đồng bộ toàn ứng dụng. |
-| SPA và backend API cùng DB | UI nhiều trạng thái dễ tổ chức khi nhóm có kinh nghiệm frontend, hợp đồng API rõ cho nhiều client. | Hai chuỗi build, kiểm thử và xử lý lỗi. Chưa có client thứ hai trong roadmap. |
-| Nhiều dịch vụ, DB riêng theo miền | Triển khai và mở rộng từng dịch vụ độc lập. | Giữ ba tài nguyên và quyết toán cần điều phối bất đồng bộ, xử lý bù và đối soát phân tán. Tăng số thành phần vận hành. |
-
-Đề xuất phương án đầu. Trình duyệt dùng trang tiếng Việt, bố cục theo công việc của sáu vai trò, form và JavaScript nhỏ cho giỏ, POS, quét mã vạch và phản hồi thao tác. Mọi thay đổi trạng thái đi qua dịch vụ ứng dụng. Backend chia view/form, dịch vụ điều phối nghiệp vụ, model và truy vấn ORM, cùng tác vụ nền chạy từ cùng codebase. Các báo cáo đọc dữ liệu giao dịch, dùng truy vấn tổng hợp và chỉ mục theo kết quả đo.
+- **Trình duyệt** chạy một SPA React/Vite với Ant Design, layout và route theo công việc của sáu vai trò. React Router quản lý điều hướng. TanStack Query quản lý dữ liệu server và làm mới sau thao tác ghi. Axios gọi REST qua đường dẫn tương đối. Sau khi đăng xuất hoặc đổi tài khoản, xóa dữ liệu query của phiên trước.
+- **API NestJS** kiểm tra session, vai trò, quyền bản ghi và DTO qua ValidationPipe. Controllers tiếp nhận HTTP, Services điều phối nghiệp vụ, Repositories/TypeORM quản lý truy cập dữ liệu. Swagger/OpenAPI mô tả hợp đồng tại biên HTTP. UI hiển thị kết quả tính tiền và quyết định nghiệp vụ từ server.
+- **PostgreSQL 17** là nguồn dữ liệu giao dịch dùng chung. **Worker Node.js** chạy tiến trình riêng từ cùng backend codebase và dùng lại dịch vụ nghiệp vụ, lưu trạng thái bền trong PostgreSQL. Báo cáo đọc dữ liệu giao dịch bằng truy vấn tổng hợp và chỉ mục theo kết quả đo.
+- **Đường truy cập cùng origin**. Vite proxy chuyển `/api` tới NestJS watch ở dev. Nginx phục vụ static SPA và proxy `/api` tới backend trong Docker khi triển khai. Nginx trả trang SPA cho đường dẫn giao diện, giữ nguyên phản hồi của API. Worker và DB nằm trong Docker Network nội bộ. [Môi trường và thư viện](technology-stack-proposal.md)
 
 ## Ranh giới mô-đun
 
@@ -23,11 +20,11 @@ Trạng thái đề xuất chờ phê duyệt. Căn cứ vào một siêu thị,
 | PAY, DLV | Lần thử thanh toán, khoản thu, nghĩa vụ hoàn, lần giao và lịch sử nhận/trả. Gọi điều phối đơn khi trạng thái giao hoặc thanh toán ảnh hưởng tài nguyên. |
 | SUP, REV, RPT | Ticket, hội thoại, phân công, đánh giá theo đối tượng và truy vấn chỉ số. Báo cáo chỉ đọc, dùng định nghĩa sự kiện/kỳ của tài liệu 13. |
 
-Mô-đun sở hữu quy tắc ghi dữ liệu của mình. Dịch vụ điều phối mở giao dịch ngoài và gọi các thao tác công khai của từng mô-đun trên cùng kết nối. Các lớp giao diện gọi dịch vụ và hiển thị kết quả. Biên mô-đun, tên bảng và khóa cụ thể sẽ được xác định trong Plan từ [mô hình miền](09-domain-model.md) và [truy vết UML](uml/traceability.md).
+Mô-đun sở hữu quy tắc ghi dữ liệu của mình. Dịch vụ điều phối mở giao dịch ngoài và gọi các thao tác công khai của từng mô-đun trên cùng transactional EntityManager hoặc QueryRunner. Repository và truy vấn bên trong giao dịch lấy từ manager đó, kể cả khi gọi qua mô-đun khác. Controllers gọi dịch vụ qua biên ứng dụng và chuyển kết quả thành DTO phản hồi. Biên mô-đun, tên bảng và khóa cụ thể sẽ được xác định trong Plan từ [mô hình miền](09-domain-model.md) và [truy vết UML](uml/traceability.md).
 
 ## Giao dịch và cạnh tranh
 
-Đề xuất PostgreSQL READ COMMITTED, khóa hàng có chủ đích và cập nhật có điều kiện. Phương án SERIALIZABLE giảm một số lỗi đọc cạnh tranh nhưng đòi xử lý retry ở mọi giao dịch liên quan. Dùng mức mặc định với hàng khóa ổn định cho khóa định danh, tồn từng SKU, ví và hạn mức hội viên. Xác định thứ tự khóa chung trong Plan, sắp SKU theo ID và kiểm tra lại điều kiện sau khi có khóa. Với khóa chưa có bản ghi, dùng khóa duy nhất và tạo hàng an toàn hoặc khóa bản ghi cha. Ràng buộc DB bảo vệ giá trị không âm, khóa duy nhất và quan hệ tham chiếu. Retry giới hạn toàn giao dịch khi deadlock hoặc lỗi serialization, giữ nguyên mã yêu cầu. [Giao dịch Django](https://docs.djangoproject.com/en/5.2/topics/db/transactions/) · [Khóa PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html)
+Đề xuất PostgreSQL READ COMMITTED, khóa hàng có chủ đích và cập nhật có điều kiện. Phương án SERIALIZABLE giảm một số lỗi đọc cạnh tranh nhưng đòi xử lý retry ở mọi giao dịch liên quan. Dùng mức mặc định với hàng khóa ổn định cho khóa định danh, tồn từng SKU, ví và hạn mức hội viên. Xác định thứ tự khóa chung trong Plan, sắp SKU theo ID và kiểm tra lại điều kiện sau khi có khóa. Với khóa chưa có bản ghi, dùng khóa duy nhất và tạo hàng an toàn hoặc khóa bản ghi cha. Ràng buộc DB bảo vệ giá trị không âm, khóa duy nhất và quan hệ tham chiếu. Retry giới hạn toàn giao dịch khi deadlock hoặc lỗi serialization, giữ nguyên mã yêu cầu. [Giao dịch TypeORM](https://typeorm.io/docs/advanced-topics/transactions/) · [Khóa PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html)
 
 | Tác vụ | Biên giao dịch đề xuất |
 |---|---|
@@ -45,13 +42,15 @@ Lưu trạng thái tác vụ bền trong PostgreSQL tại cùng commit với tha
 
 ## Xác thực, quyền và bảo vệ dữ liệu
 
-Dùng phiên DB và cookie cùng origin. So với JWT tự quản, phiên server thuận lợi cho thu hồi và xác thực trạng thái tài khoản ở mỗi yêu cầu. Kiểm tra quyền mặc định từ chối tại dịch vụ, truy vấn theo quyền bản ghi và trả trường tối thiểu. Dùng CSRF cho thao tác ghi, HTTPS/cookie Secure và HttpOnly ở demo, kiểm soát cấu hình host, giới hạn thử mật khẩu và hash Argon2id. Khi khóa, phiên hiện tại hết hiệu lực với các lần truy cập tiếp theo. Trong thao tác ghi quan trọng kiểm tra lại trạng thái chủ thể tại biên cập nhật. Đơn cũ và hoàn tiền do xử lý nội bộ tiếp tục theo D09. Audit chủ thể, đối tượng, thời điểm, loại thao tác và lý do cần thiết. Log vận hành dùng mã giao dịch và mã lỗi, chỉ dữ liệu demo; giữ thông tin xác thực trong cấu hình môi trường. [Checklist triển khai Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/) · [Bộ băm mật khẩu Django](https://docs.djangoproject.com/en/5.2/topics/auth/passwords/)
+Đề xuất NestJS Express với express-session và store PostgreSQL, ví dụ connect-pg-simple. Cookie chỉ mang mã phiên, dùng HttpOnly, SameSite=Lax và Secure trên HTTPS. Proxy chỉ được tin cậy theo hop đã kiểm soát. Regenerate mã phiên khi đăng nhập, hủy phiên khi đăng xuất, xác thực trạng thái tài khoản ở mỗi yêu cầu. Khi khóa, tăng phiên bản xác thực hoặc vô hiệu hóa phiên theo tài khoản trong cùng giao dịch khóa. Kiểm tra lại trạng thái chủ thể tại biên ghi khi thao tác cạnh tranh với khóa. Các tác vụ nội bộ tiếp tục xử lý nghĩa vụ cũ theo D09. [Phiên NestJS](https://docs.nestjs.com/techniques/session)
+
+Ưu tiên không bật CORS vì cùng origin. Nếu tách origin trong môi trường được duyệt, allowlist origin cụ thể và chỉ bật credentials cho origin đó. Với thao tác ghi, kể cả đăng nhập, đề xuất CSRF token gắn phiên gửi qua header và đối chiếu Origin theo cấu hình; SameSite là lớp bổ sung. Hash mật khẩu với Argon2id. Giới hạn thử đăng nhập theo định danh chuẩn hóa và IP với bộ đếm bền vững, phản hồi chung tránh lộ tài khoản. Dùng DTO allowlist, kiểm tra quyền mặc định từ chối và lọc trường phản hồi. Audit chủ thể, đối tượng, thời điểm, loại thao tác và lý do, bỏ cookie, token và bí mật khỏi log. [OWASP CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) · [OWASP lưu mật khẩu](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 
 ## Kiến trúc kiểm thử và tích hợp
 
-- Unit cho công thức tiền/điểm, chuyển trạng thái, ranh giới thời gian và phân loại lỗi. Ví dụ 49.999/50.000 VNĐ và đúng hạn 15 phút, đúng mốc +30 ngày.
-- Integration trên PostgreSQL cùng major với demo, mỗi bên cạnh tranh dùng kết nối và giao dịch riêng. Đồng bộ thời điểm bắt đầu và kiểm tra dữ liệu bền sau cả hai commit. Bao phủ tồn, điểm, lượt, nhận/hủy đơn, callback lặp hoặc muộn, worker dừng giữa chừng, phân công đồng thời và khóa phiên.
-- Kiểm thử HTTP cho danh sách/chi tiết/thao tác, sai vai trò, sai chủ hoặc người phụ trách cũ, trường riêng tư và lỗi tiếng Việt. Kiểm thử trình duyệt tách biệt dữ liệu seed, các luồng có giá trị tích hợp theo docs/16.
+- Jest unit cho công thức tiền/điểm, chuyển trạng thái, ranh giới thời gian và phân loại lỗi. Ví dụ 49.999/50.000 VNĐ và đúng hạn 15 phút, đúng mốc +30 ngày.
+- Jest và Supertest cho API integration. Chạy migration và integration giao dịch trên PostgreSQL cùng major với demo, mỗi bên cạnh tranh dùng kết nối và giao dịch riêng. Đồng bộ thời điểm bắt đầu và kiểm tra dữ liệu bền sau cả hai commit. Bao phủ tồn, điểm, lượt, nhận/hủy đơn, callback lặp hoặc muộn, worker dừng giữa chừng, phân công đồng thời và khóa phiên.
+- Kiểm thử HTTP cho danh sách/chi tiết/thao tác, sai vai trò, sai chủ hoặc người phụ trách cũ, trường riêng tư và lỗi tiếng Việt. Vitest và React Testing Library kiểm tra hành vi UI. Playwright chạy các luồng tích hợp với dữ liệu seed riêng theo docs/16.
 - Gắn mỗi ca test vào FR/BR/UC/AT và E2E thích hợp, kèm đường dẫn UML. Đối chiếu UI và sổ dữ liệu. Nghiệm thu thêm Chrome/Edge, các chiều rộng 360/768/1280, bàn phím, sao lưu/phục hồi, p95 theo môi trường đã duyệt. [NFR](06-non-functional-requirements.md) · [Nghiệm thu](16-review-and-acceptance.md)
 
 Mỗi nhánh tích hợp chạy hồi quy của các feature phụ thuộc. Feature 05 hình thành hợp đồng giữ/quyết toán, 06 và 07 dùng chung các dịch vụ bán hàng. Feature 08 dùng hồ sơ và đơn tùy chọn, 09 dựa trên điểm kết thúc hợp lệ, 10 đọc sự kiện đã tích hợp. Feature 11 chạy trọn 34 kịch bản và diễn tập triển khai demo. [Roadmap](15-feature-roadmap.md)

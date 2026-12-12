@@ -1,16 +1,19 @@
 # Bàn giao cho AI Coding Agent
 
 ## Trạng thái
-Baseline V1.1 giữ nguyên. UML phân tích đã bổ sung; chưa chọn stack, chưa tạo code, chưa khởi tạo Spec Kit. D07/D11 chưa duyệt.
+
+Business Baseline V1.1 và UML phân tích là căn cứ nghiệp vụ. Giai đoạn 0 đã rà soát 54 FR/UC và kết xuất 32 sơ đồ. Giai đoạn 0.1 đã ghi nhận kiến trúc SPA React/Vite, REST API NestJS Modular Monolith, PostgreSQL 17, worker Node.js cùng backend và Docker. D07/D11 còn mở.
+
+Spec Kit 1.5.1.dev0 được tích hợp tại `.specify/` với chín skill Codex tại `.agents/skills/`. Constitution hiện là template. Repository đang ở cổng phê duyệt cuối trước Constitution, chưa có ứng dụng hay cấu hình triển khai thực thi.
 
 ## Trình tự
-1. Đọc AGENTS.md, docs/12, docs/18-analysis-review.md, roadmap và UML index. Lập báo cáo rà soát có dẫn mã.
-2. Kiểm tra phiên bản Spec Kit đã cài và cách tích hợp agent theo README chính thức https://github.com/github/spec-kit. Không giả định lệnh/skill. Nếu chưa có repository, khởi tạo riêng rồi merge tài liệu, không ghi đè AGENTS.md.
-3. Đề xuất stack/kiến trúc và môi trường test; người dùng duyệt. Không coi đề xuất là quyết định.
-4. Dùng constitution-input.md xây Constitution bằng skill thực tế.
-5. Theo docs/15, mỗi feature chạy Specify, Clarify, Plan, Checklist, Tasks, Analyze, Implement theo phiên bản hiện có. Mỗi cổng phải được rà soát, đặc biệt các vấn đề chặn.
-6. Dùng feature-prompt.md; truy vết yêu cầu đến test. Không đánh dấu test đã chạy nếu chỉ đọc tài liệu.
-7. Tích hợp, nghiệm thu docs/16, triển khai demo và hoàn thiện báo cáo.
 
-## Prompt mở đầu (copy vào Agent)
-Đọc AGENTS.md, HANDOFF.md và toàn bộ docs; dùng Business Baseline V1.1 là nguồn nghiệp vụ. Kiểm tra UML theo traceability, báo cáo mâu thuẫn và các quyết định cần duyệt, đề xuất stack và kế hoạch feature theo roadmap. Kiểm tra Spec Kit hiện có, chưa viết mã nguồn hoặc tự thay đổi phạm vi. Trả về báo cáo rà soát và các câu hỏi thực sự chặn triển khai.
+1. Đọc [AGENTS](AGENTS.md), [quyết định nghiệp vụ](docs/12-business-decisions.md), [báo cáo rà soát](docs/agent-baseline-review.md), [roadmap](docs/15-feature-roadmap.md) và [chỉ mục UML](docs/uml/README.md).
+2. Đối chiếu [quyết định kiến trúc](docs/architecture-decisions.md), [stack và phiên bản](docs/technology-stack-proposal.md) và [mức sẵn sàng](docs/implementation-readiness.md) tại cổng duyệt cuối.
+3. Sau phê duyệt, soạn Constitution từ [đầu vào](constitution-input.md) bằng skill hiện có và trình chủ dự án duyệt. Foundation + AUTH là feature đầu sau cổng này.
+4. Mỗi feature dùng các skill theo thứ tự trong AGENTS, giải quyết Clarify trước triển khai phần liên quan và dùng [feature prompt](feature-prompt.md). Đối chiếu test với FR/BR/UC/AT, UML và E2E.
+5. Tích hợp và nghiệm thu theo [kịch bản bắt buộc](docs/16-review-and-acceptance.md). Nghiệm thu triển khai Docker và lưu bằng chứng kiểm thử, backup và phục hồi.
+
+## Prompt tiếp nhận
+
+Đọc AGENTS, HANDOFF và các tài liệu liên quan. Dùng Business Baseline V1.1 và định hướng Full-stack TypeScript đã xác nhận. Kiểm tra cổng phê duyệt và phạm vi bước hiện tại. Dùng Spec Kit đã cài, làm rõ D07/D11 theo feature và ghi kết quả kiểm thử thực tế.

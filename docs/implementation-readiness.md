@@ -1,6 +1,6 @@
 # Mức sẵn sàng triển khai và quy trình Spec Kit
 
-Ngày 13/12/2026. Hồ sơ Giai đoạn 0 đã được rà soát. Quyết định tiếp theo thuộc **cổng phê duyệt kiến trúc**. D07 và D11 là cổng nghiệp vụ của các feature tương ứng. [Rà soát baseline](agent-baseline-review.md)
+Ngày 13/12/2026. Giai đoạn 0.1 đã ghi nhận kiến trúc Full-stack TypeScript được chủ dự án xác nhận và chuẩn bị đầu vào Constitution. Mốc tiếp theo là **phê duyệt cuối trước khi chạy skill Constitution**. D07 và D11 là cổng nghiệp vụ của các feature tương ứng. [Rà soát baseline](agent-baseline-review.md)
 
 ## Bản cài đã kiểm tra
 
@@ -13,7 +13,7 @@ Ngày 13/12/2026. Hồ sơ Giai đoạn 0 đã được rà soát. Quyết đị
 
 | Bước | Sản phẩm hoặc cổng |
 |---|---|
-| Constitution, một lần sau khi duyệt kiến trúc/stack | Dùng `$speckit-constitution` và constitution-input. Đưa vào truy vết, phân quyền theo bản ghi, transaction, dữ liệu demo, kiểm thử cạnh tranh, cổng duyệt. Trình chủ dự án duyệt trước feature đầu. |
+| Constitution, một lần sau cổng duyệt cuối Giai đoạn 0.1 | Dùng `$speckit-constitution` và constitution-input. Đưa vào truy vết, phân quyền theo bản ghi, transaction, dữ liệu demo, kiểm thử cạnh tranh, cổng duyệt. Trình chủ dự án duyệt trước feature đầu. |
 | Specify | `$speckit-specify` tạo spec theo user story, yêu cầu, các luồng Given–When–Then, ngoại lệ và tiêu chí đo được. Gắn mã FR/BR/UC/AT, NFR, E2E và đường dẫn UML phân tích. |
 | Clarify | `$speckit-clarify` hỏi các lựa chọn ảnh hưởng phạm vi, quyền, trạng thái và kết quả. Ghi quyết định vào spec và lập danh sách hồ sơ cần cập nhật sau duyệt. Chốt spec trước Plan. |
 | Plan | `$speckit-plan` định nghĩa biên mô-đun, model, giao diện/contract, transaction, migration, quyền, test và recovery theo kiến trúc đã duyệt. Duyệt thiết kế trước triển khai. |
@@ -30,7 +30,7 @@ Các mã miền dưới đây chỉ nhóm FR/UC/AT tương ứng trong [truy v�
 
 | Feature | Phụ thuộc | Trọng tâm Clarify, Plan và Acceptance |
 |---|---|---|
-| 01 Foundation + AUTH | — | AUTH-01–03, giao diện theo sáu vai trò, phiên và thu hồi, giới hạn thử đăng nhập, seed quản lý theo D01. NFR-02/03/07/12, E2E-34. |
+| 01 Foundation + AUTH | — | AUTH-01–03, monorepo/npm, SPA/API cùng origin, Jest và GitHub Actions, Postgres session/thu hồi, CSRF, giới hạn thử đăng nhập, seed theo D01. Kiểm tra bộ phiên bản bằng build, migration và smoke test worker. NFR-02/03/07/12, E2E-34. |
 | 02 MEM + STF | 01 | MEM-01–05, STF-01–03. Chốt D07 và hợp đồng với DLV/SUP. Chuẩn hóa định danh, sở hữu hồ sơ, chỉ bốn nhóm được tạo, giữ lịch sử khi khóa. E2E-18, 28. |
 | 03 INV + PRD | 01 | INV-01–05, PRD-01. Quy tắc khóa tồn, mã vạch, public khác dữ liệu kho và kiểm tra điều chỉnh dưới tồn giữ. E2E-15, 27. |
 | 04 PRO | 02, 03 | PRO-01–02. Giới hạn hội viên, đối tượng/kênh/thời hạn, sửa ưu đãi đang có giữ. Chuẩn bị dữ liệu để chạy E2E-21 cùng 05, E2E-22 cùng 07. |
@@ -44,19 +44,20 @@ Các mã miền dưới đây chỉ nhóm FR/UC/AT tương ứng trong [truy v�
 
 Ca tích hợp có phụ thuộc chưa xong được ghi trạng thái chờ và chạy tại feature hoàn tất chuỗi. Mỗi feature vẫn cần kiểm thử unit và tích hợp trong phạm vi đã thực hiện.
 
-## Kết quả kiểm tra Giai đoạn 0
+## Kết quả kiểm tra Giai đoạn 0 và 0.1
 
 | Kiểm tra | Kết quả |
 |---|---|
 | Cấu trúc tài liệu và quyền | Script đối chiếu mã, các dòng FR/UC/AT/BR/OBJ, tác nhân giữa danh mục/UC chi tiết/ma trận quyền và đích của các liên kết truy vết UML. Đạt các kiểm tra cấu trúc. |
 | UML | 32/32 cặp mã Markdown và PlantUML trùng. PlantUML JAR 1.2026.2, Java và Graphviz kết xuất đủ 32 SVG từ bản sao tạm bằng `-failfast2 -tsvg`. Rà soát ngữ nghĩa ghi tại báo cáo baseline. |
 | Spec Kit | CLI, workflow list/info, manifest và hành vi thiếu feature directory đã kiểm tra. Chưa chạy workflow thực thi, chưa tạo Constitution hay spec. |
+| Phiên bản Giai đoạn 0.1 | Đối chiếu tài liệu chính thức và metadata npm của các phiên bản đại diện. Tương thích runtime, dependency lock và build được kiểm chứng trong Foundation. |
 | Runtime | Chưa kiểm thử ứng dụng, phân quyền khi chạy, cạnh tranh, hiệu năng, backup/restore, tương thích trình duyệt hoặc triển khai vì repository đang ở giai đoạn hồ sơ. |
 
 ## Các quyết định cần xác nhận
 
-1. **Kiến trúc và stack**. Duyệt monolith mô-đun, render phía server, DB chung và tác vụ nền cùng codebase. Chọn Python/Django/PostgreSQL hoặc phương án thay thế, môi trường dev và đích demo. [Kiến trúc](technical-architecture-proposal.md) · [Stack](technology-stack-proposal.md)
+1. **Cổng cuối trước Constitution**. Xác nhận hồ sơ chính thức hóa kiến trúc và đầu vào Constitution, duyệt bộ dòng phiên bản đề xuất cho Foundation. Chi tiết thư viện và bản vá được xác minh trong Plan. [Kiến trúc](technical-architecture-proposal.md) · [Stack](technology-stack-proposal.md)
 2. **Quyết định nghiệp vụ theo feature**. D07 ở 02, D11 ở 07. Các phát hiện ảnh hưởng tiền, dữ liệu và quyền trong báo cáo baseline cần được giải quyết ở Clarify tương ứng trước triển khai phần liên quan.
 3. **Điều kiện nghiệm thu**. Duyệt cấu hình đo NFR, dữ liệu demo và mục tiêu định lượng. Quyết định phạm vi chỉ số tùy chọn khi chốt feature 10.
 
-Sau khi chủ dự án xác nhận mục 1, bước kế tiếp là xây và trình duyệt Constitution. Chỉ đưa Foundation + AUTH vào Specify khi đã qua cổng đó.
+Sau khi chủ dự án xác nhận mục 1, bước kế tiếp là chạy skill Constitution với [đầu vào chuẩn bị](../constitution-input.md) và trình duyệt bản dự thảo. Chỉ đưa Foundation + AUTH vào Specify khi đã qua cổng đó.

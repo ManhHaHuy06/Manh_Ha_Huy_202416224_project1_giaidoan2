@@ -10,7 +10,10 @@
 - Coding Agent: OpenAI Codex.
 - Hệ điều hành phát triển: Windows 11.
 - Shell ưu tiên: PowerShell 7 trở lên.
-- Công nghệ và kiến trúc kỹ thuật chỉ được xác lập sau khi chủ dự án phê duyệt.
+- Kiến trúc đã xác nhận tại Giai đoạn 0.1: monorepo Full-stack TypeScript, một SPA React/Vite, REST API NestJS theo Modular Monolith, PostgreSQL 17 dùng chung và Docker Compose. Xem [quyết định kiến trúc](docs/architecture-decisions.md).
+- Dùng Node.js LTS/npm, TypeORM migrations và transactional EntityManager hoặc QueryRunner cho thao tác trong transaction. Worker dùng cùng backend codebase, lưu trạng thái tác vụ trên PostgreSQL. Thay đổi kiến trúc hoặc bổ sung broker cần chủ dự án phê duyệt.
+- Frontend phân quyền phục vụ điều hướng. Backend thực thi RBAC và quyền theo bản ghi, dùng session server-side bền vững, cookie bảo mật, CSRF và DTO validation. Ưu tiên cùng origin qua Vite proxy ở dev và Nginx khi triển khai.
+- Dev chạy Vite và NestJS watch local, PostgreSQL qua Docker Compose. Kiểm thử dùng Jest, Supertest, PostgreSQL thật, Vitest, React Testing Library và Playwright. CI dùng GitHub Actions. Dòng phiên bản đề xuất và chi tiết môi trường xem [stack](docs/technology-stack-proposal.md).
 
 ## 2. Mandatory Reading
 
@@ -84,7 +87,7 @@ Các nghiệp vụ cạnh tranh tài nguyên và xử lý đồng thời phải 
 
 Sử dụng GitHub Spec Kit làm quy trình phát triển chính thức.
 
-Constitution được xây dựng ở cấp toàn dự án sau khi các nguyên tắc và quyết định kỹ thuật cần thiết được thống nhất.
+Constitution được xây dựng ở cấp toàn dự án sau khi chủ dự án duyệt hồ sơ kiến trúc cuối Giai đoạn 0.1. Dùng constitution-input.md và trình duyệt Constitution trước feature đầu.
 
 Đối với từng feature, thực hiện theo thứ tự:
 
