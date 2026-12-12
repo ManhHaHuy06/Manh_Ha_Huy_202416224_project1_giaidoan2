@@ -1,0 +1,64 @@
+import { Alert, Button, Card, Empty, Form, Input, Select, Space, Spin } from 'antd';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { getCrm, messageFor } from './api';
+
+type Product = { id: string; sku: string; barcode: string; name: string; unit: string; price: number; category: string; available: number };
+type Category = { id: string; name: string };
+const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+
+function ProductInformation({ item }: { item: Product }) {
+  return <>
+    <p>{item.category} · {item.unit}</p>
+    <p><strong>{money.format(item.price)}</strong> · Khả dụng: {item.available}</p>
+    <p>SKU {item.sku} · Mã vạch {item.barcode}</p>
+  </>;
+}
+
+export function Catalog() {
+  const { id } = useParams<{ id: string }>();
+  const [items, setItems] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<{ q?: string; categoryId?: string }>({});
+
+  useEffect(() => {
+    if (!id) void getCrm<Category[]>('/catalog/categories').then(setCategories).catch(cause => setError(messageFor(cause)));
+  }, [id]);
+
+  useEffect(() => {
+    const abort = new AbortController();
+    setLoading(true);
+    setError('');
+    const query = id ? getCrm<Product>('/catalog/products/' + id, undefined, abort.signal).then(item => [item])
+      : getCrm<Product[]>('/catalog/products', filter, abort.signal);
+    void query.then(setItems).catch(cause => {
+      if (!abort.signal.aborted) { setItems([]); setError(messageFor(cause)); }
+    }).finally(() => {
+      if (!abort.signal.aborted) setLoading(false);
+    });
+    return () => abort.abort();
+  }, [id, filter]);
+
+  return <main className="workspace">
+    <header className="workspace-header"><Link to="/dang-nhap" style={{color:'white'}}>Supermarket CRM</Link></header>
+    <section className="workspace-content">
+      <h1>{id ? 'Chi tiết sản phẩm' : 'Danh mục mua sắm'}</h1>
+      {id ? <Link to="/danh-muc">Về danh mục</Link> : <Form layout="vertical" onFinish={setFilter}>
+        <Space align="end" wrap>
+          <Form.Item label="Tìm sản phẩm" name="q"><Input placeholder="Tên, SKU hoặc mã vạch" /></Form.Item>
+          <Form.Item label="Danh mục" name="categoryId"><Select allowClear style={{ minWidth: 160 }}
+            options={categories.map(item => ({ label: item.name, value: item.id }))} /></Form.Item>
+          <Form.Item><Button type="primary" htmlType="submit">Tìm kiếm</Button></Form.Item>
+        </Space>
+      </Form>}
+      {error && <Alert type="error" showIcon title={error} />}
+      {loading ? <Spin aria-label="Đang tải danh mục" /> : !error && (
+        items.length ? <div className="catalog-grid">{items.map(item =>
+          <Card key={item.id} title={id ? item.name : <Link to={'/danh-muc/' + item.id}>{item.name}</Link>}>
+            <ProductInformation item={item} />
+          </Card>)}</div> : <Empty description="Không có sản phẩm phù hợp." />)}
+    </section>
+  </main>;
+}

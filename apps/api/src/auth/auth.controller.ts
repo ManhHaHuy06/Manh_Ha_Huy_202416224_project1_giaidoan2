@@ -1,52 +1,14 @@
 import {
-  Body, Controller, ForbiddenException, Get, HttpCode, HttpException, Param, Post, Req, Res, UnauthorizedException,
+  Body, Controller, Get, HttpCode, HttpException, Param, Post, Req, Res, UnauthorizedException,
 } from '@nestjs/common';
 import { ApiCookieAuth, ApiTags } from '@nestjs/swagger';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { Request, Response } from 'express';
-import { required } from '../config';
 import { AuthService } from './auth.service';
 import { LoginInput, PasswordInput } from './types';
 
-const sessionCookie = 'crm_session';
-const csrfCookie = 'crm_csrf';
+import { sessionCookie, cookieOptions, issueCsrf, checkCsrf, readSession } from './browser-security';
+
 const eightHoursMs = 8 * 60 * 60 * 1000;
-
-function cookie(req: Request, name: string): string | undefined {
-  return req.headers.cookie?.split(';').map(value => value.trim())
-    .find(value => value.startsWith(name + '='))?.slice(name.length + 1);
-}
-
-function signature(nonce: string, session: string | undefined) {
-  const key = required('SESSION_SECRET');
-  if (key.length < 32) throw new Error('SESSION_SECRET phải có ít nhất 32 ký tự.');
-  return createHmac('sha256', key).update(JSON.stringify([nonce, session ?? 'anonymous'])).digest('hex');
-}
-
-function cookieOptions(req: Request) {
-  return { httpOnly: true, sameSite: 'lax' as const, secure: req.secure, path: '/' };
-}
-
-function issueCsrf(req: Request, res: Response, session?: string) {
-  const nonce = randomBytes(32).toString('hex');
-  const proof = nonce + '.' + signature(nonce, session);
-  res.cookie(csrfCookie, proof, cookieOptions(req));
-  res.setHeader('Cache-Control', 'no-store');
-  return { proof };
-}
-
-function checkCsrf(req: Request) {
-  const origin = req.get('origin');
-  if (origin && origin !== required('APP_ORIGIN')) throw new ForbiddenException('Nguồn yêu cầu không hợp lệ.');
-  const proof = req.get('x-csrf-token');
-  if (!proof || !/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(proof) || proof !== cookie(req, csrfCookie)) {
-    throw new ForbiddenException('Phiên bảo vệ yêu cầu không hợp lệ.');
-  }
-  const [nonce, supplied] = proof.split('.');
-  if (!timingSafeEqual(Buffer.from(supplied, 'hex'), Buffer.from(signature(nonce, cookie(req, sessionCookie)), 'hex'))) {
-    throw new ForbiddenException('Phiên bảo vệ yêu cầu không hợp lệ.');
-  }
-}
 
 @ApiTags('AUTH')
 @Controller('auth')
@@ -55,7 +17,7 @@ export class AuthController {
 
   @Get('csrf')
   csrf(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    return issueCsrf(req, res, cookie(req, sessionCookie));
+    return issueCsrf(req, res, readSession(req));
   }
 
   @Post('login')
@@ -76,19 +38,19 @@ export class AuthController {
   @ApiCookieAuth()
   @Get('me')
   me(@Req() req: Request) {
-    return this.auth.me(cookie(req, sessionCookie));
+    return this.auth.me(readSession(req));
   }
 
   @ApiCookieAuth()
   @Get('landing/:role')
   landing(@Param('role') role: string, @Req() req: Request) {
-    return this.auth.landing(cookie(req, sessionCookie), role);
+    return this.auth.landing(readSession(req), role);
   }
 
   @ApiCookieAuth()
   @Get('accounts/:id')
   ownAccount(@Param('id') id: string, @Req() req: Request) {
-    return this.auth.ownAccount(cookie(req, sessionCookie), id);
+    return this.auth.ownAccount(readSession(req), id);
   }
 
   @ApiCookieAuth()
@@ -96,14 +58,14 @@ export class AuthController {
   @HttpCode(204)
   activity(@Req() req: Request) {
     checkCsrf(req);
-    return this.auth.activity(cookie(req, sessionCookie));
+    return this.auth.activity(readSession(req));
   }
 
   @Post('logout')
   @HttpCode(204)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     checkCsrf(req);
-    await this.auth.logout(cookie(req, sessionCookie));
+    await this.auth.logout(readSession(req));
     res.clearCookie(sessionCookie, cookieOptions(req));
     issueCsrf(req, res);
   }
@@ -113,7 +75,7 @@ export class AuthController {
   @HttpCode(204)
   async changePassword(@Body() input: PasswordInput, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
     checkCsrf(req);
-    await this.auth.changePassword(cookie(req, sessionCookie), input);
+    await this.auth.changePassword(readSession(req), input);
     res.clearCookie(sessionCookie, cookieOptions(req));
     issueCsrf(req, res);
   }

@@ -1,7 +1,12 @@
 import { Alert, Button, Form, Input, Spin, Tag } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
 import { Account, auth, isUnauthenticated, messageFor, Portal } from './api';
+
+import { useSessionActivity } from './useSessionActivity';
+
+const Inventory = lazy(() => import('./Inventory').then(module => ({ default: module.Inventory })));
+const Catalog = lazy(() => import('./Catalog').then(module => ({ default: module.Catalog })));
 
 const destinations: Record<string, string> = {
   CUSTOMER: 'Mua sắm',
@@ -57,6 +62,7 @@ function Login({ portal }: { portal: Portal }) {
         <Link to={loginPath(customer ? 'staff' : 'customer')}>
           {customer ? 'Dành cho nhân viên và quản lý' : 'Dành cho hội viên'}
         </Link>
+        {customer && <p style={{ marginTop: 12 }}><Link to="/danh-muc">Xem danh mục mua sắm</Link></p>}
       </div>
     </section>
   </main>;
@@ -69,7 +75,6 @@ function Landing() {
   const [error, setError] = useState('');
   const [changing, setChanging] = useState(false);
   const [busy, setBusy] = useState(false);
-  const lastActivity = useRef(0);
   const login = loginPath(portalFor(role));
 
   useEffect(() => {
@@ -85,23 +90,7 @@ function Landing() {
     return () => { active = false; };
   }, [role, login, navigate]);
 
-  useEffect(() => {
-    if (!account) return;
-    function activity() {
-      const now = Date.now();
-      if (now - lastActivity.current < 15000) return;
-      lastActivity.current = now;
-      void auth.activity().catch(cause => {
-        if (isUnauthenticated(cause)) navigate(login, { replace: true });
-      });
-    }
-    window.addEventListener('pointerdown', activity);
-    window.addEventListener('keydown', activity);
-    return () => {
-      window.removeEventListener('pointerdown', activity);
-      window.removeEventListener('keydown', activity);
-    };
-  }, [account, login, navigate]);
+  useSessionActivity(Boolean(account), login);
 
   async function action(run: () => Promise<void>) {
     setError('');
@@ -127,6 +116,8 @@ function Landing() {
       {account && <>
         <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
         <div className="actions">
+          {account.role === 'INVENTORY_STAFF' && <Link to="/ton-kho">Danh mục và tồn kho</Link>}
+          {['CUSTOMER', 'CASHIER'].includes(account.role) && <Link to="/danh-muc">Xem danh mục</Link>}
           <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
           <Button type="primary" onClick={() => void action(auth.logout)} loading={busy && !changing}>Đăng xuất</Button>
         </div>
@@ -147,10 +138,13 @@ function Landing() {
 }
 
 export function App() {
-  return <Routes>
+  return <Suspense fallback={<Spin aria-label="Đang tải" />}><Routes>
     <Route path="/dang-nhap" element={<Login key="customer" portal="customer" />} />
     <Route path="/noi-bo/dang-nhap" element={<Login key="staff" portal="staff" />} />
     <Route path="/khu-vuc/:role" element={<Landing />} />
+    <Route path="/ton-kho" element={<Inventory />} />
+    <Route path="/danh-muc" element={<Catalog />} />
+    <Route path="/danh-muc/:id" element={<Catalog />} />
     <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
-  </Routes>;
+  </Routes></Suspense>;
 }

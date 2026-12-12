@@ -24,11 +24,11 @@ beforeAll(async () => {
   await app.listen(0, '127.0.0.1');
   db = app.get(DataSource);
   await db.runMigrations();
-  await db.query('TRUNCATE accounts, auth_sessions, auth_audit, login_buckets');
+  await db.query('TRUNCATE accounts, auth_sessions, auth_audit, login_buckets CASCADE');
 }, 30000);
 
 beforeEach(async () => {
-  await db.query('TRUNCATE accounts, auth_sessions, auth_audit, login_buckets');
+  await db.query('TRUNCATE accounts, auth_sessions, auth_audit, login_buckets CASCADE');
   await seedDemo(db, password);
 });
 
