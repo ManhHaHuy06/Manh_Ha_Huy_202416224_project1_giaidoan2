@@ -1,79 +1,51 @@
 # Tiến độ phát triển Supermarket CRM
 
-Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thực tế.
+Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng trước F11.
+
+## Trạng thái tiếp tục
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Phạm vi đợt phát triển | F01–F10, dừng trước F11. |
-| Feature và giai đoạn hiện tại | F01 đã tích hợp main. F03 đạt Acceptance Verification kỹ thuật và đang tích hợp local. F02 chờ D07. |
-| Nhánh và mốc feature | F01 main 9d100a4, F02 codex/002-membership-staff 19a2ba3, F03 codex/003-inventory-catalog với mốc API 294e67d và UI d436c2a. |
-| Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
-| Còn lại | Tích hợp cục bộ F01 và chạy hồi quy, sau đó Specify/Clarify F02. |
-| Build, migration và kiểm thử | Build và typecheck đạt. PostgreSQL 17 migration/seed đạt. Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. CI từ xa chưa chạy. |
-| Quality Gate | F01 đạt cổng tích hợp kỹ thuật theo ủy quyền. F02–F10 chưa bắt đầu. |
-| Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đã được cấp sau Quality Gate. Push và merge GitHub cần quyền riêng. |
+| Nhánh tích hợp | Main cục bộ đã tích hợp F01 tại `9d100a4` và F03 tại `0b8714c`. |
+| Task đang chờ | Clarify D07 của F02. Câu hỏi khóa khẩn cấp đã gửi chủ dự án. Nhánh `codex/002-membership-staff`, đặc tả và checklist tại `19a2ba3`. |
+| Thay đổi chưa commit | Không có sau commit cập nhật nhật ký. F02 chưa có mã nguồn. |
+| Bước tiếp theo | Khi có quyết định D07, chuyển sang nhánh F02, tích hợp main cục bộ để nhận bản F03, đối chiếu nhật ký nếu có xung đột, và đặt feature pointer về `specs/002-membership-staff`. Ghi quyết định Clarify trước Plan. |
+| GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
-## Quyết định và vấn đề mở
+## Mốc thực hiện và bằng chứng
 
-- Baseline V1.1, sáu vai trò, kiến trúc TypeScript/NestJS/React/PostgreSQL 17 và Docker theo hồ sơ đã xác nhận. F01-C01–C10 chốt hai cổng đăng nhập, định danh, chính sách mật khẩu, giới hạn và vòng đời phiên, bootstrap/seed và phạm vi nghiệm thu hai môi trường. [Kiến trúc](architecture-decisions.md) · [Đặc tả F01](../specs/001-foundation-auth/spec.md)
-- Chủ dự án đã duyệt phạm vi ủy quyền kỹ thuật và tích hợp cục bộ. D07 thuộc phần khóa khẩn cấp của F02. D11 thuộc timeout và đối soát POS của F07. Đối chiếu phần nghiệp vụ còn mở khi đến từng feature. [Dự thảo ủy quyền](autonomous-development-governance-draft.md) · [Rà soát baseline](agent-baseline-review.md)
-
-## Dependency và nghiệm thu
-
-| Feature | Phụ thuộc | Trạng thái |
+| Feature | Task và commit đã hoàn thành | Kết quả |
 | --- | --- | --- |
-| F01 | — | Acceptance Verification kỹ thuật đạt. |
-| F02 | F01 | Chờ F01. D07 cần Clarify trước phần liên quan. |
-| F03 | F01 | Qua cổng kỹ thuật. Chờ hồi quy sau tích hợp local. |
-| F04 | F02, F03 | Chờ hồ sơ, hàng hóa và truy cập. |
-| F05 | F02, F03, F04 | Chờ nền tảng bán hàng. |
-| F06 | F05 | Chờ đơn hàng và thanh toán. |
-| F07 | F05 | Chờ nền bán hàng. D11 cần Clarify trước phần liên quan. |
-| F08 | F02, F05 | Chờ hội viên, nhân viên và đơn hàng. |
-| F09 | F06, F07, F08 | Chờ mua hàng, giao hàng và hỗ trợ. |
-| F10 | F06, F07, F08, F09 | Chờ nguồn dữ liệu báo cáo. |
+| F01 Foundation & Authentication | T001–T003 workspace/migration `ba5d20e`; T004–T009 AUTH `d1ef2b6`; T010–T013 Compose và Converge `d3cb715`; Acceptance Verification `9d100a4`. | Build/typecheck, PostgreSQL 17 migration/seed, Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. Xác minh bootstrap lặp, khởi động lại API/DB, test corpus và hồi quy sau tích hợp. |
+| F02 Membership & Staff | Specify tại `19a2ba3`, đã mở Clarify D07. | 8 FR/UC/AT được truy vết. Chưa Plan/Implement phần khóa khẩn cấp. |
+| F03 Inventory & Catalog | Spec/Plan/Analyze `34aab4c`; T001–T003 và API/PG `294e67d`; UI/E2E `d436c2a`; Converge T010 và Acceptance Verification `0b8714c`. | Build/typecheck, Jest 14/14 gồm F01 và F03, Vitest 2/2, Chrome và Edge Compose 11/11. Đã xác minh quyền, tra cứu, tồn và hai cập nhật cạnh tranh trên PostgreSQL. Hồi quy sau fast-forward main: build, Jest 14/14, Vitest 2/2 và Chrome Compose 11/11 đều đạt. |
 
-**Đã kiểm chứng E2E-34 (Playwright), E2E-15 (HTTP với fixture giữ hàng) và E2E-27 (HTTP và UI tại ngưỡng).** 31 ca còn lại chờ tích hợp các feature liên quan. E2E-18 và E2E-28 cần F02 để chạy đầy đủ. Những ca bán hàng, giao hàng, hỗ trợ, đánh giá và báo cáo còn lại chờ các feature sở hữu theo danh mục nghiệm thu. Mỗi feature cập nhật mã ca, phụ thuộc thực tế và kết quả sau khi kiểm thử. [Roadmap](15-feature-roadmap.md) · [34 ca E2E](16-review-and-acceptance.md)
+Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-auth/quickstart.md) và [F03](../specs/003-inventory-catalog/quickstart.md). Cấu hình demo ở `.env` bị Git ignore. Compose dùng volume riêng theo project, PostgreSQL dev bind loopback. Node 24.24.0 dùng bản phân phối chính thức, trong phiên này giải nén vào thư mục TEMP `supermarket-node-24.24.0`. Lệnh vận hành và định danh demo xem [README](../README.md#chạy-f01).
 
-## Tiếp tục
-
-Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc nhóm việc đang làm bên dưới rồi tiếp tục từ task ghi nhận. Cập nhật nhật ký và commit tại mỗi nhóm Implement nhất quán, không chờ cuối feature.
-
-## Hồ sơ ủy quyền
+## Cổng kỹ thuật
 
 - Approval Authority: Project Owner
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Quyết định quản trị đã được chủ dự án phê duyệt ngày 2026-12-13. Trạng thái của từng cổng kỹ thuật được ghi khi vượt cổng.
+- Approval Status: Approved under delegated authority for F01/F03 local integration.
+- Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
-## Mốc Implement F01
+## Quyết định và dependency
 
-- T001–T003 nền tảng và schema tại ba5d20e. T004–T009 AUTH, portal và kiểm thử tại d1ef2b6. T010–T013 triển khai, vận hành và bổ sung Converge tại d3cb715 cùng commit nghiệm thu kế tiếp.
-- T012 đã ghi bằng chứng tại quickstart F01. Đã tích hợp, rồi chuyển sang F02 và F03.
-- Local PostgreSQL/Compose dùng volume riêng của dự án và DB kiểm thử riêng. Cấu hình tổng hợp nằm trong .env bị Git ignore. Node 24.24.0 đã giải nén trong TEMP supermarket-node-24.24.0. Bản cổng 8088 dùng stack và volume nghiệm thu riêng.
+F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07 cần chủ dự án quyết định tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
 
-## Cổng kỹ thuật F01
+| Feature còn lại | Phụ thuộc | Việc tiếp tục |
+| --- | --- | --- |
+| F02 | F01 | Ghi nhận D07 vào Clarify, tiếp tục workflow. |
+| F04 | F02, F03 | Chờ hoàn thành F02. |
+| F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
+| F06 | F05 | Chờ đơn và thanh toán. |
+| F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
+| F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
+| F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
+| F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
-- Approval Authority: Project Owner
-- Approval Mechanism: Delegated Approval
-- Technical Verification: Codex Agent
-- Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01 local integration.
-- Nghiệm thu cuối thuộc chủ dự án. CI từ xa và E2E liên feature chưa đủ dependency được theo dõi riêng.
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright, E2E-15 đạt qua HTTP với fixture giữ hàng và E2E-27 đạt qua HTTP và UI. 31 ca còn lại chưa chạy. E2E-18 chờ quản trị nhân viên F02. E2E-28 cần khóa hội viên F02 và đơn/hoàn tiền ở F05 để chạy đầy đủ. Snapshot giá và tự động xuất bán sẽ được kiểm chứng ở feature bán hàng tương ứng. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
-## Phát triển song song F03
-
-- F01 đã tích hợp tại 9d100a4 và hồi quy đạt sau tích hợp.
-- F02 giữ trên nhánh codex/002-membership-staff tại 19a2ba3, chờ chủ dự án quyết định D07.
-- Nhánh làm việc hiện tại: codex/003-inventory-catalog, từ main 9d100a4. Specify, Clarify theo baseline, Plan, Checklist, Tasks và Analyze đã hoàn thành. Implement đã có mã và bằng chứng thực thi. Đang chốt T009.
-- Hiện T001/T002/T003 và API cho T005/T007 đã được triển khai. Migration PostgreSQL 17 local và build đạt. Jest 14/14 gồm E2E-15/27 ở tầng HTTP PostgreSQL và ca cạnh tranh, Vitest 2/2. Mốc API 294e67d. Giao diện và ca trình duyệt chạy đạt trên Chrome Compose 11/11, trong đó 10 ca hồi quy F01. Mốc UI/E2E d436c2a. Converge T010 đã thêm kiểm tra viewport hẹp và đồng bộ mô tả row lock. Edge Compose 11/11. Bước kế tiếp hồi quy main sau tích hợp. CI GitHub chờ quyền riêng.
-
-## Cổng kỹ thuật F03 và bước tiếp tục
-
-- Approval Authority: Project Owner
-- Approval Mechanism: Delegated Approval
-- Technical Verification: Codex Agent
-- Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F03 local integration.
-- T001–T010 hoàn tất, bằng chứng tại quickstart F03. Kiểm tra main sau fast-forward, rồi chờ D07. Khi chủ dự án trả lời, tiếp tục nhánh F02 tại 19a2ba3, đồng bộ main để lấy F03, đặt feature pointer về specs/002-membership-staff và ghi quyết định vào Clarify trước Plan. Không có thay đổi F02 chưa commit. F04 cần F02 và F03.
+Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
