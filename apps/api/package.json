@@ -1,0 +1,39 @@
+{
+  "name": "@crm/api",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "dev": "node --watch -r ts-node/register src/main.ts",
+    "start": "node dist/main.js",
+    "migrate": "node dist/migrate.js",
+    "seed": "node dist/bootstrap.js seed",
+    "bootstrap": "node dist/bootstrap.js manager",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "typeorm": "1.1.2",
+    "pg": "^8.16.3",
+    "argon2": "^0.44.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "dotenv": "^17.2.0",
+    "class-validator": "^0.14.0",
+    "class-transformer": "^0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/express": "^5",
+    "@types/jest": "^30",
+    "@types/supertest": "^6",
+    "jest": "^30",
+    "ts-jest": "^29.4.6",
+    "supertest": "^7",
+    "typescript": "~5.9.3",
+    "ts-node": "^10.9.2"
+  }
+}

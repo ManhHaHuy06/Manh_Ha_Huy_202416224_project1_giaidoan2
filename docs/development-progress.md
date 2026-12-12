@@ -9,7 +9,7 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution ban đầu 1.0.0 tại `5263352`. |
 | Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
 | Còn lại | Tiếp tục Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing/Acceptance cho F01. Sau đó đi theo dependency F02–F10. |
-| Build, migration và kiểm thử | Chưa có ứng dụng, build, migration hay test runtime. Hai checklist yêu cầu đã được rà. Bằng chứng chạy ứng dụng thuộc T012, hiện đang chờ. CI từ xa chưa chạy. |
+| Build, migration và kiểm thử | Ứng dụng F01 đang triển khai. Build frontend/backend và migration/seed PostgreSQL 17 local đã chạy. Lần test backend gần nhất: policy đạt, HTTP integration lỗi 403 bất thường ở bước CSRF; đang chẩn đoán. Hai checklist yêu cầu đã được rà. Bằng chứng chạy ứng dụng thuộc T012, hiện đang chờ. CI từ xa chưa chạy. |
 | Quality Gate | F01 chưa đến cổng tích hợp kỹ thuật. F02–F10 chưa bắt đầu. |
 | Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đã được cấp sau Quality Gate. Push và merge GitHub cần quyền riêng. |
 
@@ -37,7 +37,7 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 
 ## Tiếp tục
 
-Kiểm tra nhánh, commit mới nhất và working tree. Áp dụng Constitution 2.0.0 và dùng `$speckit-plan` với feature pointer `specs/001-foundation-auth`. Cập nhật nhật ký sau mỗi giai đoạn quan trọng và khi chuyển feature.
+Kiểm tra nhánh, commit mới nhất, working tree và feature pointer. Đọc nhóm việc đang làm bên dưới rồi tiếp tục từ task ghi nhận. Cập nhật nhật ký và commit tại mỗi nhóm Implement nhất quán, không chờ cuối feature.
 
 ## Hồ sơ ủy quyền
 
@@ -46,3 +46,10 @@ Kiểm tra nhánh, commit mới nhất và working tree. Áp dụng Constitution
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
 - Quyết định quản trị đã được chủ dự án phê duyệt ngày 2026-12-13. Trạng thái của từng cổng kỹ thuật được ghi khi vượt cổng.
+
+## Nhóm Implement đang thực hiện
+
+- T001–T003: npm install trên Node 24.24.0, build hai workspace và migration PostgreSQL 17 đã kiểm chứng. Đang chốt commit cho phần nền tảng và giữ các phần triển khai AUTH chưa nghiệm thu trong working tree.
+- T004–T011: có mã API, UI, bootstrap, Docker và các ca test ban đầu. Các phần này chưa qua kiểm tra đầy đủ. HTTP integration nhận 403 ở bước CSRF. Tiếp theo: kiểm tra cách agent Supertest giữ cookie trên server thật, chạy lại unit/integration và đối chiếu bằng Playwright.
+- Local PostgreSQL đang chạy với volume của dự án và DB kiểm thử riêng. Cấu hình tổng hợp nằm trong .env bị Git ignore. Node 24.24.0 được giải nén ngoài repo ở TEMP supermarket-node-24.24.0. Đọc npm scripts và Compose để tiếp tục, không in bí mật.
+- T012, tích hợp main, F02–F10 còn chờ. Chưa chạy CI từ xa hoặc xác nhận Quality Gate.

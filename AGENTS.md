@@ -173,7 +173,7 @@ Không cần xin xác nhận cho từng chi tiết lập trình nhỏ nếu đã
 - Agent xác nhận Quality Gate trước tích hợp main cục bộ và chạy hồi quy sau tích hợp. Quality Gate gồm truy vết, build, migration, unit, integration, phân quyền, cạnh tranh và E2E khi áp dụng, Converge, tài liệu và commit. Ca còn thiếu dependency phải có trạng thái chờ, feature sở hữu và mốc chạy.
 - Hồ sơ từng cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval, Technical Verification: Codex Agent, Approval Basis: Constitution 2.0.0 và Quality Gate. Chỉ ghi Approval Status: Approved under delegated authority khi đủ bằng chứng.
 - Chủ dự án giữ quyết định nghiệp vụ, quyền, phạm vi, kiến trúc, stack, tiêu chí nghiệm thu, Constitution, nghiệm thu cuối và quyền push/merge GitHub. D07/D11 phải do chủ dự án quyết định. Dừng sau F10, trước F11.
-- Cập nhật nhật ký docs/development-progress.md sau mỗi giai đoạn quan trọng. Tiếp tục F01 từ Clarify hiện có.
+- Cập nhật docs/development-progress.md sau mỗi nhóm task Implement quan trọng và mỗi giai đoạn. Ghi task đang làm, thay đổi chưa commit, kết quả kiểm thử gần nhất và bước tiếp theo. Commit cục bộ tại các mốc nhất quán để khôi phục chính xác từ nhật ký và Git nếu phiên bị gián đoạn. Tiếp tục F01 từ Clarify hiện có.
 
 ## 9. Security and Data Protection
 
