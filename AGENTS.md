@@ -99,8 +99,9 @@ Constitution được xây dựng ở cấp toàn dự án sau khi chủ dự á
 6. `$speckit-analyze`
 7. `$speckit-implement`
 8. `$speckit-converge`
-9. Kiểm thử, nghiệm thu và rà soát thay đổi.
-10. Commit, push và merge theo quyền hạn được cấp.
+9. Testing.
+10. Acceptance Verification và rà soát thay đổi.
+11. Commit và tích hợp theo quyền hạn được cấp.
 
 Quy định:
 
@@ -138,7 +139,7 @@ Quy định:
 - Được phép tạo commit cục bộ trong phạm vi công việc đã được phê duyệt.
 - Chỉ push, merge hoặc thực hiện thay đổi trên repository từ xa khi chủ dự án cho phép.
 - Không force push, reset hard, xóa nhánh hoặc thực hiện thao tác phá hủy lịch sử khi chưa được phép.
-- Không tự động merge feature vào `main` khi chưa nghiệm thu.
+- Chỉ tích hợp feature vào `main` cục bộ khi đạt Quality Gate và có quyền tương ứng. Chạy hồi quy sau tích hợp.
 
 ## 8. Agent Autonomy and Approval Gates
 
@@ -165,6 +166,14 @@ Agent phải xin xác nhận trước khi:
 - Thực hiện thao tác có nguy cơ gây mất dữ liệu hoặc lịch sử Git.
 
 Không cần xin xác nhận cho từng chi tiết lập trình nhỏ nếu đã nằm trong thiết kế và nhiệm vụ được phê duyệt.
+
+### Ủy quyền kỹ thuật F01–F10
+
+- Chủ dự án phê duyệt đề xuất tại commit 14347b5 theo Constitution 2.0.0. Agent tự điều phối đủ các giai đoạn Spec Kit và xác nhận cổng kỹ thuật khi có bằng chứng. Các cổng phê duyệt kỹ thuật ở các mục trên áp dụng cơ chế ủy quyền này trong F01–F10.
+- Agent xác nhận Quality Gate trước tích hợp main cục bộ và chạy hồi quy sau tích hợp. Quality Gate gồm truy vết, build, migration, unit, integration, phân quyền, cạnh tranh và E2E khi áp dụng, Converge, tài liệu và commit. Ca còn thiếu dependency phải có trạng thái chờ, feature sở hữu và mốc chạy.
+- Hồ sơ từng cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval, Technical Verification: Codex Agent, Approval Basis: Constitution 2.0.0 và Quality Gate. Chỉ ghi Approval Status: Approved under delegated authority khi đủ bằng chứng.
+- Chủ dự án giữ quyết định nghiệp vụ, quyền, phạm vi, kiến trúc, stack, tiêu chí nghiệm thu, Constitution, nghiệm thu cuối và quyền push/merge GitHub. D07/D11 phải do chủ dự án quyết định. Dừng sau F10, trước F11.
+- Cập nhật nhật ký docs/development-progress.md sau mỗi giai đoạn quan trọng. Tiếp tục F01 từ Clarify hiện có.
 
 ## 9. Security and Data Protection
 

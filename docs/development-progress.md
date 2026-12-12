@@ -5,18 +5,18 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Phạm vi đợt phát triển | F01–F10, dừng trước F11. |
-| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Clarify, chờ cổng phê duyệt một lần cho cơ chế tự chủ. Bước kỹ thuật kế tiếp là Plan. |
-| Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution hiện hành 1.0.0 tại `5263352`. |
+| Feature và giai đoạn hiện tại | F01 Foundation & Authentication đã hoàn tất Clarify, đã có phê duyệt cơ chế tự chủ. Đang thực hiện Plan. |
+| Nhánh và mốc feature | `codex/001-foundation-auth`, mốc Clarify `2f98b71`, mốc Specify `b36d3b6`. Constitution ban đầu 1.0.0 tại `5263352`. |
 | Đã hoàn thành | Rà soát Baseline và UML, chốt kiến trúc, phê chuẩn Constitution 1.0.0, Specify và Clarify F01. Đã chuẩn bị dự thảo cơ chế quản trị và nhật ký này. |
-| Còn lại | Sau phê duyệt, áp dụng sửa đổi Constitution/AGENTS và tiếp tục Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing/Acceptance cho F01. Sau đó đi theo dependency F02–F10. |
+| Còn lại | Tiếp tục Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing/Acceptance cho F01. Sau đó đi theo dependency F02–F10. |
 | Build, migration và kiểm thử | Chưa có ứng dụng, build, migration hay test runtime. Checklist đặc tả F01 15/16, mục còn lại chờ bằng chứng chạy ứng dụng. CI từ xa chưa chạy. |
 | Quality Gate | F01 chưa đến cổng tích hợp kỹ thuật. F02–F10 chưa bắt đầu. |
-| Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đang chờ phê duyệt. Push và merge GitHub cần quyền riêng. |
+| Quyền Git | Chuẩn bị trên nhánh F01. Quyền tích hợp kỹ thuật cục bộ đã được cấp sau Quality Gate. Push và merge GitHub cần quyền riêng. |
 
 ## Quyết định và vấn đề mở
 
 - Baseline V1.1, sáu vai trò, kiến trúc TypeScript/NestJS/React/PostgreSQL 17 và Docker theo hồ sơ đã xác nhận. F01-C01–C10 chốt hai cổng đăng nhập, định danh, chính sách mật khẩu, giới hạn và vòng đời phiên, bootstrap/seed và phạm vi nghiệm thu hai môi trường. [Kiến trúc](architecture-decisions.md) · [Đặc tả F01](../specs/001-foundation-auth/spec.md)
-- Cổng hiện tại cần duyệt phạm vi ủy quyền kỹ thuật và tích hợp cục bộ. D07 thuộc phần khóa khẩn cấp của F02. D11 thuộc timeout và đối soát POS của F07. Đối chiếu phần nghiệp vụ còn mở khi đến từng feature. [Dự thảo ủy quyền](autonomous-development-governance-draft.md) · [Rà soát baseline](agent-baseline-review.md)
+- Chủ dự án đã duyệt phạm vi ủy quyền kỹ thuật và tích hợp cục bộ. D07 thuộc phần khóa khẩn cấp của F02. D11 thuộc timeout và đối soát POS của F07. Đối chiếu phần nghiệp vụ còn mở khi đến từng feature. [Dự thảo ủy quyền](autonomous-development-governance-draft.md) · [Rà soát baseline](agent-baseline-review.md)
 
 ## Dependency và nghiệm thu
 
@@ -35,6 +35,14 @@ Ngày cập nhật 2026-12-13. Nhật ký bám theo Git và bằng chứng thự
 
 **34 ca E2E đều chưa chạy.** E2E-34 về hành vi AUTH chờ F01. E2E-18 và E2E-28 cần F02 để chạy đầy đủ. Những ca bán hàng, giao hàng, hỗ trợ, đánh giá và báo cáo còn lại chờ các feature sở hữu theo danh mục nghiệm thu. Mỗi feature cập nhật mã ca, phụ thuộc thực tế và kết quả sau khi kiểm thử. [Roadmap](15-feature-roadmap.md) · [34 ca E2E](16-review-and-acceptance.md)
 
-## Tiếp tục sau khi có phê duyệt
+## Tiếp tục
 
-Kiểm tra nhánh, commit mới nhất và working tree. Xác minh phê duyệt dự thảo, áp dụng đúng các điều khoản được duyệt, rồi dùng `$speckit-plan` với feature pointer `specs/001-foundation-auth`. Cập nhật nhật ký sau mỗi giai đoạn quan trọng và khi chuyển feature.
+Kiểm tra nhánh, commit mới nhất và working tree. Áp dụng Constitution 2.0.0 và dùng `$speckit-plan` với feature pointer `specs/001-foundation-auth`. Cập nhật nhật ký sau mỗi giai đoạn quan trọng và khi chuyển feature.
+
+## Hồ sơ ủy quyền
+
+- Approval Authority: Project Owner
+- Approval Mechanism: Delegated Approval
+- Technical Verification: Codex Agent
+- Approval Basis: Constitution 2.0.0 và Quality Gate
+- Quyết định quản trị đã được chủ dự án phê duyệt ngày 2026-12-13. Trạng thái của từng cổng kỹ thuật được ghi khi vượt cổng.

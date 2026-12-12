@@ -1,15 +1,3 @@
-<!--
-Sync Impact Report
-- Phiên bản: scaffold chưa có phiên bản → 1.0.0, bản phê chuẩn đầu tiên.
-- Nguyên tắc: thay năm vị trí mẫu bằng mười nguyên tắc I–X của dự án.
-- Mục bổ sung: Ràng buộc nền tảng kỹ thuật, Quy trình và cổng phê duyệt.
-- Mục quản trị: điền thẩm quyền, quy trình sửa đổi và quy tắc phiên bản.
-- Mục nội dung bị loại bỏ: không có. Đã bỏ ví dụ và placeholder của mẫu.
-- Đồng bộ: Plan đọc Constitution tại runtime và đã có Constitution Check.
-  Analyze đọc Constitution để đối chiếu. Các template và skill dùng bản hiện có.
-- Phê chuẩn: chủ dự án đã phê chuẩn bản 1.0.0, có hiệu lực từ 2026-12-13.
--->
-
 # Supermarket CRM Constitution
 
 ## Core Principles
@@ -105,7 +93,7 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
 ### IX. Phát triển theo đặc tả
 
 - **MUST** áp dụng Constitution cho cả 11 feature. Theo thứ tự Specify, Clarify, Plan, Checklist,
-  Tasks, Analyze, Implement, Converge và Acceptance, cùng các cổng trong AGENTS.md.
+  Tasks, Analyze, Implement, Converge, Testing và Acceptance Verification, cùng các cổng trong AGENTS.md.
 - **MUST** hoàn tất các bước đến Analyze, giải quyết mâu thuẫn chặn và có phê duyệt
   đặc tả, thiết kế trước Implement. Converge chỉ xử lý phần còn thiếu trong phạm vi đã duyệt.
 - **Lý do.** Xác nhận yêu cầu và thiết kế trước khi viết mã giúp tránh hợp thức hóa sai khác về sau.
@@ -114,7 +102,7 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
 
 - **MUST** dùng nhánh riêng cho từng feature, bảo vệ thay đổi của người dùng và lịch sử Git.
   Commit cục bộ theo Conventional Commits, có mục đích rõ ràng và loại trừ dữ liệu nhạy cảm.
-  Push và merge cần quyền của chủ dự án. Merge vào main sau nghiệm thu.
+  Tích hợp main cục bộ theo ủy quyền chỉ sau Quality Gate. Push và merge GitHub cần quyền riêng.
 - **MUST** nghiệm thu theo tiêu chí đã duyệt và kết quả test thực tế. Kiểm tra hồi quy,
   truy vết, tài liệu, vấn đề còn mở và commit trước khi đóng feature.
 - **Lý do.** Lịch sử rõ ràng và bằng chứng nghiệm thu giúp kiểm soát thay đổi trên nhánh tích hợp.
@@ -149,6 +137,16 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
 
 ## Governance
 
+- Chủ dự án phê duyệt cơ chế ủy quyền tại commit 14347b5 ngày 2026-12-13. Trong F01–F10,
+  Codex Agent xác nhận các cổng kỹ thuật khi có đủ bằng chứng, giữ đủ các bước Spec Kit
+  và chỉ tích hợp main cục bộ sau Quality Gate, rồi chạy hồi quy. F11 nằm ngoài đợt ủy quyền.
+- Hồ sơ mỗi cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval,
+  Technical Verification: Codex Agent, Approval Basis: Constitution 2.0.0 và Quality Gate.
+  Chỉ ghi Approval Status: Approved under delegated authority khi đủ tiêu chí.
+- Chủ dự án giữ quyền quyết định nghiệp vụ, quyền truy cập, phạm vi, kiến trúc, stack,
+  tiêu chí nghiệm thu, Constitution và nghiệm thu cuối. Chuyển chủ dự án các quyết định
+  chưa có căn cứ hoặc lỗi chặn không thể xử lý an toàn. D07 và D11 cần quyết định riêng.
+
 - Constitution quy định nguyên tắc quản trị và kỹ thuật của dự án.
   Business Baseline và các quyết định đã phê duyệt là nguồn nghiệp vụ.
   Khi mâu thuẫn, dừng phần việc liên quan và trình chủ dự án xử lý theo phạm vi quyết định.
@@ -161,4 +159,4 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
   làm rõ không đổi nghĩa. Giữ ngày phê chuẩn ban đầu, cập nhật ngày sửa đổi khi thay đổi nội dung.
 - Mỗi feature lưu kết quả Constitution Check, bằng chứng nghiệm thu và điểm chưa xử lý.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 2.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13

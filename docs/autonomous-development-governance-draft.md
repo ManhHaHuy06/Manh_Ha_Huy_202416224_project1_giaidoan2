@@ -1,6 +1,6 @@
 # Dự thảo ủy quyền phát triển F01–F10
 
-**Trạng thái** — Chờ chủ dự án phê duyệt. Constitution 1.0.0 và AGENTS.md hiện hành tiếp tục chi phối công việc. Tài liệu này là bản sửa đổi đề xuất, chưa có hiệu lực.
+**Trạng thái** — Chủ dự án phê duyệt ngày 2026-12-13. Tài liệu lưu đề xuất tại commit 14347b5. Quy tắc hiện hành xem Constitution 2.0.0 và AGENTS.md.
 
 ## Căn cứ và phạm vi
 
