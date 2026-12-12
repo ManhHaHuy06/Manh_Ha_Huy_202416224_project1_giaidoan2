@@ -1,6 +1,6 @@
 # Specification Quality Checklist: F01 — Foundation & Authentication
 
-**Purpose**: Rà soát chất lượng đặc tả ở cuối Specify trước khi chủ dự án xem xét.
+**Purpose**: Rà soát chất lượng đặc tả sau Clarify trước khi chủ dự án phê duyệt.
 **Created**: 2026-12-13
 **Feature**: [F01 spec](../spec.md)
 
@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [x] Không còn marker chưa xử lý của Specify. Các quyết định cần chủ dự án xem xét được liệt kê trong mục Câu hỏi dành cho Clarify.
-- [x] Các hành vi đã xác nhận có kết quả quan sát được. Chính sách chưa duyệt được ghi riêng và cần chốt trước Plan.
+- [x] Không còn marker chưa xử lý của Specify. Mười quyết định F01-C01–C10 đã được ghi nhận. Chi tiết thiết kế dành cho Plan.
+- [x] Các hành vi đã xác nhận có kết quả quan sát được. Các chính sách xác thực đã chốt có ca kiểm chứng tương ứng.
 - [x] Success criteria đo được bằng số vai trò, tập ca nghiệm thu, lần tái lập và kích thước từ NFR.
 - [x] Success criteria mô tả kết quả, không phụ thuộc framework, cơ sở dữ liệu hay công cụ build.
 - [x] Các luồng chính có Given–When–Then và gắn với AT hoặc tiêu chí Foundation.
@@ -31,4 +31,4 @@
 
 ## Notes
 
-Checklist đánh giá chất lượng tài liệu, chưa chứng minh hệ thống đạt tiêu chí khi chạy. Ba nhóm câu hỏi được giữ trong đặc tả để chủ dự án rà soát trước Clarify, gồm định danh và điểm vào, mật khẩu và phiên, bootstrap và dữ liệu demo. D07 và D11 thuộc feature tương ứng.
+Checklist đánh giá chất lượng tài liệu, chưa chứng minh hệ thống đạt tiêu chí khi chạy. Hai lượt Clarify đã chốt hành vi F01. Schema, contract, cơ chế bảo mật và cấu hình vận hành được xác định ở Plan sau khi phê duyệt đặc tả. D07 và D11 thuộc feature tương ứng.
