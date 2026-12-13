@@ -1,0 +1,3703 @@
+{
+  "provenance": "Static TypeScript AST. Return expressions reference service implementations. Examples excluded when no confirmed safe data shape.",
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "source": "../18-source-documents/apps/api/src/app.module.ts",
+      "line": 25,
+      "controller": "HealthController",
+      "handler": "health",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [],
+      "checksCsrf": false,
+      "implementation": [
+        "await this.db.query('SELECT 1');",
+        "return { status: 'ok' };"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 18,
+      "controller": "AuthController",
+      "handler": "csrf",
+      "decorators": [
+        "Get('csrf')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "res",
+          "type": "Response",
+          "binding": [
+            "Res({ passthrough: true })"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return issueCsrf(req, res, readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 23,
+      "controller": "AuthController",
+      "handler": "login",
+      "decorators": [
+        "Post('login')",
+        "HttpCode(200)"
+      ],
+      "parameters": [
+        {
+          "name": "input",
+          "type": "LoginInput",
+          "binding": [
+            "Body()"
+          ]
+        },
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "res",
+          "type": "Response",
+          "binding": [
+            "Res({ passthrough: true })"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "const result = await this.auth.login(input, req.ip ?? 'unknown');",
+        "if (result.kind === 'limited') {\r\n      res.setHeader('Retry-After', result.retryAfter);\r\n      throw new HttpException('Tạm thời chưa thể đăng nhập. Vui lòng thử lại sau.', 429);\r\n    }",
+        "if (result.kind === 'denied') throw new UnauthorizedException('Thông tin đăng nhập không hợp lệ.');",
+        "res.cookie(sessionCookie, result.token, { ...cookieOptions(req), maxAge: eightHoursMs });",
+        "issueCsrf(req, res, result.token);",
+        "return result.account;"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 38,
+      "controller": "AuthController",
+      "handler": "me",
+      "decorators": [
+        "ApiCookieAuth()",
+        "Get('me')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.auth.me(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/landing/:role",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 44,
+      "controller": "AuthController",
+      "handler": "landing",
+      "decorators": [
+        "ApiCookieAuth()",
+        "Get('landing/:role')"
+      ],
+      "parameters": [
+        {
+          "name": "role",
+          "type": "string",
+          "binding": [
+            "Param('role')"
+          ]
+        },
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.auth.landing(readSession(req), role);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/accounts/:id",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 50,
+      "controller": "AuthController",
+      "handler": "ownAccount",
+      "decorators": [
+        "ApiCookieAuth()",
+        "Get('accounts/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id')"
+          ]
+        },
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.auth.ownAccount(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/activity",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 56,
+      "controller": "AuthController",
+      "handler": "activity",
+      "decorators": [
+        "ApiCookieAuth()",
+        "Post('activity')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.auth.activity(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 64,
+      "controller": "AuthController",
+      "handler": "logout",
+      "decorators": [
+        "Post('logout')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "res",
+          "type": "Response",
+          "binding": [
+            "Res({ passthrough: true })"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "await this.auth.logout(readSession(req));",
+        "res.clearCookie(sessionCookie, cookieOptions(req));",
+        "issueCsrf(req, res);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password",
+      "source": "../18-source-documents/apps/api/src/auth/auth.controller.ts",
+      "line": 73,
+      "controller": "AuthController",
+      "handler": "changePassword",
+      "decorators": [
+        "ApiCookieAuth()",
+        "Post('password')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "input",
+          "type": "PasswordInput",
+          "binding": [
+            "Body()"
+          ]
+        },
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "res",
+          "type": "Response",
+          "binding": [
+            "Res({ passthrough: true })"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "await this.auth.changePassword(readSession(req), input);",
+        "res.clearCookie(sessionCookie, cookieOptions(req));",
+        "issueCsrf(req, res);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/delivery/queue",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 36,
+      "controller": "DeliveryController",
+      "handler": "queue",
+      "decorators": [
+        "Get('queue')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.delivery.queue(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/delivery/assigned",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 39,
+      "controller": "DeliveryController",
+      "handler": "assigned",
+      "decorators": [
+        "Get('assigned')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.delivery.assigned(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/delivery/history",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 42,
+      "controller": "DeliveryController",
+      "handler": "history",
+      "decorators": [
+        "Get('history')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.delivery.history(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/delivery/orders/:id/claim",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 45,
+      "controller": "DeliveryController",
+      "handler": "claim",
+      "decorators": [
+        "Post('orders/:id/claim')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.delivery.claim(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/delivery/assignments/:id/start",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 51,
+      "controller": "DeliveryController",
+      "handler": "start",
+      "decorators": [
+        "Post('assignments/:id/start')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.delivery.start(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/delivery/assignments/:id/return",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 57,
+      "controller": "DeliveryController",
+      "handler": "returnOrder",
+      "decorators": [
+        "Post('assignments/:id/return')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "ReasonInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.delivery.returnOrder(readSession(req), id, input.reason);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/delivery/assignments/:id/complete",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 63,
+      "controller": "DeliveryController",
+      "handler": "complete",
+      "decorators": [
+        "Post('assignments/:id/complete')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CompleteInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.delivery.complete(readSession(req), id, input.codReceived);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/delivery/assignments/:id/fail",
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "line": 69,
+      "controller": "DeliveryController",
+      "handler": "fail",
+      "decorators": [
+        "Post('assignments/:id/fail')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "FailInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.delivery.fail(readSession(req), id, input.reason, input.stockReturned);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog/categories",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 13,
+      "controller": "CatalogController",
+      "handler": "categories",
+      "decorators": [
+        "Get('categories')"
+      ],
+      "parameters": [],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.publicCategories();"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog/products",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 16,
+      "controller": "CatalogController",
+      "handler": "products",
+      "decorators": [
+        "Get('products')"
+      ],
+      "parameters": [
+        {
+          "name": "filter",
+          "type": "CatalogFilter",
+          "binding": [
+            "Query()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.publicProducts(filter);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog/products/:id",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 19,
+      "controller": "CatalogController",
+      "handler": "product",
+      "decorators": [
+        "Get('products/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.publicProduct(id);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/categories",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 31,
+      "controller": "InventoryController",
+      "handler": "categories",
+      "decorators": [
+        "Get('categories')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.categories(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/categories",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 34,
+      "controller": "InventoryController",
+      "handler": "createCategory",
+      "decorators": [
+        "Post('categories')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "CategoryCreate",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.createCategory(readSession(req), body);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/categories/:id",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 40,
+      "controller": "InventoryController",
+      "handler": "updateCategory",
+      "decorators": [
+        "Patch('categories/:id')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "CategoryUpdate",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.updateCategory(readSession(req), id, body);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/products",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 47,
+      "controller": "InventoryController",
+      "handler": "products",
+      "decorators": [
+        "Get('products')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.products(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/products",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 50,
+      "controller": "InventoryController",
+      "handler": "createProduct",
+      "decorators": [
+        "Post('products')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "ProductInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.saveProduct(readSession(req), body);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/products/:id",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 56,
+      "controller": "InventoryController",
+      "handler": "updateProduct",
+      "decorators": [
+        "Patch('products/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "ProductInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.saveProduct(readSession(req), body, id);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/products/:id/price",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 62,
+      "controller": "InventoryController",
+      "handler": "changePrice",
+      "decorators": [
+        "Patch('products/:id/price')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "PriceInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.changePrice(readSession(req), id, body.price);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/products/:id/movements",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 69,
+      "controller": "InventoryController",
+      "handler": "history",
+      "decorators": [
+        "Get('products/:id/movements')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.inventory.history(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/products/:id/movements",
+      "source": "../18-source-documents/apps/api/src/inventory/inventory.controller.ts",
+      "line": 74,
+      "controller": "InventoryController",
+      "handler": "move",
+      "decorators": [
+        "Post('products/:id/movements')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', new ParseUUIDPipe({ version: '4' }))"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "MovementInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.inventory.move(readSession(req), id, body);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/members/register",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 13,
+      "controller": "MembersController",
+      "handler": "register",
+      "decorators": [
+        "Post('register')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "Registration",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.register(body);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/members/me",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 19,
+      "controller": "MembersController",
+      "handler": "profile",
+      "decorators": [
+        "Get('me')",
+        "ApiCookieAuth()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.membership.ownProfile(readSession(req));"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/members/me",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 23,
+      "controller": "MembersController",
+      "handler": "changeProfile",
+      "decorators": [
+        "Patch('me')",
+        "ApiCookieAuth()",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "ProfileInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.changeProfile(readSession(req),body);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/members/me/addresses",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 31,
+      "controller": "MembersController",
+      "handler": "addresses",
+      "decorators": [
+        "Get('me/addresses')",
+        "ApiCookieAuth()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.membership.addresses(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/members/me/addresses",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 35,
+      "controller": "MembersController",
+      "handler": "createAddress",
+      "decorators": [
+        "Post('me/addresses')",
+        "ApiCookieAuth()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "AddressInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.saveAddress(readSession(req),body);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/members/me/addresses/:id",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 42,
+      "controller": "MembersController",
+      "handler": "updateAddress",
+      "decorators": [
+        "Patch('me/addresses/:id')",
+        "ApiCookieAuth()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "AddressInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.saveAddress(readSession(req),body,id);"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/members/me/addresses/:id",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 49,
+      "controller": "MembersController",
+      "handler": "deleteAddress",
+      "decorators": [
+        "Delete('me/addresses/:id')",
+        "ApiCookieAuth()",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.deleteAddress(readSession(req),id);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/members/search",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 57,
+      "controller": "MembersController",
+      "handler": "search",
+      "decorators": [
+        "Get('search')",
+        "ApiCookieAuth()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "filter",
+          "type": "MemberSearch",
+          "binding": [
+            "Query()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.membership.search(readSession(req),filter.q);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/members/:id/status",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 63,
+      "controller": "MembersController",
+      "handler": "changeStatus",
+      "decorators": [
+        "Patch(':id/status')",
+        "ApiCookieAuth()",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "StatusInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.changeStatus(readSession(req),id,body,'member');"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 78,
+      "controller": "StaffController",
+      "handler": "list",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.membership.staff(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/staff",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 81,
+      "controller": "StaffController",
+      "handler": "create",
+      "decorators": [
+        "Post()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "StaffCreate",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.createStaff(readSession(req),body);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/staff/:id",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 87,
+      "controller": "StaffController",
+      "handler": "update",
+      "decorators": [
+        "Patch(':id')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "StaffInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.updateStaff(readSession(req),id,body);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/staff/:id/status",
+      "source": "../18-source-documents/apps/api/src/membership/membership.controller.ts",
+      "line": 94,
+      "controller": "StaffController",
+      "handler": "status",
+      "decorators": [
+        "Patch(':id/status')",
+        "HttpCode(204)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "StatusInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.membership.changeStatus(readSession(req),id,body,'staff');"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pos/attempts",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 78,
+      "controller": "PosController",
+      "handler": "attempts",
+      "decorators": [
+        "Get('attempts')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.pos.list(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pos/attempts/:id",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 81,
+      "controller": "PosController",
+      "handler": "attempt",
+      "decorators": [
+        "Get('attempts/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.pos.detail(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pos/attempts",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 86,
+      "controller": "PosController",
+      "handler": "start",
+      "decorators": [
+        "Post('attempts')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "PosRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.pos.create(readSession(req), input);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pos/attempts/:id/cash",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 92,
+      "controller": "PosController",
+      "handler": "cash",
+      "decorators": [
+        "Post('attempts/:id/cash')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CashRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.payments.cash(readSession(req), id, input.received);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pos/attempts/:id/simulate",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 98,
+      "controller": "PosController",
+      "handler": "simulate",
+      "decorators": [
+        "Post('attempts/:id/simulate')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "SimulationRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.payments.simulate(readSession(req), id, input.success);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pos/invoices",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 104,
+      "controller": "PosController",
+      "handler": "invoices",
+      "decorators": [
+        "Get('invoices')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.pos.list(readSession(req), true);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pos/invoices/:id",
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "line": 107,
+      "controller": "PosController",
+      "handler": "invoice",
+      "decorators": [
+        "Get('invoices/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.pos.detail(readSession(req), id, true);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/promotions",
+      "source": "../18-source-documents/apps/api/src/promotion/promotion.controller.ts",
+      "line": 14,
+      "controller": "PromotionController",
+      "handler": "list",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.promotion.list(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/promotions",
+      "source": "../18-source-documents/apps/api/src/promotion/promotion.controller.ts",
+      "line": 17,
+      "controller": "PromotionController",
+      "handler": "create",
+      "decorators": [
+        "Post()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CampaignInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.promotion.save(readSession(req),input);"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/promotions/:id",
+      "source": "../18-source-documents/apps/api/src/promotion/promotion.controller.ts",
+      "line": 23,
+      "controller": "PromotionController",
+      "handler": "update",
+      "decorators": [
+        "Patch(':id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CampaignInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.promotion.save(readSession(req),input,id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/promotions/preview",
+      "source": "../18-source-documents/apps/api/src/promotion/promotion.controller.ts",
+      "line": 29,
+      "controller": "PromotionController",
+      "handler": "preview",
+      "decorators": [
+        "Post('preview')",
+        "HttpCode(200)"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "PreviewInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.promotion.preview(readSession(req),input);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/operations",
+      "source": "../18-source-documents/apps/api/src/reports/reports.module.ts",
+      "line": 32,
+      "controller": "ReportsController",
+      "handler": "operations",
+      "decorators": [
+        "Get('operations')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "query",
+          "type": "ReportQuery",
+          "binding": [
+            "Query()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.auth.authorizedTransaction(readSession(req), 'SUPPORT_MANAGER', async manager => {\r\n      if (!validDate(query.start) || !validDate(query.end) || query.start >= query.end) {\r\n        throw new BadRequestException('Kỳ báo cáo không hợp lệ.');\r\n      }\r\n      const [report] = await manager.query(operationsSql, [query.start,query.end,query.channel]);\r\n      return report.metrics;\r\n    });"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews/own/:kind/:id",
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "line": 36,
+      "controller": "ReviewController",
+      "handler": "own",
+      "decorators": [
+        "Get('own/:kind/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "ReviewKind",
+          "binding": [
+            "Param('kind',new ParseEnumPipe(ReviewKind))"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.reviews.own(readSession(req),kind,id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/reviews/own/:kind/:id",
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "line": 41,
+      "controller": "ReviewController",
+      "handler": "create",
+      "decorators": [
+        "Post('own/:kind/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "ReviewKind",
+          "binding": [
+            "Param('kind',new ParseEnumPipe(ReviewKind))"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "ReviewRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.reviews.create(readSession(req),kind,id,input.stars,input.comment);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews/internal/:kind",
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "line": 50,
+      "controller": "ReviewController",
+      "handler": "list",
+      "decorators": [
+        "Get('internal/:kind')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "ReviewKind",
+          "binding": [
+            "Param('kind',new ParseEnumPipe(ReviewKind))"
+          ]
+        },
+        {
+          "name": "page",
+          "type": "ReviewPage",
+          "binding": [
+            "Query()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.reviews.internal(readSession(req),kind,page.offset);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews/internal/:kind/:id",
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "line": 55,
+      "controller": "ReviewController",
+      "handler": "read",
+      "decorators": [
+        "Get('internal/:kind/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "ReviewKind",
+          "binding": [
+            "Param('kind',new ParseEnumPipe(ReviewKind))"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id',ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.reviews.internal(readSession(req),kind,0,id);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/loyalty",
+      "source": "../18-source-documents/apps/api/src/sales/loyalty.controller.ts",
+      "line": 13,
+      "controller": "LoyaltyController",
+      "handler": "get",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.loyalty.get(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/orders",
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "line": 38,
+      "controller": "OrdersController",
+      "handler": "list",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.orders.list(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/orders/:id",
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "line": 43,
+      "controller": "OrdersController",
+      "handler": "detail",
+      "decorators": [
+        "Get(':id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.orders.detail(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/orders/:id/cancel",
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "line": 48,
+      "controller": "OrdersController",
+      "handler": "cancel",
+      "decorators": [
+        "Post(':id/cancel')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.orders.cancel(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/orders/:id/payment-attempts",
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "line": 54,
+      "controller": "OrdersController",
+      "handler": "pay",
+      "decorators": [
+        "Post(':id/payment-attempts')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "AttemptRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.payments.start(readSession(req), id, input.simulateFailure);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/orders",
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "line": 60,
+      "controller": "OrdersController",
+      "handler": "create",
+      "decorators": [
+        "Post()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CheckoutRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.checkout.create(readSession(req), input);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/cart",
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "line": 21,
+      "controller": "SalesController",
+      "handler": "get",
+      "decorators": [
+        "Get()"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.cart.get(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/cart/offers",
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "line": 26,
+      "controller": "SalesController",
+      "handler": "offers",
+      "decorators": [
+        "Get('offers')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.cart.offers(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/cart/items/:productId",
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "line": 31,
+      "controller": "SalesController",
+      "handler": "add",
+      "decorators": [
+        "Post('items/:productId')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "productId",
+          "type": "string",
+          "binding": [
+            "Param('productId', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CartLineInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.cart.update(readSession(req), productId, input.quantity, true);"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sales/cart/items/:productId",
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "line": 37,
+      "controller": "SalesController",
+      "handler": "set",
+      "decorators": [
+        "Put('items/:productId')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "productId",
+          "type": "string",
+          "binding": [
+            "Param('productId', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "CartLineInput",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.cart.update(readSession(req), productId, input.quantity);"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sales/cart/items/:productId",
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "line": 43,
+      "controller": "SalesController",
+      "handler": "remove",
+      "decorators": [
+        "Delete('items/:productId')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "productId",
+          "type": "string",
+          "binding": [
+            "Param('productId', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.cart.update(readSession(req), productId, null);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/support/tickets",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 46,
+      "controller": "SupportController",
+      "handler": "tickets",
+      "decorators": [
+        "Get('tickets')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.support.list(readSession(req));"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/support/tickets/:id",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 49,
+      "controller": "SupportController",
+      "handler": "ticket",
+      "decorators": [
+        "Get('tickets/:id')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.support.detail(readSession(req), id);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 54,
+      "controller": "SupportController",
+      "handler": "create",
+      "decorators": [
+        "Post('tickets')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "TicketRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.create(readSession(req), input);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/messages",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 60,
+      "controller": "SupportController",
+      "handler": "send",
+      "decorators": [
+        "Post('tickets/:id/messages')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "TextRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.send(readSession(req), id, input.text);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/wait",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 66,
+      "controller": "SupportController",
+      "handler": "wait",
+      "decorators": [
+        "Post('tickets/:id/wait')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.transition(readSession(req), id, 'wait');"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/resolve",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 72,
+      "controller": "SupportController",
+      "handler": "resolve",
+      "decorators": [
+        "Post('tickets/:id/resolve')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "TextRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.transition(readSession(req), id, 'resolve', input.text);"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/reopen",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 78,
+      "controller": "SupportController",
+      "handler": "reopen",
+      "decorators": [
+        "Post('tickets/:id/reopen')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.transition(readSession(req), id, 'reopen');"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/close",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 84,
+      "controller": "SupportController",
+      "handler": "close",
+      "decorators": [
+        "Post('tickets/:id/close')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.transition(readSession(req), id, 'close');"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/support/availability",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 90,
+      "controller": "SupportController",
+      "handler": "availability",
+      "decorators": [
+        "Get('availability')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.support.availability(readSession(req));"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/support/availability",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 93,
+      "controller": "SupportController",
+      "handler": "setAvailability",
+      "decorators": [
+        "Patch('availability')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "AvailabilityRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.setAvailability(readSession(req), input.available);"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/support/recipients",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 99,
+      "controller": "SupportController",
+      "handler": "recipients",
+      "decorators": [
+        "Get('recipients')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        }
+      ],
+      "checksCsrf": false,
+      "implementation": [
+        "return this.support.recipients(readSession(req));"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/support/tickets/:id/transfer",
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "line": 102,
+      "controller": "SupportController",
+      "handler": "transfer",
+      "decorators": [
+        "Post('tickets/:id/transfer')"
+      ],
+      "parameters": [
+        {
+          "name": "req",
+          "type": "Request",
+          "binding": [
+            "Req()"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "binding": [
+            "Param('id', ParseUUIDPipe)"
+          ]
+        },
+        {
+          "name": "input",
+          "type": "TransferRequest",
+          "binding": [
+            "Body()"
+          ]
+        }
+      ],
+      "checksCsrf": true,
+      "implementation": [
+        "checkCsrf(req);",
+        "return this.support.transfer(readSession(req), id, input.recipientId);"
+      ]
+    }
+  ],
+  "validation": {
+    "LoginInput · apps/api/src/auth/types.ts": {
+      "source": "../18-source-documents/apps/api/src/auth/types.ts",
+      "fields": [
+        {
+          "field": "portal",
+          "type": "Portal",
+          "optional": false,
+          "validation": [
+            "ApiProperty({ enum: ['customer', 'staff'] })",
+            "IsIn(['customer', 'staff'])"
+          ],
+          "line": 6
+        },
+        {
+          "field": "identifier",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "ApiProperty()",
+            "IsString()",
+            "MinLength(1)",
+            "MaxLength(128)"
+          ],
+          "line": 10
+        },
+        {
+          "field": "password",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "ApiProperty({ writeOnly: true })",
+            "IsString()",
+            "MinLength(1)",
+            "MaxLength(256)"
+          ],
+          "line": 16
+        }
+      ]
+    },
+    "PasswordInput · apps/api/src/auth/types.ts": {
+      "source": "../18-source-documents/apps/api/src/auth/types.ts",
+      "fields": [
+        {
+          "field": "currentPassword",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "ApiProperty({ writeOnly: true })",
+            "IsString()",
+            "MinLength(1)",
+            "MaxLength(256)"
+          ],
+          "line": 24
+        },
+        {
+          "field": "newPassword",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "ApiProperty({ writeOnly: true })",
+            "IsString()",
+            "MinLength(1)",
+            "MaxLength(128)"
+          ],
+          "line": 30
+        }
+      ]
+    },
+    "ReasonInput · apps/api/src/delivery/delivery.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "fields": [
+        {
+          "field": "reason",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(({ value }) => typeof value === 'string' ? value.trim() : value)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(500)"
+          ],
+          "line": 10
+        }
+      ]
+    },
+    "FailInput · apps/api/src/delivery/delivery.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "fields": [
+        {
+          "field": "stockReturned",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 18
+        }
+      ]
+    },
+    "CompleteInput · apps/api/src/delivery/delivery.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/delivery/delivery.controller.ts",
+      "fields": [
+        {
+          "field": "codReceived",
+          "type": "number",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsInt()",
+            "Min(0)",
+            "Max(Number.MAX_SAFE_INTEGER)"
+          ],
+          "line": 23
+        }
+      ]
+    },
+    "CategoryUpdate · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "name",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(120)"
+          ],
+          "line": 8
+        },
+        {
+          "field": "active",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 11
+        }
+      ]
+    },
+    "CategoryCreate · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "code",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(64)"
+          ],
+          "line": 16
+        }
+      ]
+    },
+    "PriceInput · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "price",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(intMax)"
+          ],
+          "line": 21
+        }
+      ]
+    },
+    "ProductInput · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "categoryId",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsUUID('4')"
+          ],
+          "line": 26
+        },
+        {
+          "field": "sku",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(64)"
+          ],
+          "line": 29
+        },
+        {
+          "field": "barcode",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(64)"
+          ],
+          "line": 32
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(180)"
+          ],
+          "line": 35
+        },
+        {
+          "field": "unit",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(40)"
+          ],
+          "line": 38
+        },
+        {
+          "field": "threshold",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(intMax)"
+          ],
+          "line": 41
+        },
+        {
+          "field": "active",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 44
+        }
+      ]
+    },
+    "MovementInput · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "kind",
+          "type": "'REPLENISH' | 'ADJUST'",
+          "optional": false,
+          "validation": [
+            "IsIn(['REPLENISH', 'ADJUST'])"
+          ],
+          "line": 49
+        },
+        {
+          "field": "delta",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(-intMax)",
+            "Max(intMax)"
+          ],
+          "line": 52
+        },
+        {
+          "field": "reason",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(500)"
+          ],
+          "line": 55
+        }
+      ]
+    },
+    "CatalogFilter · apps/api/src/inventory/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/inventory/dto.ts",
+      "fields": [
+        {
+          "field": "q",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "Transform(trim)",
+            "IsString()",
+            "MaxLength(120)"
+          ],
+          "line": 60
+        },
+        {
+          "field": "categoryId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID('4')"
+          ],
+          "line": 63
+        }
+      ]
+    },
+    "NameInput · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "name",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(120)"
+          ],
+          "line": 10
+        }
+      ]
+    },
+    "Registration · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "mobile",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(32)"
+          ],
+          "line": 15
+        },
+        {
+          "field": "password",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsString()",
+            "MaxLength(128)"
+          ],
+          "line": 18
+        }
+      ]
+    },
+    "ProfileInput · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "email",
+          "type": "string | null",
+          "optional": true,
+          "validation": [
+            "Transform(trim)",
+            "IsOptional()",
+            "IsEmail()",
+            "MaxLength(254)"
+          ],
+          "line": 23
+        },
+        {
+          "field": "birthDate",
+          "type": "string | null",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "Matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+            "IsDateString({ strict: true })"
+          ],
+          "line": 26
+        }
+      ]
+    },
+    "AddressInput · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "recipientName",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(120)"
+          ],
+          "line": 31
+        },
+        {
+          "field": "recipientPhone",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(32)"
+          ],
+          "line": 34
+        },
+        {
+          "field": "ward",
+          "type": "typeof wards[number]",
+          "optional": false,
+          "validation": [
+            "IsIn(wards)"
+          ],
+          "line": 37
+        },
+        {
+          "field": "detail",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(300)"
+          ],
+          "line": 40
+        },
+        {
+          "field": "isDefault",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 43
+        }
+      ]
+    },
+    "MemberSearch · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "q",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "MaxLength(120)"
+          ],
+          "line": 48
+        }
+      ]
+    },
+    "StaffInput · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "username",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(64)"
+          ],
+          "line": 53
+        },
+        {
+          "field": "role",
+          "type": "EmployeeRole",
+          "optional": false,
+          "validation": [
+            "IsIn(employeeRoles)"
+          ],
+          "line": 56
+        }
+      ]
+    },
+    "StaffCreate · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "password",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsString()",
+            "MaxLength(128)"
+          ],
+          "line": 61
+        }
+      ]
+    },
+    "StatusInput · apps/api/src/membership/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/membership/dto.ts",
+      "fields": [
+        {
+          "field": "status",
+          "type": "'ACTIVE' | 'LOCKED'",
+          "optional": false,
+          "validation": [
+            "IsIn(['ACTIVE', 'LOCKED'])"
+          ],
+          "line": 66
+        },
+        {
+          "field": "reason",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(500)"
+          ],
+          "line": 69
+        }
+      ]
+    },
+    "PosLine · apps/api/src/pos/pos.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "fields": [
+        {
+          "field": "productId",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsUUID()"
+          ],
+          "line": 11
+        },
+        {
+          "field": "quantity",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(2147483647)"
+          ],
+          "line": 14
+        }
+      ]
+    },
+    "PosRequest · apps/api/src/pos/pos.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "fields": [
+        {
+          "field": "requestId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 21
+        },
+        {
+          "field": "saleId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 25
+        },
+        {
+          "field": "memberId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 29
+        },
+        {
+          "field": "promotionId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 33
+        },
+        {
+          "field": "points",
+          "optional": false,
+          "default": "0",
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(Number.MAX_SAFE_INTEGER)"
+          ],
+          "line": 37
+        },
+        {
+          "field": "consent",
+          "optional": false,
+          "default": "false",
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 42
+        },
+        {
+          "field": "method",
+          "type": "'CASH' | 'TRANSFER'",
+          "optional": false,
+          "validation": [
+            "IsIn(['CASH', 'TRANSFER'])"
+          ],
+          "line": 45
+        },
+        {
+          "field": "simulation",
+          "type": "'SUCCESS' | 'FAILURE' | 'WAIT'",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsIn(['SUCCESS', 'FAILURE', 'WAIT'])"
+          ],
+          "line": 48
+        },
+        {
+          "field": "lines",
+          "type": "PosLine[]",
+          "optional": false,
+          "validation": [
+            "IsArray()",
+            "ArrayMinSize(1)",
+            "ArrayMaxSize(50)",
+            "ValidateNested({ each: true })",
+            "Type(() => PosLine)"
+          ],
+          "line": 52
+        }
+      ]
+    },
+    "CashRequest · apps/api/src/pos/pos.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "fields": [
+        {
+          "field": "received",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(Number.MAX_SAFE_INTEGER)"
+          ],
+          "line": 61
+        }
+      ]
+    },
+    "SimulationRequest · apps/api/src/pos/pos.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/pos/pos.controller.ts",
+      "fields": [
+        {
+          "field": "success",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 68
+        }
+      ]
+    },
+    "CampaignInput · apps/api/src/promotion/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/promotion/dto.ts",
+      "fields": [
+        {
+          "field": "name",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(160)"
+          ],
+          "line": 9
+        },
+        {
+          "field": "active",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 11
+        },
+        {
+          "field": "kind",
+          "type": "'FIXED'|'PERCENT'",
+          "optional": false,
+          "validation": [
+            "IsIn(['FIXED','PERCENT'])"
+          ],
+          "line": 13
+        },
+        {
+          "field": "value",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(maxInteger)"
+          ],
+          "line": 15
+        },
+        {
+          "field": "cap",
+          "type": "number | null",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsInt()",
+            "Min(1)",
+            "Max(maxInteger)"
+          ],
+          "line": 17
+        },
+        {
+          "field": "minimum",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(maxInteger)"
+          ],
+          "line": 19
+        },
+        {
+          "field": "channel",
+          "type": "Channel|'BOTH'",
+          "optional": false,
+          "validation": [
+            "IsIn(['ONLINE','POS','BOTH'])"
+          ],
+          "line": 21
+        },
+        {
+          "field": "startsAt",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsDateString({strict:true})",
+            "Matches(/(?:Z|[+-]\\d{2}:\\d{2})$/)"
+          ],
+          "line": 23
+        },
+        {
+          "field": "endsAt",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsDateString({strict:true})",
+            "Matches(/(?:Z|[+-]\\d{2}:\\d{2})$/)"
+          ],
+          "line": 25
+        },
+        {
+          "field": "memberLimit",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(maxInteger)"
+          ],
+          "line": 27
+        }
+      ]
+    },
+    "PreviewLine · apps/api/src/promotion/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/promotion/dto.ts",
+      "fields": [
+        {
+          "field": "productId",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsUUID('4')"
+          ],
+          "line": 32
+        },
+        {
+          "field": "quantity",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(10000)"
+          ],
+          "line": 34
+        }
+      ]
+    },
+    "PreviewInput · apps/api/src/promotion/dto.ts": {
+      "source": "../18-source-documents/apps/api/src/promotion/dto.ts",
+      "fields": [
+        {
+          "field": "memberId",
+          "type": "string | null",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID('4')"
+          ],
+          "line": 39
+        },
+        {
+          "field": "lines",
+          "type": "PreviewLine[]",
+          "optional": false,
+          "validation": [
+            "IsArray()",
+            "ArrayMinSize(1)",
+            "ArrayMaxSize(50)",
+            "ValidateNested({each:true})",
+            "Type(() => PreviewLine)"
+          ],
+          "line": 42
+        }
+      ]
+    },
+    "ReportQuery · apps/api/src/reports/reports.module.ts": {
+      "source": "../18-source-documents/apps/api/src/reports/reports.module.ts",
+      "fields": [
+        {
+          "field": "start",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsString()",
+            "Matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+          ],
+          "line": 11
+        },
+        {
+          "field": "end",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsString()",
+            "Matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+          ],
+          "line": 14
+        },
+        {
+          "field": "channel",
+          "type": "'ALL' | 'ONLINE' | 'POS'",
+          "optional": true,
+          "default": "'ALL'",
+          "validation": [
+            "IsOptional()",
+            "IsIn(['ALL','ONLINE','POS'])"
+          ],
+          "line": 17
+        }
+      ]
+    },
+    "ReviewRequest · apps/api/src/reviews/review.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "fields": [
+        {
+          "field": "stars",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(5)"
+          ],
+          "line": 10
+        },
+        {
+          "field": "comment",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "Transform(({ value }) => typeof value === 'string' ? value.trim() : value)",
+            "IsOptional()",
+            "IsString()",
+            "MaxLength(2000)"
+          ],
+          "line": 15
+        }
+      ]
+    },
+    "ReviewPage · apps/api/src/reviews/review.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/reviews/review.controller.ts",
+      "fields": [
+        {
+          "field": "offset",
+          "optional": false,
+          "default": "0",
+          "validation": [
+            "Type(() => Number)",
+            "IsInt()",
+            "Min(0)",
+            "Max(2147483647)"
+          ],
+          "line": 23
+        }
+      ]
+    },
+    "CheckoutRequest · apps/api/src/sales/orders.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "fields": [
+        {
+          "field": "addressId",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsUUID()"
+          ],
+          "line": 11
+        },
+        {
+          "field": "method",
+          "type": "PaymentMethod",
+          "optional": false,
+          "validation": [
+            "IsIn(['COD', 'PREPAID'])"
+          ],
+          "line": 14
+        },
+        {
+          "field": "promotionId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 17
+        },
+        {
+          "field": "points",
+          "optional": false,
+          "default": "0",
+          "validation": [
+            "IsInt()",
+            "Min(0)",
+            "Max(Number.MAX_SAFE_INTEGER)"
+          ],
+          "line": 21
+        }
+      ]
+    },
+    "AttemptRequest · apps/api/src/sales/orders.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/sales/orders.controller.ts",
+      "fields": [
+        {
+          "field": "simulateFailure",
+          "optional": false,
+          "default": "false",
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 28
+        }
+      ]
+    },
+    "CartLineInput · apps/api/src/sales/sales.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/sales/sales.controller.ts",
+      "fields": [
+        {
+          "field": "quantity",
+          "type": "number",
+          "optional": false,
+          "validation": [
+            "IsInt()",
+            "Min(1)",
+            "Max(2147483647)"
+          ],
+          "line": 9
+        }
+      ]
+    },
+    "TicketRequest · apps/api/src/support/support.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "fields": [
+        {
+          "field": "subject",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(160)"
+          ],
+          "line": 12
+        },
+        {
+          "field": "category",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(80)"
+          ],
+          "line": 15
+        },
+        {
+          "field": "message",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(4000)"
+          ],
+          "line": 18
+        },
+        {
+          "field": "orderId",
+          "type": "string",
+          "optional": true,
+          "validation": [
+            "IsOptional()",
+            "IsUUID()"
+          ],
+          "line": 21
+        }
+      ]
+    },
+    "TextRequest · apps/api/src/support/support.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "fields": [
+        {
+          "field": "text",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "Transform(trim)",
+            "IsString()",
+            "IsNotEmpty()",
+            "MaxLength(4000)"
+          ],
+          "line": 26
+        }
+      ]
+    },
+    "AvailabilityRequest · apps/api/src/support/support.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "fields": [
+        {
+          "field": "available",
+          "type": "boolean",
+          "optional": false,
+          "validation": [
+            "IsBoolean()"
+          ],
+          "line": 31
+        }
+      ]
+    },
+    "TransferRequest · apps/api/src/support/support.controller.ts": {
+      "source": "../18-source-documents/apps/api/src/support/support.controller.ts",
+      "fields": [
+        {
+          "field": "recipientId",
+          "type": "string",
+          "optional": false,
+          "validation": [
+            "IsUUID()"
+          ],
+          "line": 36
+        }
+      ]
+    }
+  }
+}

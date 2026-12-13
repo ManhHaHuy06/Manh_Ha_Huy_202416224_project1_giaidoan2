@@ -1,0 +1,2844 @@
+{
+  "provenance": "Static declarations in JSX, including shared declarations; condition expressions are lexical, not authorization decisions.",
+  "modules": {
+    "apps/web/src/App.tsx": {
+      "source": "../18-source-documents/apps/web/src/App.tsx",
+      "actions": [
+        {
+          "control": "Form.Item",
+          "line": 71,
+          "label": "{customer ? 'Số điện thoại' : 'Tên đăng nhập'}",
+          "attributes": {
+            "name": "\"identifier\"",
+            "label": "{customer ? 'Số điện thoại' : 'Tên đăng nhập'}",
+            "rules": "{[{ required: true, message: 'Vui lòng nhập định danh đăng nhập.' }]}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 75,
+          "label": "\"Mật khẩu\"",
+          "attributes": {
+            "name": "\"password\"",
+            "label": "\"Mật khẩu\"",
+            "rules": "{[{ required: true, message: 'Vui lòng nhập mật khẩu.' }]}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 78,
+          "label": "Đăng nhập",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}",
+            "block": true,
+            "size": "\"large\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 80,
+          "label": "{customer ? 'Dành cho nhân viên và quản lý' : 'Dành cho hội viên'}",
+          "attributes": {
+            "to": "{loginPath(customer ? 'staff' : 'customer')}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 83,
+          "label": "Xem danh mục mua sắm",
+          "attributes": {
+            "to": "\"/danh-muc\""
+          },
+          "visibilityConditions": [
+            "customer"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 83,
+          "label": "Đăng ký hội viên",
+          "attributes": {
+            "to": "\"/dang-ky\""
+          },
+          "visibilityConditions": [
+            "customer"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 133,
+          "label": "Về trang đăng nhập",
+          "attributes": {
+            "to": "{login}"
+          },
+          "visibilityConditions": [
+            "!account && error"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 137,
+          "label": "Báo cáo hoạt động",
+          "attributes": {
+            "to": "\"/bao-cao\""
+          },
+          "visibilityConditions": [
+            "account.role === 'SUPPORT_MANAGER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 138,
+          "label": "Quản lý khuyến mãi",
+          "attributes": {
+            "to": "\"/khuyen-mai\""
+          },
+          "visibilityConditions": [
+            "account.role === 'SUPPORT_MANAGER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 139,
+          "label": "Kiểm tra ưu đãi",
+          "attributes": {
+            "to": "\"/uu-dai\""
+          },
+          "visibilityConditions": [
+            "['CUSTOMER','CASHIER'].includes(account.role)",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 140,
+          "label": "Hồ sơ và địa chỉ",
+          "attributes": {
+            "to": "\"/hoi-vien\""
+          },
+          "visibilityConditions": [
+            "account.role === 'CUSTOMER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 141,
+          "label": "Tra cứu hội viên",
+          "attributes": {
+            "to": "\"/tra-cuu-hoi-vien\""
+          },
+          "visibilityConditions": [
+            "['SUPPORT_MANAGER','SUPPORT_STAFF','CASHIER'].includes(account.role)",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 142,
+          "label": "Danh sách nhân viên",
+          "attributes": {
+            "to": "\"/nhan-vien\""
+          },
+          "visibilityConditions": [
+            "account.role === 'SUPPORT_MANAGER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 143,
+          "label": "Hỗ trợ khách hàng",
+          "attributes": {
+            "to": "\"/ho-tro\""
+          },
+          "visibilityConditions": [
+            "['CUSTOMER', 'SUPPORT_STAFF', 'SUPPORT_MANAGER'].includes(account.role)",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 144,
+          "label": "Bán hàng tại quầy",
+          "attributes": {
+            "to": "\"/ban-tai-quay\""
+          },
+          "visibilityConditions": [
+            "account.role === 'CASHIER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 145,
+          "label": "Đơn giao hàng",
+          "attributes": {
+            "to": "\"/giao-hang\""
+          },
+          "visibilityConditions": [
+            "account.role === 'DELIVERY_STAFF'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 146,
+          "label": "Danh mục và tồn kho",
+          "attributes": {
+            "to": "\"/ton-kho\""
+          },
+          "visibilityConditions": [
+            "account.role === 'INVENTORY_STAFF'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 147,
+          "label": "Xem danh mục",
+          "attributes": {
+            "to": "\"/danh-muc\""
+          },
+          "visibilityConditions": [
+            "['CUSTOMER', 'CASHIER'].includes(account.role)",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 149,
+          "label": "Giỏ hàng",
+          "attributes": {
+            "to": "\"/gio-hang\""
+          },
+          "visibilityConditions": [
+            "account.role === 'CUSTOMER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 149,
+          "label": "Đơn hàng",
+          "attributes": {
+            "to": "\"/don-hang\""
+          },
+          "visibilityConditions": [
+            "account.role === 'CUSTOMER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 149,
+          "label": "Điểm hội viên",
+          "attributes": {
+            "to": "\"/diem\""
+          },
+          "visibilityConditions": [
+            "account.role === 'CUSTOMER'",
+            "account"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 151,
+          "label": "{changing ? 'Đóng' : 'Đổi mật khẩu'}",
+          "attributes": {
+            "onClick": "{() => setChanging(!changing)}",
+            "disabled": "{busy}"
+          },
+          "visibilityConditions": [
+            "account"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 152,
+          "label": "Đăng xuất",
+          "attributes": {
+            "type": "\"primary\"",
+            "onClick": "{() => void action(auth.logout)}",
+            "loading": "{busy && !changing}"
+          },
+          "visibilityConditions": [
+            "account"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 156,
+          "label": "\"Mật khẩu hiện tại\"",
+          "attributes": {
+            "name": "\"currentPassword\"",
+            "label": "\"Mật khẩu hiện tại\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "changing",
+            "account"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 159,
+          "label": "\"Mật khẩu mới\"",
+          "attributes": {
+            "name": "\"newPassword\"",
+            "label": "\"Mật khẩu mới\"",
+            "extra": "\"Sử dụng từ 15 đến 64 ký tự.\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "changing",
+            "account"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 163,
+          "label": "Lưu mật khẩu",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "changing",
+            "account"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/Catalog.tsx": {
+      "source": "../18-source-documents/apps/web/src/Catalog.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 66,
+          "label": "Supermarket CRM",
+          "attributes": {
+            "to": "\"/dang-nhap\"",
+            "style": "{{color:'white'}}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 69,
+          "label": "Về danh mục",
+          "attributes": {
+            "to": "\"/danh-muc\""
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 71,
+          "label": "\"Tìm sản phẩm\"",
+          "attributes": {
+            "label": "\"Tìm sản phẩm\"",
+            "name": "\"q\""
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 72,
+          "label": "\"Danh mục\"",
+          "attributes": {
+            "label": "\"Danh mục\"",
+            "name": "\"categoryId\""
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 72,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "style": "{{ minWidth: 160 }}",
+            "options": "{categories.map(item => ({ label: item.name, value: item.id }))}"
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 74,
+          "label": "<Button type=\"primary\" htmlType=\"submit\">Tìm kiếm</Button>",
+          "attributes": {},
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 74,
+          "label": "Tìm kiếm",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\""
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 77,
+          "label": "Xem giỏ hàng",
+          "attributes": {
+            "to": "\"/gio-hang\""
+          },
+          "visibilityConditions": [
+            "member"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 82,
+          "label": "{item.name}",
+          "attributes": {
+            "to": "{'/danh-muc/' + item.id}"
+          },
+          "visibilityConditions": [
+            "id"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 84,
+          "label": "Thêm vào giỏ",
+          "attributes": {
+            "loading": "{adding === item.id}",
+            "disabled": "{Boolean(adding) || item.available < 1}",
+            "onClick": "{() => void add(item)}"
+          },
+          "visibilityConditions": [
+            "member"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/CustomerSupport.tsx": {
+      "source": "../18-source-documents/apps/web/src/CustomerSupport.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 114,
+          "label": "Về khu vực tài khoản",
+          "attributes": {
+            "to": "{'/khu-vuc/' + role}"
+          },
+          "visibilityConditions": [
+            "role"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 114,
+          "label": "Về đăng nhập",
+          "attributes": {
+            "to": "{login}"
+          },
+          "visibilityConditions": [
+            "role"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 116,
+          "label": "Tra cứu phản hồi",
+          "attributes": {
+            "to": "\"/phan-hoi\""
+          },
+          "visibilityConditions": [
+            "(role === 'SUPPORT_STAFF' || role === 'SUPPORT_MANAGER')"
+          ]
+        },
+        {
+          "control": "Switch",
+          "line": 119,
+          "label": "\"Sẵn sàng nhận việc\"",
+          "attributes": {
+            "aria-label": "\"Sẵn sàng nhận việc\"",
+            "checked": "{available}",
+            "loading": "{busy}",
+            "onChange": "{value => void run(async () =>\r\n          setAvailable((await writeCrm<{available:boolean}>('PATCH','/support/availability',{available:value})).available),\r\n        )}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_STAFF'"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 130,
+          "label": "\"Chủ đề\"",
+          "attributes": {
+            "label": "\"Chủ đề\"",
+            "name": "\"subject\"",
+            "rules": "{[{ required:true, whitespace:true }]}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 133,
+          "label": "\"Nhóm yêu cầu\"",
+          "attributes": {
+            "label": "\"Nhóm yêu cầu\"",
+            "name": "\"category\"",
+            "rules": "{[{ required:true, whitespace:true }]}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 136,
+          "label": "\"Đơn liên quan\"",
+          "attributes": {
+            "label": "\"Đơn liên quan\"",
+            "name": "\"orderId\""
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 137,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "placeholder": "\"Có thể bỏ trống\"",
+            "options": "{orders.map(order => ({\r\n              value:order.id,label:'Đơn '+order.id.slice(0,8),\r\n            }))}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 141,
+          "label": "\"Nội dung yêu cầu\"",
+          "attributes": {
+            "label": "\"Nội dung yêu cầu\"",
+            "name": "\"message\"",
+            "rules": "{[{ required:true, whitespace:true }]}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 144,
+          "label": "Gửi yêu cầu",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER'"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 152,
+          "label": "Xem yêu cầu {ticket.subject}",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void run(async () => {\r\n            setTarget(undefined);\r\n            setResolving(false);\r\n            replyForm.resetFields();\r\n            await readTicket(ticket.id);\r\n          })}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 171,
+          "label": "{resolving ? 'Kết quả giải quyết' : 'Tin nhắn'}",
+          "attributes": {
+            "label": "{resolving ? 'Kết quả giải quyết' : 'Tin nhắn'}",
+            "name": "\"text\"",
+            "rules": "{[{ required:true, whitespace:true }]}"
+          },
+          "visibilityConditions": [
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 175,
+          "label": "{resolving ? 'Lưu kết quả' : 'Gửi tin nhắn'}",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 176,
+          "label": "Quay lại",
+          "attributes": {
+            "onClick": "{() => { setResolving(false); replyForm.resetFields(); }}"
+          },
+          "visibilityConditions": [
+            "resolving",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 178,
+          "label": "Chờ khách phản hồi",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void submit('wait')}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_STAFF' && detail.status === 'IN_PROGRESS'",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 180,
+          "label": "Ghi kết quả giải quyết",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => { replyForm.resetFields(); setResolving(true); }}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_STAFF' && ['IN_PROGRESS','WAITING_CUSTOMER'].includes(detail.status) && !resolving",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 182,
+          "label": "Yêu cầu xử lý lại",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void submit('reopen')}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER' && detail.status === 'RESOLVED'",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Popconfirm",
+          "line": 183,
+          "label": "\"Xác nhận đã giải quyết yêu cầu?\"",
+          "attributes": {
+            "title": "\"Xác nhận đã giải quyết yêu cầu?\"",
+            "onConfirm": "{() => submit('close')}",
+            "okText": "\"Xác nhận\"",
+            "cancelText": "\"Quay lại\""
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER' && detail.status === 'RESOLVED'",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 184,
+          "label": "Xác nhận đóng",
+          "attributes": {
+            "disabled": "{busy}"
+          },
+          "visibilityConditions": [
+            "role === 'CUSTOMER' && detail.status === 'RESOLVED'",
+            "role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 190,
+          "label": "\"Nhân viên nhận bàn giao\"",
+          "attributes": {
+            "aria-label": "\"Nhân viên nhận bàn giao\"",
+            "value": "{target}",
+            "onChange": "{setTarget}",
+            "placeholder": "\"Nhân viên nhận bàn giao\"",
+            "onOpenChange": "{open => { if (open) void getCrm<Recipient[]>('/support/recipients').then(setRecipients).catch(cause => setError(messageFor(cause))); }}",
+            "style": "{{ minWidth:190 }}",
+            "options": "{recipients.filter(row => row.id !== detail.assigneeId).map(row => ({\r\n              value:row.id,label:row.name+' · '+row.code,\r\n            }))}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_MANAGER' && detail.assigneeId && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 195,
+          "label": "Chuyển giao",
+          "attributes": {
+            "disabled": "{busy || !target}",
+            "onClick": "{() => void submit('transfer',{recipientId:target})}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_MANAGER' && detail.assigneeId && detail.status !== 'CLOSED'",
+            "detail"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/Delivery.tsx": {
+      "source": "../18-source-documents/apps/web/src/Delivery.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 74,
+          "label": "Khu vực giao hàng",
+          "attributes": {
+            "to": "\"/khu-vuc/DELIVERY_STAFF\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 77,
+          "label": "Đăng nhập nội bộ",
+          "attributes": {
+            "to": "\"/noi-bo/dang-nhap\""
+          },
+          "visibilityConditions": [
+            "signIn"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 81,
+          "label": "Làm mới",
+          "attributes": {
+            "onClick": "{() => void run(async () => undefined)}",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 94,
+          "label": "Bắt đầu giao",
+          "attributes": {
+            "type": "\"primary\"",
+            "disabled": "{busy}",
+            "onClick": "{() => void act(path + 'start')}"
+          },
+          "visibilityConditions": [
+            "order.status === 'ASSIGNED'"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 95,
+          "label": "Trả đơn",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => setEditing({ id: order.id, command: 'return' })}"
+          },
+          "visibilityConditions": [
+            "order.status === 'ASSIGNED'"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 97,
+          "label": "Xác nhận giao thành công",
+          "attributes": {
+            "type": "\"primary\"",
+            "disabled": "{busy}",
+            "onClick": "{() => setEditing({ id: order.id, command: 'complete' })}"
+          },
+          "visibilityConditions": [
+            "order.status === 'ASSIGNED'"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 100,
+          "label": "Báo giao thất bại",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => setEditing({ id: order.id, command: 'fail' })}"
+          },
+          "visibilityConditions": [
+            "order.status === 'ASSIGNED'"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 105,
+          "label": "\"Số tiền COD đã thu\"",
+          "attributes": {
+            "label": "\"Số tiền COD đã thu\"",
+            "name": "\"codReceived\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "command === 'complete' && order.method === 'COD'",
+            "command"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 109,
+          "label": "{command === 'return' ? 'Lý do trả đơn' : 'Lý do giao thất bại'}",
+          "attributes": {
+            "label": "{command === 'return' ? 'Lý do trả đơn' : 'Lý do giao thất bại'}",
+            "name": "\"reason\"",
+            "rules": "{[{ required: true, whitespace: true }]}"
+          },
+          "visibilityConditions": [
+            "command !== 'complete'",
+            "command"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 113,
+          "label": "<Checkbox>Hàng đã về kho</Checkbox>",
+          "attributes": {
+            "name": "\"stockReturned\"",
+            "valuePropName": "\"checked\"",
+            "initialValue": "{false}",
+            "rules": "{[{ validator: (_, checked) => checked ? Promise.resolve() : Promise.reject(new Error('Hàng phải về kho trước khi xác nhận.')) }]}"
+          },
+          "visibilityConditions": [
+            "command === 'fail'",
+            "command"
+          ]
+        },
+        {
+          "control": "Checkbox",
+          "line": 115,
+          "label": "Hàng đã về kho",
+          "attributes": {},
+          "visibilityConditions": [
+            "command === 'fail'",
+            "command"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 118,
+          "label": "Lưu kết quả giao",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "command"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 119,
+          "label": "Quay lại",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => setEditing(undefined)}"
+          },
+          "visibilityConditions": [
+            "command"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 129,
+          "label": "Nhận đơn",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void act('orders/' + row.orderId + '/claim')}"
+          },
+          "visibilityConditions": []
+        }
+      ]
+    },
+    "apps/web/src/Inventory.tsx": {
+      "source": "../18-source-documents/apps/web/src/Inventory.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 86,
+          "label": "Supermarket CRM",
+          "attributes": {
+            "to": "\"/khu-vuc/INVENTORY_STAFF\"",
+            "style": "{{color:'white'}}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 93,
+          "label": "Thêm danh mục",
+          "attributes": {
+            "onClick": "{() => selectCategory()}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 97,
+          "label": "Sửa danh mục",
+          "attributes": {
+            "onClick": "{() => selectCategory(row)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 103,
+          "label": "\"Mã danh mục\"",
+          "attributes": {
+            "label": "\"Mã danh mục\"",
+            "name": "\"code\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "!category",
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 104,
+          "label": "\"Tên danh mục\"",
+          "attributes": {
+            "label": "\"Tên danh mục\"",
+            "name": "\"name\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 105,
+          "label": "\"Danh mục hoạt động\"",
+          "attributes": {
+            "label": "\"Danh mục hoạt động\"",
+            "name": "\"active\"",
+            "valuePropName": "\"checked\""
+          },
+          "visibilityConditions": [
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Switch",
+          "line": 105,
+          "label": "",
+          "attributes": {},
+          "visibilityConditions": [
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 106,
+          "label": "Lưu danh mục",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 107,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEdit(null)}"
+          },
+          "visibilityConditions": [
+            "edit === 'category'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 111,
+          "label": "Thêm sản phẩm",
+          "attributes": {
+            "onClick": "{() => selectProduct()}",
+            "disabled": "{!categories.length}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 119,
+          "label": "Sửa sản phẩm",
+          "attributes": {
+            "onClick": "{() => selectProduct(row)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 120,
+          "label": "Biến động",
+          "attributes": {
+            "onClick": "{() => { setMovement(row); movementForm.resetFields(); movementForm.setFieldsValue({ kind: 'REPLENISH' }); setEdit('movement'); setHistory(undefined); }}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 121,
+          "label": "Lịch sử",
+          "attributes": {
+            "onClick": "{() => void showHistory(row)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 130,
+          "label": "\"Danh mục sản phẩm\"",
+          "attributes": {
+            "label": "\"Danh mục sản phẩm\"",
+            "name": "\"categoryId\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 131,
+          "label": "",
+          "attributes": {
+            "showSearch": true,
+            "optionFilterProp": "\"label\"",
+            "options": "{categories.map(item => ({ value: item.id, label: item.name }))}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 134,
+          "label": "{label}",
+          "attributes": {
+            "key": "{key}",
+            "name": "{key}",
+            "label": "{label}",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 135,
+          "label": "\"Giá VNĐ\"",
+          "attributes": {
+            "name": "\"price\"",
+            "label": "\"Giá VNĐ\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 136,
+          "label": "\"Ngưỡng cảnh báo\"",
+          "attributes": {
+            "name": "\"threshold\"",
+            "label": "\"Ngưỡng cảnh báo\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 137,
+          "label": "\"Đang bán\"",
+          "attributes": {
+            "name": "\"active\"",
+            "label": "\"Đang bán\"",
+            "valuePropName": "\"checked\""
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Switch",
+          "line": 137,
+          "label": "",
+          "attributes": {},
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 138,
+          "label": "Lưu sản phẩm",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 139,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEdit(null)}"
+          },
+          "visibilityConditions": [
+            "edit === 'product'",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 144,
+          "label": "\"Loại biến động\"",
+          "attributes": {
+            "label": "\"Loại biến động\"",
+            "name": "\"kind\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 145,
+          "label": "",
+          "attributes": {
+            "options": "{[{ value:'REPLENISH', label:'Bổ sung' }, { value:'ADJUST', label:'Điều chỉnh' }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 147,
+          "label": "\"Số lượng thay đổi\"",
+          "attributes": {
+            "label": "\"Số lượng thay đổi\"",
+            "name": "\"delta\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 148,
+          "label": "\"Lý do\"",
+          "attributes": {
+            "label": "\"Lý do\"",
+            "name": "\"reason\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 149,
+          "label": "Lưu biến động",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 150,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEdit(null)}"
+          },
+          "visibilityConditions": [
+            "edit === 'movement' && movement",
+            "ready"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/Membership.tsx": {
+      "source": "../18-source-documents/apps/web/src/Membership.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 21,
+          "label": "Supermarket CRM",
+          "attributes": {
+            "to": "{role ? '/khu-vuc/' + role : '/dang-nhap'}",
+            "style": "{{color:'white'}}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 47,
+          "label": "\"Họ và tên\"",
+          "attributes": {
+            "label": "\"Họ và tên\"",
+            "name": "\"name\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 48,
+          "label": "\"Số điện thoại\"",
+          "attributes": {
+            "label": "\"Số điện thoại\"",
+            "name": "\"mobile\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 49,
+          "label": "\"Mật khẩu\"",
+          "attributes": {
+            "label": "\"Mật khẩu\"",
+            "name": "\"password\"",
+            "rules": "{required}",
+            "extra": "\"Từ 15 đến 64 ký tự.\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 50,
+          "label": "Tạo tài khoản",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 79,
+          "label": "\"Họ và tên\"",
+          "attributes": {
+            "label": "\"Họ và tên\"",
+            "name": "\"name\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 80,
+          "label": "\"Email\"",
+          "attributes": {
+            "label": "\"Email\"",
+            "name": "\"email\""
+          },
+          "visibilityConditions": [
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 81,
+          "label": "\"Ngày sinh\"",
+          "attributes": {
+            "label": "\"Ngày sinh\"",
+            "name": "\"birthDate\""
+          },
+          "visibilityConditions": [
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 82,
+          "label": "Lưu hồ sơ",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 85,
+          "label": "Thêm địa chỉ",
+          "attributes": {
+            "onClick": "{() => setEditing('new')}"
+          },
+          "visibilityConditions": [
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 89,
+          "label": "Sửa địa chỉ",
+          "attributes": {
+            "onClick": "{() => setEditing(address)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Popconfirm",
+          "line": 90,
+          "label": "\"Xóa địa chỉ này?\"",
+          "attributes": {
+            "title": "\"Xóa địa chỉ này?\"",
+            "okText": "\"Xóa\"",
+            "cancelText": "\"Hủy\"",
+            "onConfirm": "{() => operation.run(async () => {\r\n              await writeCrm('DELETE','/members/me/addresses/' + address.id); await refreshAddresses(); setEditing(undefined);\r\n            },'Đã xóa địa chỉ.')}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 92,
+          "label": "Xóa địa chỉ",
+          "attributes": {
+            "danger": true
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 99,
+          "label": "\"Người nhận\"",
+          "attributes": {
+            "label": "\"Người nhận\"",
+            "name": "\"recipientName\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 100,
+          "label": "\"Điện thoại người nhận\"",
+          "attributes": {
+            "label": "\"Điện thoại người nhận\"",
+            "name": "\"recipientPhone\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 101,
+          "label": "\"Phường\"",
+          "attributes": {
+            "label": "\"Phường\"",
+            "name": "\"ward\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 101,
+          "label": "",
+          "attributes": {
+            "options": "{wards}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 102,
+          "label": "\"Địa chỉ chi tiết\"",
+          "attributes": {
+            "label": "\"Địa chỉ chi tiết\"",
+            "name": "\"detail\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 103,
+          "label": "\"Địa chỉ mặc định\"",
+          "attributes": {
+            "label": "\"Địa chỉ mặc định\"",
+            "name": "\"isDefault\"",
+            "valuePropName": "\"checked\""
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Switch",
+          "line": 103,
+          "label": "",
+          "attributes": {},
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 104,
+          "label": "Lưu địa chỉ",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 104,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEditing(undefined)}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "profile"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 138,
+          "label": "Thêm nhân viên",
+          "attributes": {
+            "onClick": "{() => {setEditing('new');setTarget(undefined);}}"
+          },
+          "visibilityConditions": [
+            "staff",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 140,
+          "label": "\"Mã, tên hoặc số điện thoại\"",
+          "attributes": {
+            "label": "\"Mã, tên hoặc số điện thoại\"",
+            "name": "\"q\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "staff",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 141,
+          "label": "Tìm hội viên",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "staff",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 149,
+          "label": "Sửa nhân viên",
+          "attributes": {
+            "onClick": "{() => {setEditing(row);setTarget(undefined);}}"
+          },
+          "visibilityConditions": [
+            "staff"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 150,
+          "label": "{row.status === 'LOCKED' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}",
+          "attributes": {
+            "onClick": "{() => {setTarget(row);setEditing(undefined);}}"
+          },
+          "visibilityConditions": [
+            "role === 'SUPPORT_MANAGER' && row.status"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 160,
+          "label": "\"Họ và tên\"",
+          "attributes": {
+            "label": "\"Họ và tên\"",
+            "name": "\"name\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 161,
+          "label": "\"Tên đăng nhập nội bộ\"",
+          "attributes": {
+            "label": "\"Tên đăng nhập nội bộ\"",
+            "name": "\"username\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 162,
+          "label": "\"Vai trò\"",
+          "attributes": {
+            "label": "\"Vai trò\"",
+            "name": "\"role\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 162,
+          "label": "",
+          "attributes": {
+            "options": "{roles}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 163,
+          "label": "\"Mật khẩu ban đầu\"",
+          "attributes": {
+            "label": "\"Mật khẩu ban đầu\"",
+            "name": "\"password\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing === 'new'",
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 164,
+          "label": "Lưu nhân viên",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 164,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEditing(undefined)}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 173,
+          "label": "\"Lý do\"",
+          "attributes": {
+            "label": "\"Lý do\"",
+            "name": "\"reason\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "target",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 174,
+          "label": "Xác nhận trạng thái",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "target",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 174,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setTarget(undefined)}"
+          },
+          "visibilityConditions": [
+            "target",
+            "ready"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/OperationalReports.tsx": {
+      "source": "../18-source-documents/apps/web/src/OperationalReports.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 82,
+          "label": "Về trang quản lý",
+          "attributes": {
+            "to": "\"/khu-vuc/SUPPORT_MANAGER\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 97,
+          "label": "Xem báo cáo",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": []
+        }
+      ]
+    },
+    "apps/web/src/PointOfSale.tsx": {
+      "source": "../18-source-documents/apps/web/src/PointOfSale.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 152,
+          "label": "Khu vực thu ngân",
+          "attributes": {
+            "to": "\"/khu-vuc/CASHIER\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 155,
+          "label": "Đăng nhập nội bộ",
+          "attributes": {
+            "to": "\"/noi-bo/dang-nhap\""
+          },
+          "visibilityConditions": [
+            "needLogin"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 160,
+          "label": "Tìm sản phẩm",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void run(async () =>\r\n            setProducts(await getCrm('/catalog/products', { q: query })))}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 162,
+          "label": "\"Sản phẩm POS\"",
+          "attributes": {
+            "aria-label": "\"Sản phẩm POS\"",
+            "showSearch": true,
+            "optionFilterProp": "\"label\"",
+            "value": "{product}",
+            "onChange": "{setProduct}",
+            "style": "{{ minWidth: 210 }}",
+            "options": "{products.map(row => ({\r\n              value: row.id, label: row.barcode + ' · ' + row.name,\r\n            }))}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 166,
+          "label": "Thêm vào giao dịch",
+          "attributes": {
+            "disabled": "{busy || !product || lines.length >= 50}",
+            "onClick": "{selectProduct}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 175,
+          "label": "Xóa",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => changeLines(lines.filter(row => row.productId !== line.productId))}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 181,
+          "label": "Tìm hội viên",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void run(async () =>\r\n            setMembers(await getCrm('/members/search', { q: memberQuery })))}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 185,
+          "label": "\"Hội viên\"",
+          "attributes": {
+            "label": "\"Hội viên\"",
+            "name": "\"memberId\""
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 186,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "placeholder": "\"Khách vãng lai\"",
+            "onChange": "{invalidateOffers}",
+            "options": "{members.map(row => ({ value: row.id, label: row.memberCode + ' · ' + row.name }))}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 190,
+          "label": "Tìm ưu đãi",
+          "attributes": {
+            "disabled": "{busy || !lines.length}",
+            "onClick": "{() => void run(async () => {\r\n              const result = await writeCrm<{ offers: Offer[] }>('POST', '/promotions/preview', {\r\n                memberId, lines: lines.map(({ productId, quantity }) => ({ productId, quantity })),\r\n              });\r\n              setOffers(result.offers);\r\n              form.setFieldValue('promotionId', undefined);\r\n            })}"
+          },
+          "visibilityConditions": [
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 197,
+          "label": "\"Ưu đãi\"",
+          "attributes": {
+            "label": "\"Ưu đãi\"",
+            "name": "\"promotionId\""
+          },
+          "visibilityConditions": [
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 198,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "options": "{offers.map(row => ({ value: row.campaignId, label: row.name + ' · ' + vnd.format(row.discount) }))}"
+          },
+          "visibilityConditions": [
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 200,
+          "label": "\"Điểm sử dụng\"",
+          "attributes": {
+            "label": "\"Điểm sử dụng\"",
+            "name": "\"points\"",
+            "extra": "{member ? 'Điểm khả dụng ' + member.availablePoints : undefined}",
+            "normalize": "{value => value ?? 0}"
+          },
+          "visibilityConditions": [
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 204,
+          "label": "<Checkbox>Hội viên đã đồng ý dùng điểm bằng lời</Checkbox>",
+          "attributes": {
+            "name": "\"consent\"",
+            "valuePropName": "\"checked\""
+          },
+          "visibilityConditions": [
+            "points > 0",
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Checkbox",
+          "line": 205,
+          "label": "Hội viên đã đồng ý dùng điểm bằng lời",
+          "attributes": {},
+          "visibilityConditions": [
+            "points > 0",
+            "memberId",
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 208,
+          "label": "\"Phương thức thu\"",
+          "attributes": {
+            "label": "\"Phương thức thu\"",
+            "name": "\"method\""
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 209,
+          "label": "",
+          "attributes": {
+            "options": "{[{ value: 'CASH', label: 'Tiền mặt' }, { value: 'TRANSFER', label: 'Chuyển khoản mô phỏng' }]}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 212,
+          "label": "Bắt đầu thanh toán",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}",
+            "disabled": "{!lines.length}"
+          },
+          "visibilityConditions": [
+            "ready"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 224,
+          "label": "\"Tiền mặt thực nhận\"",
+          "attributes": {
+            "name": "\"received\"",
+            "label": "\"Tiền mặt thực nhận\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "attempt.method === 'CASH'",
+            "attempt.status === 'PENDING_PAYMENT'",
+            "attempt",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 227,
+          "label": "Ghi nhận tiền mặt",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "attempt.method === 'CASH'",
+            "attempt.status === 'PENDING_PAYMENT'",
+            "attempt",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 229,
+          "label": "Mô phỏng đã thu",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void record('simulate', { success: true })}"
+          },
+          "visibilityConditions": [
+            "attempt.method === 'CASH'",
+            "attempt.status === 'PENDING_PAYMENT'",
+            "attempt",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 230,
+          "label": "Mô phỏng chưa thu",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void record('simulate', { success: false })}"
+          },
+          "visibilityConditions": [
+            "attempt.method === 'CASH'",
+            "attempt.status === 'PENDING_PAYMENT'",
+            "attempt",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 233,
+          "label": "Chuẩn bị lần thu mới",
+          "attributes": {
+            "onClick": "{prepareRetry}"
+          },
+          "visibilityConditions": [
+            "attempt.status === 'CANCELLED'",
+            "attempt",
+            "ready"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 241,
+          "label": "{row.id.slice(0, 8)} · {captions[row.paymentStatus] ?? row.paymentStatus}",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void run(async () =>\r\n          setAttempt(await getCrm(base + '/' + row.id)))}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 244,
+          "label": "Hóa đơn {row.invoiceId?.slice(0, 8)} · {vnd.format(row.total)}",
+          "attributes": {
+            "disabled": "{busy}",
+            "onClick": "{() => void run(async () =>\r\n          setAttempt(await getCrm('/pos/invoices/' + row.invoiceId)))}"
+          },
+          "visibilityConditions": []
+        }
+      ]
+    },
+    "apps/web/src/Promotion.tsx": {
+      "source": "../18-source-documents/apps/web/src/Promotion.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 24,
+          "label": "Supermarket CRM",
+          "attributes": {
+            "to": "{'/khu-vuc/'+role}",
+            "style": "{{color:'white'}}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 83,
+          "label": "Thêm chương trình",
+          "attributes": {
+            "type": "\"primary\"",
+            "onClick": "{() => edit('new')}"
+          },
+          "visibilityConditions": [
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 87,
+          "label": "\"Tên chương trình\"",
+          "attributes": {
+            "label": "\"Tên chương trình\"",
+            "name": "\"name\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 88,
+          "label": "\"Loại giảm\"",
+          "attributes": {
+            "label": "\"Loại giảm\"",
+            "name": "\"kind\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 88,
+          "label": "",
+          "attributes": {
+            "options": "{kinds}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 89,
+          "label": "{kind==='PERCENT'?'Phần trăm giảm':'Mức giảm cố định (VNĐ)'}",
+          "attributes": {
+            "label": "{kind==='PERCENT'?'Phần trăm giảm':'Mức giảm cố định (VNĐ)'}",
+            "name": "\"value\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 92,
+          "label": "\"Trần giảm (VNĐ)\"",
+          "attributes": {
+            "label": "\"Trần giảm (VNĐ)\"",
+            "name": "\"cap\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "kind==='PERCENT'",
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 95,
+          "label": "\"Tiền hàng tối thiểu (VNĐ)\"",
+          "attributes": {
+            "label": "\"Tiền hàng tối thiểu (VNĐ)\"",
+            "name": "\"minimum\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 96,
+          "label": "\"Kênh\"",
+          "attributes": {
+            "label": "\"Kênh\"",
+            "name": "\"channel\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 96,
+          "label": "",
+          "attributes": {
+            "options": "{channels}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 97,
+          "label": "\"Bắt đầu\"",
+          "attributes": {
+            "label": "\"Bắt đầu\"",
+            "name": "\"startsAt\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 98,
+          "label": "\"Kết thúc\"",
+          "attributes": {
+            "label": "\"Kết thúc\"",
+            "name": "\"endsAt\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 99,
+          "label": "\"Lượt mỗi hội viên\"",
+          "attributes": {
+            "label": "\"Lượt mỗi hội viên\"",
+            "name": "\"memberLimit\"",
+            "rules": "{required}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 100,
+          "label": "\"Kích hoạt chương trình\"",
+          "attributes": {
+            "label": "\"Kích hoạt chương trình\"",
+            "name": "\"active\"",
+            "valuePropName": "\"checked\""
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Switch",
+          "line": 100,
+          "label": "",
+          "attributes": {},
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 101,
+          "label": "Lưu chương trình",
+          "attributes": {
+            "htmlType": "\"submit\"",
+            "type": "\"primary\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 102,
+          "label": "Hủy",
+          "attributes": {
+            "onClick": "{() => setEditing(undefined)}"
+          },
+          "visibilityConditions": [
+            "editing",
+            "list"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 109,
+          "label": "Sửa chương trình",
+          "attributes": {
+            "onClick": "{() => edit(row)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 110,
+          "label": "{row.active?'Ngừng chương trình':'Kích hoạt'}",
+          "attributes": {
+            "onClick": "{() => void toggle(row)}",
+            "disabled": "{operation.busy}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 139,
+          "label": "Tìm hội viên",
+          "attributes": {
+            "onClick": "{() => void operation.run(async () =>\r\n          setMembers(await getCrm('/members/search',{q:memberSearch})))}"
+          },
+          "visibilityConditions": [
+            "role==='CASHIER'",
+            "products"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 147,
+          "label": "\"Hội viên (bỏ trống nếu khách vãng lai)\"",
+          "attributes": {
+            "label": "\"Hội viên (bỏ trống nếu khách vãng lai)\"",
+            "name": "\"memberId\""
+          },
+          "visibilityConditions": [
+            "role==='CASHIER'",
+            "products"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 148,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "options": "{members.map(item=>({value:item.id,label:item.memberCode+' · '+item.name}))}"
+          },
+          "visibilityConditions": [
+            "role==='CASHIER'",
+            "products"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 153,
+          "label": "{'Sản phẩm '+(index+1)}",
+          "attributes": {
+            "label": "{'Sản phẩm '+(index+1)}",
+            "name": "{[row.name,'productId']}",
+            "rules": "{required}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Select",
+          "line": 154,
+          "label": "",
+          "attributes": {
+            "showSearch": true,
+            "optionFilterProp": "\"label\"",
+            "style": "{{minWidth:185}}",
+            "options": "{products.map(item=>({value:item.id,label:item.sku+' · '+item.name}))}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Form.Item",
+          "line": 157,
+          "label": "{'Số lượng '+(index+1)}",
+          "attributes": {
+            "label": "{'Số lượng '+(index+1)}",
+            "name": "{[row.name,'quantity']}",
+            "rules": "{required}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 160,
+          "label": "Bỏ sản phẩm",
+          "attributes": {
+            "onClick": "{() => remove(row.name)}"
+          },
+          "visibilityConditions": [
+            "rows.length>1"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 162,
+          "label": "Thêm sản phẩm",
+          "attributes": {
+            "onClick": "{() => add({quantity:1})}",
+            "disabled": "{rows.length>=50}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 163,
+          "label": "Xem ưu đãi",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Radio.Group",
+          "line": 170,
+          "label": "",
+          "attributes": {
+            "value": "{selected}",
+            "onChange": "{event => setSelected(event.target.value)}",
+            "options": "{preview.offers.map(offer=>({value:offer.campaignId,label:offer.name+' · giảm '+money(offer.discount)}))}"
+          },
+          "visibilityConditions": [
+            "!preview.offers.length",
+            "preview",
+            "products"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/Reviews.tsx": {
+      "source": "../18-source-documents/apps/web/src/Reviews.tsx",
+      "actions": [
+        {
+          "control": "Form.Item",
+          "line": 53,
+          "label": "\"Số sao\"",
+          "attributes": {
+            "label": "\"Số sao\"",
+            "name": "\"stars\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "record?.eligible"
+          ]
+        },
+        {
+          "control": "Radio.Group",
+          "line": 54,
+          "label": "",
+          "attributes": {
+            "options": "{stars}"
+          },
+          "visibilityConditions": [
+            "record?.eligible"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 56,
+          "label": "\"Nhận xét (tùy chọn)\"",
+          "attributes": {
+            "label": "\"Nhận xét (tùy chọn)\"",
+            "name": "\"comment\""
+          },
+          "visibilityConditions": [
+            "record?.eligible"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 59,
+          "label": "Gửi đánh giá",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{busy}"
+          },
+          "visibilityConditions": [
+            "record?.eligible"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 72,
+          "label": "Về lịch sử mua hàng",
+          "attributes": {
+            "to": "\"/diem\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 98,
+          "label": "Về hỗ trợ khách hàng",
+          "attributes": {
+            "to": "\"/ho-tro\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Radio.Group",
+          "line": 100,
+          "label": "\"Loại đánh giá\"",
+          "attributes": {
+            "aria-label": "\"Loại đánh giá\"",
+            "value": "{kind}",
+            "onChange": "{event => {\r\n        setList(undefined);\r\n        setKind(event.target.value);\r\n        setOffset(0);\r\n      }}",
+            "options": "{[{ label: 'Đánh giá đơn hàng', value: 'orders' }, { label: 'Đánh giá hỗ trợ', value: 'tickets' }]}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 114,
+          "label": "Trang trước",
+          "attributes": {
+            "disabled": "{offset === 0}",
+            "onClick": "{() => setOffset(offset - 50)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 115,
+          "label": "Trang sau",
+          "attributes": {
+            "disabled": "{list?.length !== 50}",
+            "onClick": "{() => setOffset(offset + 50)}"
+          },
+          "visibilityConditions": []
+        }
+      ]
+    },
+    "apps/web/src/Sales.tsx": {
+      "source": "../18-source-documents/apps/web/src/Sales.tsx",
+      "actions": [
+        {
+          "control": "Link",
+          "line": 43,
+          "label": "Khu vực hội viên",
+          "attributes": {
+            "to": "\"/khu-vuc/CUSTOMER\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 44,
+          "label": "Danh mục",
+          "attributes": {
+            "to": "\"/danh-muc\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 45,
+          "label": "Giỏ hàng",
+          "attributes": {
+            "to": "\"/gio-hang\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 46,
+          "label": "Đơn hàng",
+          "attributes": {
+            "to": "\"/don-hang\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 47,
+          "label": "Điểm hội viên",
+          "attributes": {
+            "to": "\"/diem\""
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 74,
+          "label": "Cập nhật số lượng",
+          "attributes": {
+            "disabled": "{disabled || !quantity || quantity === line.quantity}",
+            "onClick": "{() => void change(quantity!)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 121,
+          "label": "Xóa {line.name}",
+          "attributes": {
+            "danger": true,
+            "disabled": "{operation.busy}",
+            "onClick": "{() => void update(line)}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Link",
+          "line": 125,
+          "label": "Thêm địa chỉ giao hàng",
+          "attributes": {
+            "to": "\"/hoi-vien\""
+          },
+          "visibilityConditions": [
+            "!addresses.length",
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 131,
+          "label": "\"Địa chỉ giao hàng\"",
+          "attributes": {
+            "label": "\"Địa chỉ giao hàng\"",
+            "name": "\"addressId\"",
+            "rules": "{[{ required: true }]}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 132,
+          "label": "",
+          "attributes": {
+            "options": "{addresses.map(row => ({ value: row.id, label: row.recipientName + ' · ' + row.detail + ', ' + row.ward }))}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 134,
+          "label": "Tìm ưu đãi",
+          "attributes": {
+            "disabled": "{operation.busy}",
+            "onClick": "{() => void operation.run(async () => {\r\n          const { offers: eligible } = await getCrm<{ offers: Offer[] }>('/sales/cart/offers');\r\n          setOffers(eligible);\r\n          form.setFieldsValue({ promotionId: undefined, points: 0 });\r\n        })}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 139,
+          "label": "\"Ưu đãi\"",
+          "attributes": {
+            "label": "\"Ưu đãi\"",
+            "name": "\"promotionId\""
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Select",
+          "line": 140,
+          "label": "",
+          "attributes": {
+            "allowClear": true,
+            "placeholder": "\"Chọn tối đa một ưu đãi\"",
+            "options": "{offers.map(offer => ({\r\n            value: offer.campaignId, label: offer.name + ' · Giảm ' + vnd(offer.discount),\r\n          }))}",
+            "onChange": "{() => form.setFieldValue('points', 0)}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 144,
+          "label": "\"Điểm sử dụng\"",
+          "attributes": {
+            "label": "\"Điểm sử dụng\"",
+            "name": "\"points\"",
+            "extra": "{maxPoints >= 100 ? 'Từ 100 đến ' + maxPoints + ' điểm nếu sử dụng.' : 'Chưa đủ điều kiện dùng điểm.'}",
+            "normalize": "{value => value ?? 0}",
+            "rules": "{[{ validator: (_, value) => value === 0 || (value >= 100 && value <= maxPoints)\r\n            ? Promise.resolve() : Promise.reject(new Error('Số điểm không hợp lệ.')) }]}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Form.Item",
+          "line": 150,
+          "label": "\"Thanh toán\"",
+          "attributes": {
+            "label": "\"Thanh toán\"",
+            "name": "\"method\""
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Radio.Group",
+          "line": 151,
+          "label": "",
+          "attributes": {
+            "options": "{[{ label: 'Khi nhận hàng (COD)', value: 'COD' }, { label: 'Trả trước mô phỏng', value: 'PREPAID' }]}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 154,
+          "label": "Xác nhận đặt hàng",
+          "attributes": {
+            "type": "\"primary\"",
+            "htmlType": "\"submit\"",
+            "loading": "{operation.busy}",
+            "disabled": "{!addresses.length || cart.lines.some(line => !line.active)}"
+          },
+          "visibilityConditions": [
+            "cart.lines.length === 0",
+            "cart"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 171,
+          "label": "{order.id.slice(0, 8)}",
+          "attributes": {
+            "to": "{'/don-hang/' + order.id}"
+          },
+          "visibilityConditions": []
+        },
+        {
+          "control": "Button",
+          "line": 225,
+          "label": "Thanh toán mô phỏng",
+          "attributes": {
+            "type": "\"primary\"",
+            "disabled": "{operation.busy || pending}",
+            "onClick": "{() => void submit('payment-attempts', { simulateFailure: false })}"
+          },
+          "visibilityConditions": [
+            "waiting",
+            "order"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 228,
+          "label": "Mô phỏng thất bại",
+          "attributes": {
+            "disabled": "{operation.busy || pending}",
+            "onClick": "{() => void submit('payment-attempts', { simulateFailure: true })}"
+          },
+          "visibilityConditions": [
+            "waiting",
+            "order"
+          ]
+        },
+        {
+          "control": "Popconfirm",
+          "line": 233,
+          "label": "\"Xác nhận hủy đơn hàng?\"",
+          "attributes": {
+            "title": "\"Xác nhận hủy đơn hàng?\"",
+            "onConfirm": "{() => submit('cancel')}",
+            "okText": "\"Xác nhận\"",
+            "cancelText": "\"Quay lại\""
+          },
+          "visibilityConditions": [
+            "(waiting || order.status === 'READY_FOR_DELIVERY')",
+            "order"
+          ]
+        },
+        {
+          "control": "Button",
+          "line": 234,
+          "label": "Hủy đơn hàng",
+          "attributes": {
+            "danger": true,
+            "disabled": "{operation.busy}"
+          },
+          "visibilityConditions": [
+            "(waiting || order.status === 'READY_FOR_DELIVERY')",
+            "order"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 264,
+          "label": "{entry.orderId.slice(0, 8)}",
+          "attributes": {
+            "to": "{'/don-hang/' + entry.orderId}"
+          },
+          "visibilityConditions": [
+            "entry.channel === 'POS'"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 269,
+          "label": "{'Tại quầy ' + order.id.slice(0, 8)}",
+          "attributes": {
+            "to": "{'/danh-gia/tai-quay/' + order.id}"
+          },
+          "visibilityConditions": [
+            "order.channel === 'POS'"
+          ]
+        },
+        {
+          "control": "Link",
+          "line": 269,
+          "label": "{order.id.slice(0, 8)}",
+          "attributes": {
+            "to": "{'/don-hang/' + order.id}"
+          },
+          "visibilityConditions": [
+            "order.channel === 'POS'"
+          ]
+        }
+      ]
+    },
+    "apps/web/src/main.tsx": {
+      "source": "../18-source-documents/apps/web/src/main.tsx",
+      "actions": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "Service": "api",
+    "State": "running",
+    "Health": "healthy"
+  },
+  {
+    "Service": "db",
+    "State": "running",
+    "Health": "healthy"
+  },
+  {
+    "Service": "sales-worker",
+    "State": "running",
+    "Health": ""
+  },
+  {
+    "Service": "web",
+    "State": "running",
+    "Health": ""
+  }
+]
