@@ -62,6 +62,7 @@ h2 { font-size: 20px; line-height: 28px; }
 .app-menu-toggle { display: none; }
 .storefront-topbar { min-height: 60px; padding-inline: max(24px, calc((100vw - 1440px) / 2)); }
 .storefront-topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.storefront-search { display: flex; flex: 1; gap: 8px; min-width: min(100%, 180px); max-width: 420px; }
 .app-shell .workspace-header, .storefront-shell .workspace-header { display: none; }
 .app-shell .workspace { min-height: calc(100dvh - 60px); }
 .workspace-content { width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px; min-width: 0; }

@@ -49,6 +49,10 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await expect(page.getByText('Nhập kiểm thử')).toBeVisible();
 
   await page.goto('/danh-muc');
+  await page.getByRole('search').getByRole('textbox', { name: 'Tìm trong danh mục' }).fill(prefix);
+  await page.getByRole('search').getByRole('button', { name: 'Tìm', exact: true }).click();
+  await expect(page).toHaveURL(/\?q=/);
+  await expect(page.getByRole('link', { name: itemName })).toBeVisible();
   await page.getByLabel('Tìm sản phẩm').fill(prefix);
   await page.getByRole('button', { name:'Tìm kiếm' }).click();
   await page.getByRole('link', { name:itemName }).click();

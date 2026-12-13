@@ -41,11 +41,12 @@ test('F08 member creates a request, assigned staff resolves it and the member cl
     await staff.getByRole('button',{ name:'Gửi tin nhắn' }).click();
     await expect(page.getByText('Đã tiếp nhận yêu cầu.')).toBeVisible();
     await staff.getByRole('button',{ name:'Ghi kết quả giải quyết' }).click();
-    await staff.getByLabel('Kết quả giải quyết').fill('Đã kiểm tra xong.');
+    const resolution = staff.getByRole('dialog', { name: 'Ghi kết quả giải quyết' });
+    await resolution.getByRole('textbox', { name: /Kết quả giải quyết/ }).fill('Đã kiểm tra xong.');
     const [resolved] = await Promise.all([
       staff.waitForResponse(response => response.request().method() === 'POST'
         && /\/api\/support\/tickets\/[^/]+\/resolve$/.test(new URL(response.url()).pathname)),
-      staff.getByRole('button',{ name:'Lưu kết quả' }).click(),
+      resolution.getByRole('button',{ name:'Lưu kết quả' }).click(),
     ]);
     expect(resolved.ok(), 'API lưu kết quả giải quyết').toBe(true);
     await expect(page.getByText('Trạng thái · Đã giải quyết')).toBeVisible({ timeout: 15000 });

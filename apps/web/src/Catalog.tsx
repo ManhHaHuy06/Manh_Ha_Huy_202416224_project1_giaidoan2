@@ -1,6 +1,6 @@
 import { Alert, Button, Card, Empty, Form, Input, Select, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { auth, getCrm, messageFor, writeCrm } from './api';
 
 type Product = { id: string; sku: string; barcode: string; name: string; unit: string; price: number; category: string; available: number };
@@ -17,6 +17,8 @@ function ProductInformation({ item }: { item: Product }) {
 
 export function Catalog() {
   const { id } = useParams<{ id: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [filterForm] = Form.useForm<{ q?: string; categoryId?: string }>();
   const [items, setItems] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [member, setMember] = useState(false);
@@ -24,7 +26,9 @@ export function Catalog() {
   const [adding, setAdding] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<{ q?: string; categoryId?: string }>({});
+  const q = searchParams.get('q') ?? undefined;
+  const categoryId = searchParams.get('categoryId') ?? undefined;
+  useEffect(() => filterForm.setFieldsValue({ q: q ?? '', categoryId }), [filterForm, q, categoryId]);
 
   useEffect(() => {
     if (!id) void getCrm<Category[]>('/catalog/categories').then(setCategories).catch(cause => setError(messageFor(cause)));
@@ -35,14 +39,14 @@ export function Catalog() {
     setLoading(true);
     setError('');
     const query = id ? getCrm<Product>('/catalog/products/' + id, undefined, abort.signal).then(item => [item])
-      : getCrm<Product[]>('/catalog/products', filter, abort.signal);
+      : getCrm<Product[]>('/catalog/products', { q, categoryId }, abort.signal);
     void query.then(setItems).catch(cause => {
       if (!abort.signal.aborted) { setItems([]); setError(messageFor(cause)); }
     }).finally(() => {
       if (!abort.signal.aborted) setLoading(false);
     });
     return () => abort.abort();
-  }, [id, filter]);
+  }, [id, q, categoryId]);
 
   useEffect(() => {
     void auth.me().then(account => setMember(account.role === 'CUSTOMER')).catch(() => setMember(false));
@@ -67,7 +71,13 @@ export function Catalog() {
     <section className="workspace-content">
       <div className={id ? "catalog-heading" : "catalog-heading catalog-hero"}><h1>{id ? 'Chi tiết sản phẩm' : 'Danh mục mua sắm'}</h1>
       {!id && <p>Tìm theo tên, SKU hoặc mã vạch và xem số lượng khả dụng trước khi chọn mua.</p>}</div>
-      {id ? <Link to="/danh-muc">Về danh mục</Link> : <Form className="work-panel catalog-toolbar" layout="vertical" onFinish={setFilter}>
+      {id ? <Link to="/danh-muc">Về danh mục</Link> : <Form form={filterForm} className="work-panel catalog-toolbar" layout="vertical"
+        onFinish={values => {
+          const next = new URLSearchParams();
+          if (values.q?.trim()) next.set('q', values.q.trim());
+          if (values.categoryId) next.set('categoryId', values.categoryId);
+          setSearchParams(next);
+        }}>
         <Space align="end" wrap>
           <Form.Item label="Tìm sản phẩm" name="q"><Input placeholder="Tên, SKU hoặc mã vạch" /></Form.Item>
           <Form.Item label="Danh mục" name="categoryId"><Select allowClear style={{ minWidth: 160 }}

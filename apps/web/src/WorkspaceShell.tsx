@@ -87,8 +87,17 @@ function AccountMenu({ account }: { account: Account }) {
 }
 
 function StoreHeader({ account }: { account?: Account }) {
+  const navigate = useNavigate();
   return <header className="storefront-topbar">
     <Link className="app-brand" to="/danh-muc"><span className="brand-mark" aria-hidden="true">SC</span><strong>Supermarket CRM</strong></Link>
+    <form className="storefront-search" role="search" onSubmit={event => {
+      event.preventDefault();
+      const q = String(new FormData(event.currentTarget).get('q') ?? '').trim();
+      navigate({ pathname: '/danh-muc', search: q ? new URLSearchParams({ q }).toString() : '' });
+    }}>
+      <Input name="q" aria-label="Tìm trong danh mục" placeholder="Tên, SKU hoặc mã vạch" />
+      <Button htmlType="submit">Tìm</Button>
+    </form>
     <nav aria-label="Mua sắm và hội viên">
       <NavLink to="/danh-muc">{account ? 'Mua sắm' : 'Danh mục'}</NavLink>
       {account ? <>
