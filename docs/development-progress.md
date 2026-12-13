@@ -9,7 +9,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Nhánh tích hợp | Main cục bộ tại 177cc68, tích hợp F01–F05. |
 | Task đang thực hiện | F06 đã Clarify D05-A và lập Plan trên codex/006-delivery-cod. |
 | Thay đổi chưa commit | Không còn sau commit mốc Clarify D05-A. |
-| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Đã lập Tasks T001–T006, tiếp theo Analyze. |
+| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Analyze đã qua cổng kỹ thuật. Bắt đầu Implement T001–T003. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
