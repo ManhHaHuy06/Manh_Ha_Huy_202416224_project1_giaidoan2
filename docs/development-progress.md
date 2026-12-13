@@ -7,7 +7,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Đã chốt quyền đọc đánh giá hỗ trợ theo người phụ trách lúc đóng. Đã chốt phạm vi xem đánh giá đơn. Bắt đầu Plan. |
+| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Đã chốt quyền đọc đánh giá hỗ trợ theo người phụ trách lúc đóng. Đã chốt phạm vi xem đánh giá đơn. Đã lập Plan. |
 | Thay đổi chưa commit | Không còn sau commit Clarify quyền đọc đánh giá đơn. |
 | Bước tiếp theo | Hoàn thành Plan, Checklist, Tasks và Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
