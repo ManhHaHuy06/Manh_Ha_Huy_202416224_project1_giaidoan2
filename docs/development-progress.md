@@ -9,7 +9,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
 | Task đang thực hiện | F08 đã Specify, đang Clarify trên codex/008-customer-support. Đã chốt phạm vi chuyển giao. Đã chốt người nhận phải đang hoạt động và bật nhận việc. Đã chốt mở khóa giữ tắt nhận việc. Đã lập Plan. |
 | Thay đổi chưa commit | Không còn sau commit Clarify trạng thái nhận việc F08. |
-| Bước tiếp theo | Checklist F08 đạt 6/6. Lập Tasks và Analyze. |
+| Bước tiếp theo | Checklist F08 đạt 6/6. Đã lập Tasks T001–T006, tiếp theo Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
