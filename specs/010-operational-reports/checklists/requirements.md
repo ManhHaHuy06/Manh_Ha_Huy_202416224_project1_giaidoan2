@@ -10,8 +10,8 @@
 
 ## Requirement Completeness
 
-- [ ] Optional metric scope and Should commitment confirmed.
-- [ ] Material acceptance outcomes unambiguous.
+- [x] Optional metric scope and Should commitment confirmed.
+- [x] Material acceptance outcomes unambiguous.
 - [x] Confirmed requirements have measurable criteria independent of implementation.
 - [x] Scope and cross-feature dependencies are identified.
 
@@ -19,6 +19,6 @@
 
 - [x] Stories cover period and current-state reports.
 - [x] Traceability links to FR, UC, AT, M01–M28, E2E and UML.
-- [ ] Specification is ready for delegated verification and Plan.
+- [x] Specification is ready for delegated verification and Plan.
 
 Clarify M05 and scope commitment before Plan. The metric dictionary establishes the time zone, period semantics and empty-data behavior.

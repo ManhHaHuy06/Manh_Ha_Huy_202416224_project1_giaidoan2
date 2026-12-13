@@ -57,4 +57,4 @@ Must: bắt buộc; Should: nên có. Mã V1.0 được giữ nguyên; thêm b�
 | FR-RPT-01 | Thống kê hội viên | Chọn kỳ, xem đăng ký mới, hoạt động, mua lại | Must |
 | FR-RPT-02 | Thống kê mua và đơn | Xem giá trị, số đơn, kênh, trạng thái, giao hàng | Must |
 | FR-RPT-03 | Thống kê đánh giá và hỗ trợ | Tách đánh giá đơn và ticket; số sao, tỷ lệ, trạng thái, thời gian phản hồi/xử lý | Must |
-| FR-RPT-04 | Thống kê điểm | Xem điểm cộng, dùng và lượng giữ tại thời điểm báo cáo | Should |
+| FR-RPT-04 | Thống kê điểm | Xem điểm cộng, dùng và lượng giữ tại thời điểm báo cáo | Should; bắt buộc cho Quality Gate F10 theo phê duyệt |

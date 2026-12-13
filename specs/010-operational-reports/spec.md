@@ -2,7 +2,7 @@
 
 **Feature Branch**: codex/010-operational-reports
 **Created**: 2026-12-13
-**Status**: Draft — Clarify
+**Status**: Đã Clarify — sẵn sàng Plan
 **Input**: Business Baseline V1.1, [từ điển chỉ số](../../docs/13-metric-dictionary.md) và [lộ trình](../../docs/15-feature-roadmap.md).
 
 ## Clarifications
@@ -10,6 +10,8 @@
 ### Session 2026-12-13
 
 - Q: Có đưa M05 vào F10 không? → A: Chủ dự án chọn triển khai M05 với ngưỡng 90 ngày. Tại mốc cuối kỳ, đếm hội viên từng có đơn hoàn thành trước cửa sổ 90 ngày và không có đơn hoàn thành trong cửa sổ đó.
+
+- Q: Có đưa FR-RPT-04 vào Quality Gate F10 không? → A: Có, triển khai và kiểm chứng M24 theo kỳ và M25 tại thời điểm xem.
 
 ## User Scenarios & Testing
 
@@ -27,7 +29,7 @@ Xem số đơn được tạo trong kỳ và trạng thái hiện tại của nh
 
 ### US4 — Thống kê điểm (P2)
 
-FR-RPT-04 thuộc nhóm Should. M24 đối chiếu sổ cộng/dùng theo kỳ. M25 là lượng giữ thực tế tại thời điểm xem. Mức cam kết F10 chờ Clarify.
+FR-RPT-04 là tiêu chí nghiệm thu bắt buộc của F10. M24 đối chiếu sổ cộng/dùng theo kỳ. M25 là lượng giữ thực tế tại thời điểm xem.
 
 ### Edge Cases
 
@@ -45,7 +47,7 @@ FR-RPT-04 thuộc nhóm Should. M24 đối chiếu sổ cộng/dùng theo kỳ. 
 | FR-RPT-01 | Thống kê hội viên M01–M05. M05 xét mốc cuối kỳ với cửa sổ 90 ngày. UC/AT-RPT-01. |
 | FR-RPT-02 | Thống kê mua, đơn, kênh, giao và phí theo M06–M15/M27. UC/AT-RPT-02. |
 | FR-RPT-03 | Thống kê hai loại đánh giá, hỗ trợ và tồn đọng theo M16–M23/M26/M28. UC/AT-RPT-03. |
-| FR-RPT-04 | Nhóm Should cho điểm cộng/dùng/giữ theo M24/M25. UC/AT-RPT-04. |
+| FR-RPT-04 | Điểm cộng và dùng theo kỳ, điểm giữ tại thời điểm xem. M24/M25 bắt buộc cho Quality Gate. UC/AT-RPT-04. |
 
 ### Key Entities
 
