@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
-| Task đang thực hiện | F08 đã Specify, đang Clarify trên codex/008-customer-support. Đã chốt phạm vi chuyển giao. Chờ điều kiện sẵn sàng của người nhận bàn giao. |
-| Thay đổi chưa commit | Không còn sau commit Clarify phạm vi chuyển giao F08. |
-| Bước tiếp theo | Xác nhận có cho phép bàn giao ticket cho nhân viên CSKH đang hoạt động nhưng tắt nhận việc hay không. |
+| Task đang thực hiện | F08 đã Specify, đang Clarify trên codex/008-customer-support. Đã chốt phạm vi chuyển giao. Đã chốt người nhận phải đang hoạt động và bật nhận việc. Chờ quyết định trạng thái sẵn sàng sau mở khóa. |
+| Thay đổi chưa commit | Không còn sau commit Clarify điều kiện nhận bàn giao F08. |
+| Bước tiếp theo | Xác nhận có khôi phục trạng thái sẵn sàng cũ khi mở khóa tài khoản CSKH hay cần nhân viên bật lại. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -42,7 +42,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
-| F08 | F02, F05 | Đã chốt phạm vi chuyển giao, chờ Clarify điều kiện người nhận. |
+| F08 | F02, F05 | Đã chốt phạm vi và điều kiện nhận bàn giao. Chờ Clarify trạng thái sẵn sàng sau mở khóa. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
@@ -105,4 +105,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F08
 
-- [Đặc tả F08](../specs/008-customer-support/spec.md) và [checklist](../specs/008-customer-support/checklists/requirements.md) đã có truy vết SUP-01–07, C13/C14, D06, D07-A và UML. Liên kết hợp lệ. Chủ dự án xác nhận quản lý chỉ chuyển ticket đã phân công và giữ nguyên trạng thái. Câu hỏi hiện tại là điều kiện người nhận bàn giao. Chưa viết mã hoặc migration F08.
+- [Đặc tả F08](../specs/008-customer-support/spec.md) và [checklist](../specs/008-customer-support/checklists/requirements.md) đã có truy vết SUP-01–07, C13/C14, D06, D07-A và UML. Liên kết hợp lệ. Chủ dự án xác nhận quản lý chỉ chuyển ticket đã phân công và giữ nguyên trạng thái. Đã chốt người nhận phải đang hoạt động và bật nhận việc. Câu hỏi hiện tại là trạng thái sẵn sàng sau mở khóa. Chưa viết mã hoặc migration F08.

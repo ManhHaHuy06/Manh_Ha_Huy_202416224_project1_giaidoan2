@@ -34,6 +34,7 @@ endwhile (Không)
 note right
 Quản lý chỉ chuyển giao ticket đã có người phụ trách
 ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED.
+Người nhận phải đang hoạt động và bật nhận việc.
 Chuyển giao giữ nguyên trạng thái.
 end note
 repeat
