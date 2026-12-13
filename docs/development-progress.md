@@ -9,7 +9,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
 | Task đang thực hiện | F07 hoàn thành Clarify D11 trên codex/007-point-of-sale. Đã lập Plan. |
 | Thay đổi chưa commit | Không còn sau commit Clarify khoản thu POS đến muộn. |
-| Bước tiếp theo | Rà Checklist thiết kế, lập Tasks và chạy Analyze. |
+| Bước tiếp theo | Checklist F07 đạt 6/6. Lập Tasks và chạy Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
