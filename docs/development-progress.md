@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 T001–T008 hoàn thành, đã qua cổng kỹ thuật. |
-| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F07. |
-| Bước tiếp theo | Tích hợp F07 vào main cục bộ, hồi quy rồi mở F08. |
+| Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
+| Task đang thực hiện | F08 đã Specify, đang Clarify trên codex/008-customer-support. Chờ quyết định phạm vi chuyển giao của quản lý đối với ticket OPEN chưa có người phụ trách. |
+| Thay đổi chưa commit | Không còn sau commit đặc tả F08 và nhật ký Clarify. |
+| Bước tiếp theo | Ghi lựa chọn phạm vi chuyển giao rồi tiếp tục Clarify F08. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -33,7 +33,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 
 ## Quyết định và dependency
 
-F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02. D11 chờ F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
+F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02. D11 đã chốt tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
@@ -41,12 +41,12 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
-| F07 | F05 | Đã chốt đủ D11. Đã lập Plan. |
-| F08 | F02, F05 | Phụ thuộc F02 và F05 đã tích hợp, chờ lượt triển khai F08. |
+| F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
+| F08 | F02, F05 | Đã Specify; chờ Clarify quyền chuyển giao đối với ticket OPEN. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/05/06/07/08/09/10/11/15/17/18/21/23/27/28/29 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/15/17/18/21/22/23/27/28/29/31 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
 
@@ -100,3 +100,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Compose chạy migration POS. Chrome ca POS 1/1 đạt với worker stop/start, thanh toán tiền mặt và chuyển khoản mô phỏng, hóa đơn và kiểm tra 360/768/1280 px. Tiếp theo Converge.
 
 - F07 qua Converge và Acceptance Verification. Build/lint, Jest 52/52, Vitest 2/2, Chrome/Edge Compose 17/17 mỗi trình duyệt. Worker xử lý sự kiện chuyển khoản chờ sau stop/start. Hoàn đủ khoản thu muộn và không tác động lần thu mới. [Bằng chứng F07](../specs/007-point-of-sale/quickstart.md)
+
+- Hồi quy sau fast-forward main tại 93d9c85 đạt build, Jest 52/52, Vitest 2/2 và Chrome Compose 17/17. Edge Compose 17/17 trên cùng mã trước tích hợp.
+
+## Mốc Specify và Clarify F08
+
+- [Đặc tả F08](../specs/008-customer-support/spec.md) và [checklist](../specs/008-customer-support/checklists/requirements.md) đã có truy vết SUP-01–07, C13/C14, D06, D07-A và UML. Liên kết hợp lệ. Câu hỏi hiện tại là quản lý chỉ chuyển ticket đã phân công hay được chỉ định người đầu tiên cho ticket OPEN. Chưa viết mã hoặc migration F08.
