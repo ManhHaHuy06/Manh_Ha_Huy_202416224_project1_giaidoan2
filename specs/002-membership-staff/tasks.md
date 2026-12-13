@@ -1,13 +1,13 @@
 # Tasks — F02
 
 ## Phase 1 Setup
-- [ ] T001 Reuse F01/F03 workspaces, Compose, test DB and the F02 feature pointer.
+- [x] T001 Reuse F01/F03 workspaces, Compose, test DB and the F02 feature pointer.
 
 ## Phase 2 Foundation
-- [ ] T002 Create membership, wallet, address, history and open-work constraints defined in data-model.md via apps/api/src/migrations/membership.ts.
+- [x] T002 Create membership, wallet, address, history and open-work constraints defined in data-model.md via apps/api/src/migrations/membership.ts.
 
 ## Phase 3 US1 registration and own profile/addresses
-- [ ] T003 [US1] Implement registration and self service models/routes in apps/api/src/membership. [FR-MEM-01–03]
+- [x] T003 [US1] Implement registration and self service models/routes in apps/api/src/membership. [FR-MEM-01–03]
 - [ ] T004 [US1] Add membership registration and profile/address UI in apps/web/src/Membership.tsx. [AT-MEM-01–03]
 
 ## Phase 4 US2 member lookup and locking

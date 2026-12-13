@@ -2,6 +2,7 @@ import { Controller, Get, Module } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { DatabaseModule } from './database.module';
 import { AuthModule } from './auth/auth.module';
+import { MembershipModule } from './membership/membership.module';
 import { InventoryModule } from './inventory/inventory.module';
 
 @Controller('health')
@@ -16,7 +17,7 @@ class HealthController {
 }
 
 @Module({
-  imports: [DatabaseModule, AuthModule, InventoryModule],
+  imports: [DatabaseModule, AuthModule, InventoryModule, MembershipModule],
   controllers: [HealthController],
 })
 export class AppModule {}
