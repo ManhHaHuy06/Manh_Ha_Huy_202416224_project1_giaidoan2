@@ -276,9 +276,9 @@
 - Tác nhân: DELIVERY_STAFF.
 - Yêu cầu: FR-DLV-04; quy tắc BR-DLV-01.
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
-- Luồng chính: Ghi lý do; lần một về hàng chờ, giữ tài nguyên; lần hai kết thúc, giải phóng, hoàn toàn bộ khoản đã thu; không thêm phí.
+- Luồng chính: Ghi lý do và xác nhận hàng đã về kho; lần một về hàng chờ, giữ tài nguyên; lần hai kết thúc, giải phóng, hoàn toàn bộ khoản đã thu; không thêm phí.
 - Luồng thay thế/ngoại lệ: Sai người, thiếu lý do, lần giao không hoạt động: từ chối.
-- Hậu điều kiện / nghiệm thu AT-DLV-04: Lần một về hàng chờ giữ tài nguyên; lần hai kết thúc và hoàn toàn bộ khoản thu.
+- Hậu điều kiện / nghiệm thu AT-DLV-04: Hàng chưa về kho thì từ chối, giữ nguyên trạng thái và tài nguyên. Lần một về hàng chờ giữ tài nguyên; lần hai kết thúc và hoàn toàn bộ khoản thu.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 
 ## UC-DLV-05 — Tra cứu lịch sử giao

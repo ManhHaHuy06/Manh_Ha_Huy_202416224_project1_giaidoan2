@@ -10,8 +10,8 @@
 
 ## Requirement Completeness
 
-- [ ] Material decisions resolved.
-- [ ] Failure handling and material acceptance criteria are unambiguous.
+- [x] Material decisions resolved.
+- [x] Failure handling and material acceptance criteria are unambiguous.
 - [x] Confirmed requirements have measurable criteria independent of implementation.
 - [x] Scope, authorization and feature dependencies are explicit.
 
@@ -19,6 +19,6 @@
 
 - [x] Stories cover receipt, delivery, return and settlement.
 - [x] Traceability links to FR, BR, UC, AT, NFR, E2E and UML.
-- [ ] Specification is ready for delegated verification and Plan.
+- [x] Specification is ready for delegated verification and Plan.
 
 Clarify must resolve the timing of delivery failure and confirmation of stock back at the store before enabling customer cancellation or releasing inventory. Short COD on delivery success is already governed by FR-PAY-02 and BR-DLV-01.

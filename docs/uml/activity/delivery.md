@@ -34,15 +34,23 @@ if (Trả đơn trước bắt đầu?) then (Có)
 :Ghi lý do, bỏ phụ trách, về hàng chờ;
 else (Không)
 :Bắt đầu giao, tăng số lần;
-if (Giao thành công và đã trả đủ?) then (Có)
+if (Nhân viên yêu cầu xác nhận giao thành công?) then (Có)
+if (Điều kiện thanh toán hợp lệ?) then (Có)
 :COD xác nhận thu đủ nếu áp dụng;
 :COMPLETED và quyết toán một lần;
 else (Không)
-:Ghi lý do giao thất bại;
+:Từ chối; giữ trạng thái và số lần;
+endif
+else (Báo giao lỗi)
+if (Hàng đã về kho?) then (Có)
+:Ghi lý do và xác nhận hàng đã về kho;
 if (Lần thứ nhất?) then (Có)
 :Về hàng chờ, giữ tài nguyên;
 else (Lần hai)
 :DELIVERY_FAILED, giải phóng, hoàn khoản đã thu;
+endif
+else (Chưa)
+:Từ chối; giữ người phụ trách và tài nguyên;
 endif
 endif
 endif

@@ -34,7 +34,7 @@ Must: bắt buộc; Should: nên có. Mã V1.0 được giữ nguyên; thêm b�
 | FR-DLV-01 | Nhận đơn giao | Xem hàng chờ tối thiểu, nhận đơn bằng thao tác độc quyền | Must |
 | FR-DLV-02 | Bắt đầu giao | Người phụ trách xác nhận bắt đầu | Must |
 | FR-DLV-03 | Xác nhận giao thành công | Đúng người phụ trách; COD xác nhận thu đủ; hoàn thành và quyết toán tồn/điểm/lượt một lần | Must |
-| FR-DLV-04 | Xác nhận giao thất bại | Ghi lý do; lần một về hàng chờ, giữ tài nguyên; lần hai kết thúc, giải phóng, hoàn toàn bộ khoản đã thu; không thêm phí | Must |
+| FR-DLV-04 | Xác nhận giao thất bại | Ghi lý do và xác nhận hàng đã về kho; lần một về hàng chờ, giữ tài nguyên; lần hai kết thúc, giải phóng, hoàn toàn bộ khoản đã thu; không thêm phí | Must |
 | FR-DLV-05 | Tra cứu lịch sử giao | Xem các lần giao do mình phụ trách | Must |
 | FR-DLV-06 | Trả đơn chưa giao | Người phụ trách trả đơn ASSIGNED chưa bắt đầu, ghi lý do; không tính lần giao; đưa về hàng chờ | Must |
 | FR-LOY-01 | Tính và sử dụng điểm | 1 điểm = 100 VNĐ; tối thiểu 100, tối đa 20% tiền hàng sau khuyến mãi; giữ số điểm chọn; không hết hạn | Must |

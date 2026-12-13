@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 177cc68, tích hợp F01–F05. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. F06 đã Specify, đang Clarify trên codex/006-delivery-cod. Chờ quyết định D05 về thời điểm ghi nhận giao thất bại và xác nhận hàng về kho. |
-| Thay đổi chưa commit | Không còn sau commit bản nháp F06 và nhật ký cổng quyết định. |
-| Bước tiếp theo | Ghi lựa chọn D05, hoàn tất Clarify F06 và rà checklist trước Plan. |
+| Task đang thực hiện | F06 đã Clarify D05-A. Chuẩn bị Plan trên codex/006-delivery-cod. |
+| Thay đổi chưa commit | Không còn sau commit mốc Clarify D05-A. |
+| Bước tiếp theo | Lập Plan F06, rà checklist kỹ thuật, lập Tasks và chạy Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -40,7 +40,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đã kiểm chứng trên API/PostgreSQL tại F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
-| F06 | F05 | Đã Specify. Chờ quyết định D05 tại Clarify. |
+| F06 | F05 | Đã Clarify D05-A, checklist đặc tả đạt 9/9. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
@@ -78,4 +78,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F06
 
-- [Bản nháp F06](../specs/006-delivery-cod/spec.md) và [checklist](../specs/006-delivery-cod/checklists/requirements.md) có truy vết DLV-01–06, PAY-02, quyền và kịch bản giao/COD liên quan. Đã kiểm tra liên kết. Chờ chủ dự án quyết định D05 về hàng chưa về kho. Chưa có mã hoặc migration F06. D11 chờ F07.
+- [Bản nháp F06](../specs/006-delivery-cod/spec.md) và [checklist](../specs/006-delivery-cod/checklists/requirements.md) có truy vết DLV-01–06, PAY-02, quyền và kịch bản giao/COD liên quan. Đã kiểm tra liên kết. Chủ dự án chốt D05-A. Chỉ xác nhận sự cố sau khi hàng đã về kho. Chưa có mã hoặc migration F06. D11 chờ F07.

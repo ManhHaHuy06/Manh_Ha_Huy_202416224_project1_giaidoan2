@@ -12,8 +12,8 @@ Không đồng nhất trạng thái Order, PaymentAttempt, Refund, Delivery và 
 | Order | READY_FOR_DELIVERY | ASSIGNED | nhân viên nhận độc quyền |
 | Order | ASSIGNED | READY_FOR_DELIVERY | người nhận trả đơn trước bắt đầu, ghi lý do |
 | Order | ASSIGNED | SHIPPING | người nhận bắt đầu giao; tăng số lần giao |
-| Order | SHIPPING | READY_FOR_DELIVERY | lỗi lần một; ghi lý do, giữ tài nguyên |
-| Order | SHIPPING | DELIVERY_FAILED | lỗi lần hai; giải phóng, hoàn toàn bộ khoản đã thu |
+| Order | SHIPPING | READY_FOR_DELIVERY | lỗi lần một; ghi lý do, xác nhận hàng đã về kho, giữ tài nguyên |
+| Order | SHIPPING | DELIVERY_FAILED | lỗi lần hai; xác nhận hàng đã về kho, giải phóng, hoàn toàn bộ khoản đã thu |
 | Order | SHIPPING | COMPLETED | giao thành công và trả đủ; quyết toán nguyên tử |
 | Order POS | mới | COMPLETED | thanh toán thành công và quyết toán; bản nháp POS/lần thanh toán riêng không phải đơn online |
 | Delivery | WAITING | ASSIGNED | nhận độc quyền |
