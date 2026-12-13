@@ -384,8 +384,8 @@
 - Tác nhân: SUPPORT_MANAGER.
 - Yêu cầu: FR-SUP-06; quy tắc BR-SUP-01.
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
-- Luồng chính: Quản lý chuyển ticket chưa đóng sang nhân viên CSKH hoạt động phù hợp; lưu lịch sử.
-- Luồng thay thế/ngoại lệ: Ticket đóng hoặc nhân viên đích không đủ điều kiện: từ chối.
+- Luồng chính: Quản lý chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED sang nhân viên CSKH hoạt động phù hợp; giữ trạng thái và lưu lịch sử.
+- Luồng thay thế/ngoại lệ: Ticket OPEN, CLOSED, chưa có người phụ trách hoặc nhân viên đích không đủ điều kiện: từ chối. Phân công đầu tiên của ticket OPEN do hệ thống thực hiện.
 - Hậu điều kiện / nghiệm thu AT-SUP-06: Một người phụ trách, lịch sử chuyển giao còn, không đổi trạng thái tùy tiện.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 

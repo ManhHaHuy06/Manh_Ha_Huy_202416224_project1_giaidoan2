@@ -46,7 +46,7 @@ Must: bắt buộc; Should: nên có. Mã V1.0 được giữ nguyên; thêm b�
 | FR-SUP-03 | Trao đổi hỗ trợ | Chỉ văn bản; khách và nhân viên phụ trách gửi/xem; quản lý chỉ đọc để giám sát | Must |
 | FR-SUP-04 | Giải quyết và đóng | Nhân viên ghi kết quả RESOLVED; khách xác nhận đóng hoặc yêu cầu xử lý lại; không tự đóng | Must |
 | FR-SUP-05 | Tra cứu ticket | Khách xem ticket mình, nhân viên xem ticket phụ trách, quản lý xem toàn bộ và hàng chờ | Must |
-| FR-SUP-06 | Bàn giao ticket | Quản lý chuyển ticket chưa đóng sang nhân viên CSKH hoạt động phù hợp; lưu lịch sử | Must |
+| FR-SUP-06 | Bàn giao ticket | Quản lý chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED sang nhân viên CSKH hoạt động phù hợp; giữ trạng thái và lưu lịch sử | Must |
 | FR-SUP-07 | Trạng thái nhận việc | Nhân viên CSKH bật/tắt sẵn sàng nhận ticket mới; ticket cũ vẫn xử lý | Must |
 | FR-REV-01 | Đánh giá đơn | Chủ đơn hoàn thành gửi 1–5 sao trong 30 ngày, nhận xét tùy chọn, một lần không sửa | Must |
 | FR-REV-02 | Tra cứu phản hồi | Quản lý lọc đánh giá đơn và hỗ trợ riêng; CSKH xem trong phạm vi hỗ trợ | Must |

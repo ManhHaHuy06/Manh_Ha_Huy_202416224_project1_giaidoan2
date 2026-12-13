@@ -31,6 +31,11 @@ while (Chưa có nhân viên đủ điều kiện?) is (Có)
 endwhile (Không)
 :Phân công nguyên tử Least Workload;
 :IN_PROGRESS;
+note right
+Quản lý chỉ chuyển giao ticket đã có người phụ trách
+ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED.
+Chuyển giao giữ nguyên trạng thái.
+end note
 repeat
 :Trao đổi văn bản, có thể chờ thông tin khách;
 :Nhân viên ghi kết quả RESOLVED;

@@ -59,7 +59,7 @@ BD, Q, C là quyết định người dùng; C mới nhất ưu tiên hơn Q và
 | C10 | Giao lại một lần không thêm phí; lần hai thất bại hoàn toàn bộ tiền đã trả |
 | C11 | Least Workload theo ticket chưa kết thúc |
 | C12 | Không giới hạn ticket mỗi nhân viên |
-| C13 | Quản lý chuyển giao ticket |
+| C13 | Quản lý chuyển giao ticket. Chủ dự án xác nhận ngày 2026-12-13 chỉ chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED và giữ nguyên trạng thái. Ticket OPEN do hệ thống phân công theo FIFO và Least Workload. |
 | C14 | Chỉ đóng khi khách xác nhận |
 | C15 | Hội thoại chỉ văn bản |
 | C16 | Đánh giá trong 30 ngày từ hoàn thành/đóng |
