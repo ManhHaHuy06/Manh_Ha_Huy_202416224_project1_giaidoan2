@@ -7,8 +7,8 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
-| Task đang thực hiện | Implement F08 trên codex/008-customer-support. T001–T004 đã kiểm chứng API và PostgreSQL. |
-| Thay đổi chưa commit | UI hỗ trợ đang triển khai, chưa commit tại mốc backend. |
+| Task đang thực hiện | Implement F08 trên codex/008-customer-support. T001–T005 đã kiểm chứng API, PostgreSQL và UI trên Compose. |
+| Thay đổi chưa commit | Không còn sau commit UI và ca trình duyệt F08. |
 | Bước tiếp theo | Kiểm chứng T005 trên Compose, rồi Converge và Acceptance Verification. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
@@ -110,3 +110,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Implement F08
 
 - Migration Support đã áp dụng trên PostgreSQL test. Build/lint, hồi quy trước bổ sung ca F08 đạt 52/52 Jest và 2/2 Vitest. Bộ riêng F08 đạt 4/4 với FIFO/Least Workload, quyền chủ ticket/đơn, chuyển giao, khóa/mở khóa, chỉ văn bản và chủ ticket đóng. UI đang triển khai.
+
+- Chrome ca F08 trên Compose đạt 1/1. Worker tự phân công, hội viên/nhân viên trao đổi, nhân viên giải quyết và chủ ticket đóng. Kiểm tra viewport 360/768/1280 px.
