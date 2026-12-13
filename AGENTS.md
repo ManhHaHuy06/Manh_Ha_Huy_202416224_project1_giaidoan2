@@ -116,10 +116,12 @@ Quy định:
 
 ### Skill UI/UX
 
+- Bắt buộc đọc [DESIGN.md](DESIGN.md) tại gốc repository trước mọi công việc thiết kế, triển khai, sửa lỗi hoặc kiểm thử giao diện. Đối chiếu đặc tả [Desktop V3](docs/ui-ux/redesign-v3/), màn hình và vai trò liên quan, hồ sơ [handoff](docs/ui-ux/handoff/) và mã hiện hành.
 - Khi thiết kế, triển khai hoặc sửa lỗi giao diện, đọc và áp dụng [supermarket-ui-ux](.agents/skills/supermarket-ui-ux/SKILL.md).
 - Khi kiểm thử giao diện hoặc xác minh thay đổi giao diện, đọc và áp dụng [supermarket-visual-qa](.agents/skills/supermarket-visual-qa/SKILL.md). Áp dụng cả hai skill khi công việc có thay đổi giao diện và cần kiểm chứng trên trình duyệt.
-- Hai skill trong repo áp dụng qua các phiên Codex và bổ sung cho các giai đoạn Spec Kit tại §6. Có thể dùng `frontend-app-builder` và `frontend-testing-debugging` nếu phiên hiện tại có các skill này.
-- Business Baseline, quyết định nghiệp vụ đã phê duyệt, Constitution, `DESIGN.md` và đặc tả Desktop V3 đã duyệt được ưu tiên hơn hướng dẫn thiết kế chung. Giữ kiến trúc thông tin đã duyệt, React, Vite và Ant Design. Nếu phát hiện mâu thuẫn giữa các nguồn chính thức, báo rõ phần bị ảnh hưởng theo §3.
+- Hai skill trong repo áp dụng qua các phiên Codex và bổ sung cho các giai đoạn Spec Kit tại §6. Dùng `frontend-app-builder` cho phần đối chiếu thiết kế và `frontend-testing-debugging` cho phần kiểm chứng trên trình duyệt khi có và phù hợp.
+- Dùng `DESIGN.md` cho quy chuẩn chung và Desktop V3 cho hành vi, bố cục và tiêu chí của màn hình cụ thể. Ưu tiên các nguồn này hơn chỉ dẫn frontend chung. Dùng V3 làm hướng thiết kế hiện hành và dùng handoff để truy vết nghiệp vụ, API và hành vi gốc.
+- Tuân thủ Constitution, Business Baseline và quyết định nghiệp vụ đã duyệt. Giữ kiến trúc thông tin V3, React, Vite và Ant Design. Nếu thiếu tài liệu bắt buộc hoặc các nguồn chính thức mâu thuẫn, ghi rõ phần bị ảnh hưởng và xử lý theo §3 trước khi tiếp tục phần đó.
 
 ## 7. Git and Version Control
 

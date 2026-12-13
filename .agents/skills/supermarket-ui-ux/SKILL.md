@@ -7,9 +7,10 @@ description: "Thiết kế, triển khai hoặc sửa giao diện Supermarket CR
 
 ## Đọc nguồn trước khi thiết kế
 
-1. Đọc `AGENTS.md`, Constitution đang có hiệu lực và `DESIGN.md`. Nếu chưa tìm thấy `DESIGN.md`, ghi nhận thiếu tài liệu và dùng các chỉ dẫn V3 đã được xác nhận cho phần có đủ căn cứ. Báo cáo phần cần xác nhận nếu tài liệu thiếu ảnh hưởng đến thiết kế.
+1. Bắt buộc đọc `DESIGN.md` tại gốc repository, `AGENTS.md` và Constitution đang có hiệu lực trước khi thiết kế, triển khai hoặc sửa lỗi UI. Nếu thiếu chuẩn bắt buộc, báo theo §6 của `AGENTS.md`.
 2. Đọc bộ `docs/ui-ux/redesign-v3/`, bắt đầu từ `MASTER_IMPLEMENTATION_PROMPT.md`, kiến trúc điều hướng, bố cục desktop, tích hợp và trạng thái, kế hoạch kiểm chứng và kế hoạch thực hiện. Đọc đặc tả trong `screens/` cho từng màn hình và vai trò bị ảnh hưởng, cùng ma trận tương ứng trong `traceability/`. Đối chiếu hồ sơ trong `docs/ui-ux/handoff/`, Business Baseline và ma trận phân quyền liên quan.
-3. Đối chiếu route, handler, DTO, client API và kiểm thử hiện có. Kiểm tra dữ liệu đọc, hành động ghi, role, quyền sở hữu, điều kiện theo trạng thái và xử lý lỗi. Áp dụng nguồn nghiệp vụ và thiết kế đã duyệt khi hướng dẫn thiết kế chung mâu thuẫn. Báo cáo mâu thuẫn giữa đặc tả chính thức và hành vi hệ thống trước khi sửa phần bị ảnh hưởng.
+3. Đối chiếu route, handler, DTO, client API và kiểm thử hiện có. Kiểm tra dữ liệu đọc, hành động ghi, role, quyền sở hữu, điều kiện theo trạng thái và xử lý lỗi. Báo cáo mâu thuẫn giữa đặc tả chính thức và hành vi hệ thống trước khi sửa phần bị ảnh hưởng.
+4. Khi có `frontend-app-builder`, dùng các bước tổ chức bố cục và đối chiếu trên trình duyệt phù hợp với thiết kế đã duyệt. `DESIGN.md` và Desktop V3 có ưu tiên hơn chỉ dẫn chung, kể cả yêu cầu tạo concept mới. Tuân thủ Constitution và nghiệp vụ đã duyệt trong mọi trường hợp.
 
 ## Xác định bố cục và luồng trước khi viết mã
 

@@ -7,7 +7,8 @@ description: "Kiểm chứng giao diện Supermarket CRM Desktop V3 trên trình
 
 ## Chuẩn bị
 
-- Đọc `AGENTS.md`, Constitution, `DESIGN.md` nếu có, `docs/ui-ux/redesign-v3/06-verification.md` và đặc tả của từng màn hình và vai trò trong phạm vi. Dùng thiết kế V3 và tiêu chí đã duyệt khi chỉ dẫn QA chung mâu thuẫn.
+- Bắt buộc đọc `DESIGN.md` tại gốc repository trước khi kiểm thử giao diện. Đọc `AGENTS.md`, Constitution, `docs/ui-ux/redesign-v3/06-verification.md` và đặc tả V3 của từng màn hình và vai trò trong phạm vi. Đối chiếu handoff cho hành vi nghiệp vụ gốc. Nếu thiếu chuẩn bắt buộc, báo theo §6 của `AGENTS.md`.
+- Khi có `frontend-testing-debugging`, dùng các bước kiểm chứng luồng trên trình duyệt phù hợp. Ưu tiên `DESIGN.md` và tiêu chí V3 khi chỉ dẫn QA chung mâu thuẫn. Duy trì kiểm thử Playwright hiện có và tuân thủ Constitution, nghiệp vụ và các cổng Spec Kit.
 - Xác định route, vai trò, trạng thái, quyền sở hữu, tiền điều kiện, thao tác, kết quả kỳ vọng và dòng truy vết. Dùng tài khoản và dữ liệu kiểm thử theo hướng dẫn repo. Loại thông tin xác thực và dữ liệu nhạy cảm khỏi log, screenshot và báo cáo.
 - Chạy ứng dụng theo hướng dẫn repo và tái sử dụng script, fixture và cấu hình Playwright hiện có. Dùng trình duyệt để quan sát trực tiếp. Ghi rõ môi trường, công cụ, commit và giới hạn thực tế nếu một phép kiểm tra bị chặn.
 
