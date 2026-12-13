@@ -395,7 +395,7 @@
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
 - Luồng chính: Nhân viên CSKH bật/tắt sẵn sàng nhận ticket mới; ticket cũ vẫn xử lý.
 - Luồng thay thế/ngoại lệ: Tài khoản bị khóa: từ chối.
-- Hậu điều kiện / nghiệm thu AT-SUP-07: UNAVAILABLE không nhận mới nhưng xử lý ticket cũ; AVAILABLE kích hoạt thử phân công hàng chờ.
+- Hậu điều kiện / nghiệm thu AT-SUP-07: UNAVAILABLE không nhận mới nhưng xử lý ticket cũ; AVAILABLE kích hoạt thử phân công hàng chờ. Sau mở khóa giữ UNAVAILABLE tới khi nhân viên tự bật lại.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 
 ## UC-REV-01 — Đánh giá đơn

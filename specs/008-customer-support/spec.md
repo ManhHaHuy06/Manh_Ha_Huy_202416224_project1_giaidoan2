@@ -2,7 +2,7 @@
 
 **Feature Branch**: codex/008-customer-support
 **Created**: 2026-12-13
-**Status**: Draft — Clarify
+**Status**: Đã Clarify — sẵn sàng Plan
 **Input**: Business Baseline V1.1 và [roadmap](../../docs/15-feature-roadmap.md).
 
 ## Clarifications
@@ -11,6 +11,7 @@
 
 - Q: Quản lý chỉ chuyển giao ticket đã có người phụ trách hay cũng chỉ định người đầu tiên cho ticket OPEN? → A: Chủ dự án chọn chỉ chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED và giữ nguyên trạng thái. Hệ thống phân công ticket OPEN theo FIFO và Least Workload.
 - Q: Quản lý có được chuyển ticket cho nhân viên CSKH đang hoạt động nhưng tắt nhận việc không? → A: Chủ dự án chọn người nhận phải đang hoạt động và bật nhận việc. Áp dụng cho cả phân công tự động và chuyển giao.
+- Q: Sau mở khóa tài khoản CSKH có khôi phục trạng thái sẵn sàng cũ không? → A: Chủ dự án chọn tắt nhận việc sau mở khóa. Chỉ xét phân công hoặc bàn giao sau khi nhân viên tự bật nhận việc.
 
 ## User Scenarios & Testing
 
@@ -26,7 +27,7 @@ Hội viên nhập chủ đề, nhóm, nội dung văn bản và có thể chọ
 
 ### US3 — Quản lý giám sát và chuyển giao (P2)
 
-Quản lý xem ticket và hàng chờ, không tham gia gửi tin. Quản lý chỉ chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED. Chuyển giao giữ nguyên trạng thái, lưu lịch sử và giữ nội dung. Hệ thống phân công ticket OPEN theo FIFO và Least Workload. Người nhận bàn giao phải là nhân viên CSKH đang hoạt động và bật nhận việc. Trạng thái sẵn sàng sau khi mở khóa tài khoản tiếp tục Clarify.
+Quản lý xem ticket và hàng chờ, không tham gia gửi tin. Quản lý chỉ chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED. Chuyển giao giữ nguyên trạng thái, lưu lịch sử và giữ nội dung. Hệ thống phân công ticket OPEN theo FIFO và Least Workload. Người nhận bàn giao phải là nhân viên CSKH đang hoạt động và bật nhận việc. Sau mở khóa, tài khoản ở trạng thái tắt nhận việc tới khi nhân viên tự bật. Việc bật lại cho phép hệ thống xét hàng chờ theo FIFO/Least Workload.
 
 ### Edge Cases
 
@@ -49,7 +50,7 @@ Quản lý xem ticket và hàng chờ, không tham gia gửi tin. Quản lý ch�
 | FR-SUP-04 | RESOLVED có kết quả. Khách xác nhận đóng hoặc yêu cầu xử lý lại. C14, UC/AT-SUP-04, E2E-13/24. |
 | FR-SUP-05 | Tra cứu theo chủ sở hữu, người phụ trách và quyền quản lý. UC/AT-SUP-05, E2E-12. |
 | FR-SUP-06 | Quản lý chuyển giao ticket có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED cho nhân viên CSKH đang hoạt động và bật nhận việc. Giữ nguyên trạng thái và lưu lịch sử. C13, UC/AT-SUP-06, E2E-30. |
-| FR-SUP-07 | Nhân viên bật/tắt sẵn sàng. D06, UC/AT-SUP-07. |
+| FR-SUP-07 | Nhân viên bật/tắt sẵn sàng. Sau mở khóa phải bật lại mới được xét nhận mới hoặc bàn giao. D06, UC/AT-SUP-07. |
 
 ### Key Entities
 
@@ -65,6 +66,7 @@ Quản lý xem ticket và hàng chờ, không tham gia gửi tin. Quản lý ch�
 - Ticket RESOLVED không bị đóng tự động sau 72 giờ. Lịch sử giữ đầy đủ khi chuyển giao, và chỉ chủ ticket xác nhận đóng.
 - Chuyển giao hợp lệ giữ nguyên từng trạng thái IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED và ghi lịch sử. Từ chối chuyển OPEN/CLOSED hoặc khi người nhận không đang hoạt động và bật nhận việc. Ticket OPEN tiếp tục theo FIFO và Least Workload. AT-SUP-06.
 - Sai vai trò, sai chủ sở hữu và người phụ trách cũ bị từ chối. Quản lý có thể đọc theo ma trận.
+- Mở khóa nhân viên trước đó AVAILABLE giữ UNAVAILABLE. Có ticket OPEN vẫn chưa gán cho người đó trước khi bật lại; bật lại kích hoạt xét hàng chờ theo FIFO và Least Workload. AT-SUP-07.
 - Ca E2E-12/13/24/25/30 có bằng chứng HTTP/PostgreSQL hoặc trình duyệt phù hợp. UI tiếng Việt, thử Chrome/Edge và 360/768/1280 px.
 
 ## Assumptions

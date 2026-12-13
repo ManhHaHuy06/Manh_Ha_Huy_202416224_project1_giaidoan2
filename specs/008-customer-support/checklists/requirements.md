@@ -10,8 +10,8 @@
 
 ## Requirement Completeness
 
-- [ ] Material transfer decisions resolved.
-- [ ] Transfer and first assignment acceptance criteria unambiguous.
+- [x] Material transfer decisions resolved.
+- [x] Transfer and first assignment acceptance criteria unambiguous.
 - [x] Confirmed requirements have measurable criteria independent of implementation.
 - [x] Scope and dependencies are identified.
 
@@ -19,6 +19,6 @@
 
 - [x] Stories cover ticket lifecycle, assignment, messaging and supervision.
 - [x] Traceability links to FR, BR, UC, AT, NFR, E2E and UML.
-- [ ] Specification is ready for delegated verification and Plan.
+- [x] Specification is ready for delegated verification and Plan.
 
 Clarify the scope of manager transfer before Plan. Existing Least Workload ordering, C14 and D07-A have established decisions.

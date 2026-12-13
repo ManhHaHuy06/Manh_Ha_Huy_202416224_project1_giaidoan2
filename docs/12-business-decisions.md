@@ -77,7 +77,7 @@ Chỉ phường Hoàng Mai, Hai Bà Trưng, Đống Đa thuộc Hà Nội; phí 
 | D03 | Giảm % làm tròn xuống VNĐ; số tiền 0 được ghi nhận thanh toán nội bộ 0, không gọi mô phỏng thu/hoàn. |
 | D04 | Khách vãng lai mua POS, không gắn hội viên hồi tố; danh mục công khai; không mua online. |
 | D05 | Tồn ghi sổ gồm hàng đang giao đã giữ; chỉ xuất bán khi hoàn thành. D05-A (chủ dự án xác nhận 2026-12-13): chỉ xác nhận giao thất bại sau khi hàng đã về kho. Lần đầu mở lại nhận giao hoặc hủy, lần cuối mới giải phóng. Hàng hỏng điều chỉnh riêng. |
-| D06 | Nhân viên CSKH ACTIVE và AVAILABLE mới nhận; tải gồm IN_PROGRESS, WAITING_CUSTOMER, RESOLVED; bằng tải ưu tiên lâu nhất chưa phân công, rồi mã; hàng chờ FIFO. |
+| D06 | Nhân viên CSKH ACTIVE và AVAILABLE mới nhận; tải gồm IN_PROGRESS, WAITING_CUSTOMER, RESOLVED; bằng tải ưu tiên lâu nhất chưa phân công, rồi mã; hàng chờ FIFO. Chủ dự án xác nhận nhân viên CSKH sau mở khóa luôn tắt nhận việc, phải tự bật lại mới đủ điều kiện. |
 | D07 | Khóa tài khoản không xóa lịch sử. D07-A (chủ dự án xác nhận 2026-12-13): MVP chỉ khóa sau bàn giao hoặc hoàn tất việc. Khẩn cấp xử lý ngoài ứng dụng; yêu cầu khóa bị từ chối không đổi công việc hoặc hàng đang giao. |
 | D08 | Tiền VNĐ nguyên, múi giờ Asia/Ho_Chi_Minh; kỳ [start,end). 30 ngày đánh giá tính từ timestamp hoàn thành/đóng, hết hạn tại mốc +30 ngày. |
 | D09 | Khách bị khóa không thực hiện thao tác xác thực mới; đơn cũ và hoàn tiền vẫn xử lý. Ticket RESOLVED không tự đóng kể cả khách bị khóa; hiển thị tồn đọng. |

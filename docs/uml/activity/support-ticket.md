@@ -28,6 +28,9 @@ start
 :OPEN;
 while (Chưa có nhân viên đủ điều kiện?) is (Có)
 :Chờ FIFO và thử lại khi có nhân viên sẵn sàng;
+note right
+Sau mở khóa cần tự bật nhận việc.
+end note
 endwhile (Không)
 :Phân công nguyên tử Least Workload;
 :IN_PROGRESS;
