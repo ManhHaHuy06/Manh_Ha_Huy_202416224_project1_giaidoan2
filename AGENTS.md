@@ -114,6 +114,13 @@ Quy định:
 - Không chỉnh sửa các skill hoặc template mặc định của Spec Kit nếu chưa được phép.
 - Không sử dụng Converge để tự mở rộng phạm vi feature.
 
+### Skill UI/UX
+
+- Khi thiết kế, triển khai hoặc sửa lỗi giao diện, đọc và áp dụng [supermarket-ui-ux](.agents/skills/supermarket-ui-ux/SKILL.md).
+- Khi kiểm thử giao diện hoặc xác minh thay đổi giao diện, đọc và áp dụng [supermarket-visual-qa](.agents/skills/supermarket-visual-qa/SKILL.md). Áp dụng cả hai skill khi công việc có thay đổi giao diện và cần kiểm chứng trên trình duyệt.
+- Hai skill trong repo áp dụng qua các phiên Codex và bổ sung cho các giai đoạn Spec Kit tại §6. Có thể dùng `frontend-app-builder` và `frontend-testing-debugging` nếu phiên hiện tại có các skill này.
+- Business Baseline, quyết định nghiệp vụ đã phê duyệt, Constitution, `DESIGN.md` và đặc tả Desktop V3 đã duyệt được ưu tiên hơn hướng dẫn thiết kế chung. Giữ kiến trúc thông tin đã duyệt, React, Vite và Ant Design. Nếu phát hiện mâu thuẫn giữa các nguồn chính thức, báo rõ phần bị ảnh hưởng theo §3.
+
 ## 7. Git and Version Control
 
 ### Branch Management
