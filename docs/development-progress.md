@@ -226,3 +226,10 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Helpdesk đã triển khai workspace theo ba vai trò với vùng cuộn riêng, drawer chi tiết, modal tạo/resolve/transfer và dọn lựa chọn/draft khi mất quyền qua polling. Ảnh tại `%TEMP%/crm-v3-helpdesk-screenshots`. Giữ các bảng hiện có cho tra cứu/phản hồi.
 - Lint toàn repo, Compose build web và Jest 67/67, Vitest 2/2 đã chạy. Đợt Chromium đầu sau sửa Helpdesk pass 20/21, phát hiện hai form dùng trùng ID khiến label kết quả mơ hồ, đã đặt tên form riêng. Đang chạy lại suite trên bản Compose mới. CI #36 ở SHA `1191969` đã thành công với assertion POS bổ sung.
 - Dữ liệu ảnh là demo. Không có thay đổi backend, schema hay API trong nhóm này. Bước tiếp theo là chốt kết quả suite, kiểm tra thao tác chuyển giao, cập nhật Converge và bằng chứng, rồi dừng trước Phase 3 để chủ dự án rà soát.
+
+### Bàn giao Phase 0–2
+
+- Mã triển khai `d898fc5`, hoàn thiện tìm kiếm storefront và selector kiểm thử tại `30b1b4b`, đã push. Sau tinh chỉnh, build/lint đạt và Chromium 21/21 trên Compose local. Suite workspace gần nhất Jest 67/67, Vitest 2/2. [Converge và ảnh desktop](../specs/ui-ux-redesign-v3/convergence.md).
+- Đã kiểm trực tiếp chuyển giao trên trình duyệt, trạng thái ticket giữ nguyên, người cũ mất quyền và draft được dọn, người mới có thao tác đúng quyền. Đã kiểm drawer Escape, empty thật với tài khoản mới, loading và lỗi mạng có kiểm soát. Fixture nhân viên dùng khi kiểm chuyển giao đã được bàn giao lại và khóa.
+- POS #33 không có artifact trace từ GitHub. #34 và #36 thành công. Local lặp baseline và các lượt hồi quy có thêm assertion POST/GET đều qua. Chưa xác định nguyên nhân #33 và giữ task điều tra mở nếu tái xuất hiện.
+- Không có thay đổi mã chưa commit trong bản bàn giao. Các ảnh handoff và snapshot đã loại trừ tiếp tục nằm cục bộ theo MANIFEST. Khi cần chạy script Spec Kit, dùng `SPECIFY_FEATURE_DIRECTORY=specs/ui-ux-redesign-v3`. Bước tiếp theo thuộc chủ dự án: mở Compose tại `http://127.0.0.1:8087` và xác nhận shell/Helpdesk. Phase 3, merge main và F11 chưa bắt đầu.
