@@ -19,11 +19,13 @@ import { Pos1766188800000 } from './migrations/pos';
 
 import { PosRequest1766275200000 } from './migrations/pos-request';
 
+import { Support1766361600000 } from './migrations/support';
+
 export function createDatabase(url: string): DataSource {
   return new DataSource({
     type: 'postgres',
     url,
-    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000, Promotion1765843200000, Sales1765929600000, SalesPointRange1766016000000, Delivery1766102400000, Pos1766188800000, PosRequest1766275200000],
+    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000, Promotion1765843200000, Sales1765929600000, SalesPointRange1766016000000, Delivery1766102400000, Pos1766188800000, PosRequest1766275200000, Support1766361600000],
     synchronize: false,
   });
 }

@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
-| Task đang thực hiện | F08 đã Specify, đang Clarify trên codex/008-customer-support. Đã chốt phạm vi chuyển giao. Đã chốt người nhận phải đang hoạt động và bật nhận việc. Đã chốt mở khóa giữ tắt nhận việc. Đã lập Plan. |
-| Thay đổi chưa commit | Không còn sau commit Clarify trạng thái nhận việc F08. |
-| Bước tiếp theo | Checklist F08 đạt 6/6. Analyze đã qua cổng kỹ thuật. Bắt đầu Implement. |
+| Task đang thực hiện | Implement F08 trên codex/008-customer-support. T001–T004 đã kiểm chứng API và PostgreSQL. |
+| Thay đổi chưa commit | UI hỗ trợ đang triển khai, chưa commit tại mốc backend. |
+| Bước tiếp theo | Kiểm chứng T005 trên Compose, rồi Converge và Acceptance Verification. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -106,3 +106,7 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Specify và Clarify F08
 
 - [Đặc tả F08](../specs/008-customer-support/spec.md) và [checklist](../specs/008-customer-support/checklists/requirements.md) đã có truy vết SUP-01–07, C13/C14, D06, D07-A và UML. Liên kết hợp lệ. Chủ dự án xác nhận quản lý chỉ chuyển ticket đã phân công và giữ nguyên trạng thái. Đã chốt người nhận phải đang hoạt động và bật nhận việc. Chủ dự án xác nhận phải tự bật nhận việc sau mở khóa. Chưa viết mã hoặc migration F08.
+
+## Mốc Implement F08
+
+- Migration Support đã áp dụng trên PostgreSQL test. Build/lint, hồi quy trước bổ sung ca F08 đạt 52/52 Jest và 2/2 Vitest. Bộ riêng F08 đạt 4/4 với FIFO/Least Workload, quyền chủ ticket/đơn, chuyển giao, khóa/mở khóa, chỉ văn bản và chủ ticket đóng. UI đang triển khai.

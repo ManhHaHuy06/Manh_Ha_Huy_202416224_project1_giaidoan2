@@ -7,12 +7,15 @@ import { PaymentService } from './sales/payment.service';
 
 import { PosPayments } from './pos/pos-payments';
 
+import { SupportDispatcher } from './support/support-dispatcher';
+
 async function run() {
   const app = await NestFactory.createApplicationContext(AppModule);
   const db = app.get(DataSource);
   const orders = app.get(OrderService);
   const payments = app.get(PaymentService);
   const pos = app.get(PosPayments);
+  const support = app.get(SupportDispatcher);
   let running = true;
   const stop = () => { running = false; };
   process.once('SIGTERM', stop);
@@ -35,6 +38,7 @@ async function run() {
          ORDER BY r.next_run_at,r.attempt_id LIMIT 100`,
       );
       for (const refund of refunds) await payments.refund(refund.order_id, refund.attempt_id);
+      await support.drain();
       if (running) await delay(1000);
     }
   } finally {
