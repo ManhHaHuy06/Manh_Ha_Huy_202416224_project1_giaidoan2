@@ -7,7 +7,7 @@ Kỳ [start,end), múi giờ D08. Bộ lọc kênh áp dụng khi có dữ liệ
 | M02 | Hội viên mới | Số hồ sơ tạo trong kỳ |
 | M03 | Hội viên hoạt động | Distinct customer_id của đơn hoàn thành trong kỳ |
 | M04 | Tỷ lệ mua lại | Hội viên có ≥2 đơn hoàn thành trong kỳ / M03 |
-| M05 | Hội viên lâu không mua (chỉ số cơ bản tùy chọn) | Đã từng hoàn thành đơn nhưng không hoàn thành đơn trong 90 ngày trước mốc báo cáo; ngưỡng đề xuất |
+| M05 | Hội viên lâu không mua | Tại mốc cuối kỳ, đếm hội viên có đơn hoàn thành trước cửa sổ 90 ngày và không có đơn hoàn thành trong [cuối kỳ − 90 ngày, cuối kỳ). Chủ dự án đã duyệt cho F10. |
 | M06 | Giá trị mua | Tổng S−D−R của đơn hoàn thành trong kỳ, không phí giao |
 | M07 | Số giao dịch mua | Đếm đơn hoàn thành trong kỳ, gồm khách vãng lai |
 | M08 | Giá trị đơn TB | M06/M07 |

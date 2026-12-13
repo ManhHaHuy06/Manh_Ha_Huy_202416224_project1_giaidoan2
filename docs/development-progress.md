@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
-| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Chờ quyết định có đưa chỉ số M05 vào F10. |
-| Thay đổi chưa commit | Không còn sau commit bản nháp F10 và nhật ký Clarify. |
-| Bước tiếp theo | Ghi lựa chọn M05 và tiếp tục Clarify phạm vi F10. |
+| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Đã chốt M05 với ngưỡng 90 ngày. Chờ xác nhận có đưa thống kê điểm FR-RPT-04 vào Quality Gate F10. |
+| Thay đổi chưa commit | Không còn sau commit Clarify M05. |
+| Bước tiếp theo | Xác nhận phạm vi nghiệm thu FR-RPT-04 trước Plan. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -44,7 +44,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
 | F08 | F02, F05 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
 | F09 | F06, F07, F08 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
-| F10 | F06, F07, F08, F09 | Đã Specify; chờ quyết định phạm vi M05 tại Clarify. |
+| F10 | F06, F07, F08, F09 | M05 đã chốt; chờ mức cam kết FR-RPT-04 tại Clarify. |
 
 **Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/14/15/17/18/21/22/23/24/25/26/27/28/29/30/31/33 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
@@ -133,4 +133,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F10
 
-- [Bản nháp F10](../specs/010-operational-reports/spec.md) và [checklist](../specs/010-operational-reports/checklists/requirements.md) đã đối chiếu FR-RPT-01–04, M01–M28, E2E-16 và UML. Chờ quyết định phạm vi M05. Chưa có mã F10. Giữ giới hạn dừng trước F11.
+- [Bản nháp F10](../specs/010-operational-reports/spec.md) và [checklist](../specs/010-operational-reports/checklists/requirements.md) đã đối chiếu FR-RPT-01–04, M01–M28, E2E-16 và UML. Chủ dự án duyệt M05 với ngưỡng 90 ngày. Chờ quyết định FR-RPT-04. Chưa có mã hoặc migration F10. Giữ giới hạn dừng trước F11.

@@ -5,11 +5,17 @@
 **Status**: Draft — Clarify
 **Input**: Business Baseline V1.1, [từ điển chỉ số](../../docs/13-metric-dictionary.md) và [lộ trình](../../docs/15-feature-roadmap.md).
 
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: Có đưa M05 vào F10 không? → A: Chủ dự án chọn triển khai M05 với ngưỡng 90 ngày. Tại mốc cuối kỳ, đếm hội viên từng có đơn hoàn thành trước cửa sổ 90 ngày và không có đơn hoàn thành trong cửa sổ đó.
+
 ## User Scenarios & Testing
 
 ### US1 — Quản lý theo dõi hội viên và mua hàng (P1)
 
-Quản lý chọn kỳ, xem tổng và hội viên mới, đã mua và mua lại, số giao dịch và giá trị thực trả phần hàng. Báo cáo tách online/POS khi dữ liệu có kênh. Khách vãng lai được tính giao dịch, không tính là hội viên. M05 là chỉ số tùy chọn đang chờ Clarify.
+Quản lý chọn kỳ, xem tổng và hội viên mới, đã mua và mua lại, số giao dịch và giá trị thực trả phần hàng. Báo cáo tách online/POS khi dữ liệu có kênh. Khách vãng lai được tính giao dịch, không tính là hội viên. M05 đếm hội viên từng có đơn hoàn thành trước cửa sổ 90 ngày và không có đơn hoàn thành trong 90 ngày liền trước mốc cuối kỳ.
 
 ### US2 — Quản lý xem trạng thái đơn và giao hàng (P1)
 
@@ -36,7 +42,7 @@ FR-RPT-04 thuộc nhóm Should. M24 đối chiếu sổ cộng/dùng theo kỳ. 
 
 | Yêu cầu | Hành vi và truy vết |
 | --- | --- |
-| FR-RPT-01 | Thống kê hội viên theo kỳ M01–M04. M05 chờ quyết định. UC/AT-RPT-01. |
+| FR-RPT-01 | Thống kê hội viên M01–M05. M05 xét mốc cuối kỳ với cửa sổ 90 ngày. UC/AT-RPT-01. |
 | FR-RPT-02 | Thống kê mua, đơn, kênh, giao và phí theo M06–M15/M27. UC/AT-RPT-02. |
 | FR-RPT-03 | Thống kê hai loại đánh giá, hỗ trợ và tồn đọng theo M16–M23/M26/M28. UC/AT-RPT-03. |
 | FR-RPT-04 | Nhóm Should cho điểm cộng/dùng/giữ theo M24/M25. UC/AT-RPT-04. |
@@ -50,6 +56,7 @@ Nguồn gồm hồ sơ hội viên, đơn đã xác nhận và trạng thái, l�
 ### Measurable Outcomes
 
 - Đối chiếu fixture báo cáo với tổng tiền hàng snapshot đã quyết toán, phí giao, đơn hoàn thành, số hội viên và số lượng theo kênh.
+- M05 loại hội viên chưa từng mua và người có đơn hoàn thành đúng đầu cửa sổ 90 ngày hoặc sau đó, trước mốc cuối kỳ. Đơn hoàn thành tại hoặc sau mốc cuối kỳ không thay đổi kết quả ở mốc đó. AT-RPT-01.
 - Kiểm chứng ranh kỳ và E2E-16 khi không có dữ liệu. Quản lý xem được báo cáo và sai vai trò bị từ chối.
 - Tách đúng số liệu theo sự kiện, cohort và trạng thái hiện tại. Đối chiếu đánh giá và ticket với dữ liệu F08/F09.
 - Ghi kết quả chạy Chrome/Edge, kiểm tra UI tiếng Việt và NFR liên quan.
