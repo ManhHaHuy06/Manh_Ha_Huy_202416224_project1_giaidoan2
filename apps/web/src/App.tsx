@@ -5,6 +5,7 @@ import { Account, auth, isUnauthenticated, messageFor, Portal } from './api';
 
 import { useSessionActivity } from './useSessionActivity';
 
+const OperationalReports = lazy(() => import('./OperationalReports').then(module => ({ default: module.OperationalReports })));
 const Inventory = lazy(() => import('./Inventory').then(module => ({ default: module.Inventory })));
 const Catalog = lazy(() => import('./Catalog').then(module => ({ default: module.Catalog })));
 
@@ -133,6 +134,7 @@ function Landing() {
       {account && <>
         <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
         <div className="actions">
+          {account.role === 'SUPPORT_MANAGER' && <Link to="/bao-cao">Báo cáo hoạt động</Link>}
           {account.role === 'SUPPORT_MANAGER' && <Link to="/khuyen-mai">Quản lý khuyến mãi</Link>}
           {['CUSTOMER','CASHIER'].includes(account.role) && <Link to="/uu-dai">Kiểm tra ưu đãi</Link>}
           {account.role === 'CUSTOMER' && <Link to="/hoi-vien">Hồ sơ và địa chỉ</Link>}
@@ -170,6 +172,7 @@ export function App() {
     <Route path="/dang-nhap" element={<Login key="customer" portal="customer" />} />
     <Route path="/noi-bo/dang-nhap" element={<Login key="staff" portal="staff" />} />
     <Route path="/khu-vuc/:role" element={<Landing />} />
+    <Route path="/bao-cao" element={<OperationalReports />} />
     <Route path="/ton-kho" element={<Inventory />} />
     <Route path="/danh-muc" element={<Catalog />} />
     <Route path="/danh-muc/:id" element={<Catalog />} />

@@ -142,3 +142,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 - T001–T002 đã triển khai API chỉ dành cho quản lý, migration lưu thời điểm đăng ký và phép tính M01–M28. PostgreSQL chuyên biệt đạt 4/4 ca, gồm phân quyền, kỳ trống, đối chiếu công thức và biên ngày Việt Nam.
 - Mốc này commit toàn bộ mã API và kiểm thử. Tiếp tục T003 để hoàn thành giao diện, chạy Compose và kiểm thử trình duyệt.
+
+- T003 đã triển khai trang báo cáo tiếng Việt dành cho quản lý. Build/lint và migration Compose đạt. Chrome E2E-16 đạt 1/1, xác minh kỳ trống, bộ lọc và viewport 360/768/1280 px. Mốc này commit mã giao diện và ca browser. Tiếp tục Converge và hồi quy toàn bộ.
