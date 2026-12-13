@@ -7,10 +7,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
-| Task đang thực hiện | F10 T004 Testing và Acceptance Verification trên codex/010-operational-reports. T001–T003 đã hoàn tất. |
-| Thay đổi chưa commit | Không còn sau commit mốc Converge. |
-| Kết quả kiểm thử gần nhất | Compose và migration đạt. Jest 64/64, Vitest 2/2, Chrome E2E-16 1/1. |
-| Bước tiếp theo | Chờ kết quả build/lint và hồi quy đầy đủ trên Chrome, Edge. Hoàn tất T004 khi đủ bằng chứng. |
+| Task đang thực hiện | F10 T001–T004 đã hoàn tất và đạt Quality Gate trên codex/010-operational-reports. |
+| Thay đổi chưa commit | Không còn sau commit nghiệm thu kỹ thuật F10. |
+| Kết quả kiểm thử gần nhất | Build/lint và migration Compose đạt. Jest 64/64, Vitest 2/2, Chrome Compose 20/20, Edge Compose 20/20. |
+| Bước tiếp theo | Fast-forward main cục bộ, xác minh hồi quy rồi dừng trước F11. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -29,7 +29,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07/F08/F09 local integration.
+- Approval Status: Approved under delegated authority for F01–F10 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -45,9 +45,9 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
 | F08 | F02, F05 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
 | F09 | F06, F07, F08 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
-| F10 | F06, F07, F08, F09 | M05 đã chốt; M24/M25 đã duyệt. |
+| F10 | F06, F07, F08, F09 | M05, M24 và M25 đã triển khai và kiểm chứng. Đạt Quality Gate. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/14/15/17/18/21/22/23/24/25/26/27/28/29/30/31/33 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/14/15/17/18/21/22/23/24/25/26/27/28/29/30/31/33 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. E2E-16 đạt trên Chrome và Edge, có đối chiếu API/PostgreSQL. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
 
@@ -147,3 +147,6 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - T003 đã triển khai trang báo cáo tiếng Việt dành cho quản lý. Build/lint và migration Compose đạt. Chrome E2E-16 đạt 1/1, xác minh kỳ trống, bộ lọc và viewport 360/768/1280 px. Mốc này commit mã giao diện và ca browser. Tiếp tục Converge và hồi quy toàn bộ.
 
 - Converge đã đối chiếu 4 FR, 5 tiêu chí đo được và T001–T004 với mã hiện có. API áp dụng quyền quản lý, tính trong một câu truy vấn và giao diện hiển thị toàn bộ M01–M28. Chênh lệch số liệu lịch sử do hồ sơ cũ được công bố trong báo cáo. Không phát sinh task triển khai mới. T004 đang chạy hồi quy đầy đủ.
+
+- Testing F10 và hồi quy F01–F10 đạt build/lint, PostgreSQL migration, Jest 64/64, Vitest 2/2, Chrome và Edge Compose 20/20 mỗi trình duyệt.
+- Acceptance Verification F10 đã chốt T004, truy vết FR/UC/AT-RPT-01–04, NFR và E2E-16. Quality Gate được thông qua theo ủy quyền, đủ điều kiện tích hợp main cục bộ. [Bằng chứng F10](../specs/010-operational-reports/quickstart.md)

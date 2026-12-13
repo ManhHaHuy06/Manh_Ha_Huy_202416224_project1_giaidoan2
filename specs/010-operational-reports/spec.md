@@ -2,7 +2,7 @@
 
 **Feature Branch**: codex/010-operational-reports
 **Created**: 2026-12-13
-**Status**: Đã Clarify — sẵn sàng Plan
+**Status**: Đạt Acceptance Verification kỹ thuật theo ủy quyền
 **Input**: Business Baseline V1.1, [từ điển chỉ số](../../docs/13-metric-dictionary.md) và [lộ trình](../../docs/15-feature-roadmap.md).
 
 ## Clarifications
