@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại 177cc68, tích hợp F01–F05. |
-| Task đang thực hiện | F06 T001–T007 hoàn thành và đạt cổng kỹ thuật. |
-| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F06. |
-| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Tích hợp main cục bộ và hồi quy trước khi bắt đầu Specify F07. |
+| Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
+| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Chờ chốt mốc chuyển giao dịch chưa rõ kết quả sang đối soát. |
+| Thay đổi chưa commit | Không còn sau commit bản nháp F07 và nhật ký Clarify D11. |
+| Bước tiếp theo | Ghi lựa chọn về timeout POS, tiếp tục Clarify D11 trước Plan. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -41,12 +41,12 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
-| F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
-| F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
+| F07 | F05 | Đã Specify. Chờ quyết định D11 tại Clarify. |
+| F08 | F02, F05 | Phụ thuộc F02 và F05 đã tích hợp, chờ lượt triển khai F08. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-05/06/07/11/15/17/18/21/27/28 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/05/06/07/08/09/10/11/15/17/18/21/23/27/28/29 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
 
@@ -87,3 +87,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Compose đã áp dụng migration và browser Chrome F06 đạt 1/1. Ca kiểm tra hàng chờ, thông tin sau nhận, COD thiếu/đủ, xác nhận hàng về kho và kích thước 360/768/1280 px.
 
 - F06 qua Converge và Acceptance Verification. Build/lint, Jest 44/44, Vitest 2/2, Chrome/Edge Compose 16/16 mỗi trình duyệt. Đã kiểm chứng E2E-01/02/08/09/10/23/29 ở HTTP/PostgreSQL. PlantUML render activity, trạng thái đơn và trình tự giao. [Bằng chứng F06](../specs/006-delivery-cod/quickstart.md)
+
+- Hồi quy sau fast-forward main tại c31ba9f đạt build, Jest 44/44, Vitest 2/2 và Chrome Compose 16/16. Edge Compose 16/16 trên cùng mã trước tích hợp.
+
+## Mốc Specify và Clarify F07
+
+- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Việc kế tiếp là chốt timeout POS theo D11. Chưa có mã, migration hay thay đổi Compose F07.

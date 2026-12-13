@@ -1,0 +1,61 @@
+# Feature Specification: F07 — Bán hàng tại quầy (POS)
+
+**Feature Branch**: codex/007-point-of-sale
+**Created**: 2026-12-13
+**Status**: Draft — Clarify D11
+**Input**: Business Baseline V1.1, [lộ trình F07](../../docs/15-feature-roadmap.md), POS và nền tảng giữ nguồn lực F03–F06.
+
+## User Scenarios & Testing
+
+### US1 — Thu ngân lập giao dịch (P1)
+
+1. Thu ngân tìm sản phẩm theo mã vạch hoặc danh mục, chọn số lượng và có thể tra cứu hội viên theo thông tin tối thiểu. Hệ thống tính giá hiện hành và kiểm tra tồn ở server.
+2. Khách vãng lai có thể mua. Chỉ giao dịch gắn hội viên từ trước khi thanh toán mới được chọn một ưu đãi đủ điều kiện và dùng điểm. Khi dùng điểm, thu ngân ghi nhận lời đồng ý của hội viên cùng mã thu ngân và số điểm. Không gắn hội viên hồi tố.
+
+### US2 — Thanh toán, quyết toán và đối soát (P1)
+
+1. Khi bắt đầu thanh toán, hệ thống kiểm tra lại giá, tồn, ưu đãi và điểm, giữ cả ba tài nguyên nguyên tử và đóng băng snapshot cho lần thu. Phí giao bằng 0.
+2. Hỗ trợ tiền mặt và chuyển khoản mô phỏng. Khi thành công, ghi hóa đơn và quyết toán tồn, điểm, lượt đúng một lần. Khi tiền phải trả bằng 0, ghi nhận thanh toán nội bộ và không mô phỏng thu hoặc hoàn.
+3. Nếu kết quả thu chưa rõ sau gián đoạn hoặc quá hạn, giữ tài nguyên và chặn thu lặp cho tới đối soát. Mốc timeout, căn cứ và người thực hiện đối soát, kết quả đến muộn và lúc cho phép thử lại hoặc nhả giữ đang chờ D11.
+
+### US3 — Tra cứu hóa đơn và lịch sử hội viên (P2)
+
+1. Thu ngân xem chi tiết hóa đơn do mình lập. Thành tiền và thông tin sản phẩm, giá, ưu đãi và điểm khớp snapshot.
+2. Hội viên xem giao dịch hoàn thành tại quầy cùng lịch sử online trong phạm vi tài khoản mình. Giao dịch vãng lai độc lập với hội viên.
+
+### Edge Cases
+
+- Hai thanh toán online/POS hoặc cùng POS cạnh tranh tồn, điểm, lượt cuối. Chỉ giữ trong giới hạn và không giữ lẻ.
+- Lặp yêu cầu hoặc có kết quả thu đến muộn sau gián đoạn. Tối đa một quyết toán và hóa đơn, xử lý luồng đối soát theo D11.
+- Hội viên bị khóa chưa thể bắt đầu một giao dịch hội viên mới. Hóa đơn đã lập và sổ điểm giữ nguyên.
+- Đối soát không tự kết luận tiền chưa thu chỉ dựa trên quá hạn. Hàng không bị tự nhả khi kết quả còn chưa rõ.
+
+## Requirements
+
+### Functional Requirements
+
+| Yêu cầu | Hành vi và truy vết |
+| --- | --- |
+| FR-POS-01 | Chọn sản phẩm, hội viên tùy chọn, kiểm tra vai trò, ghi lời đồng ý khi dùng điểm. BR-POS-01, D04/D15, UC/AT-POS-01, E2E-03/04/22/31. |
+| FR-POS-02 | Giữ nguyên tử ở bước bắt đầu, thanh toán mô phỏng hoặc tiền mặt, quyết toán một lần, phí 0, D03 và D11. BR-POS-01, BR-LOY-01, UC/AT-POS-02, E2E-03/04/22/31. |
+| FR-POS-03 | Hóa đơn và tra cứu chỉ bởi thu ngân đã lập. UC/AT-POS-03, NFR-03/07/09. |
+| FR-LOY-01–04 | Kế thừa tính điểm và sổ F05. Cập nhật lịch sử hai kênh cho đúng hội viên. UC/AT-LOY-01–04. |
+
+### Key Entities
+
+- Giao dịch nháp tại quầy, snapshot dòng hàng, hội viên nếu chọn, ghi nhận lời đồng ý dùng điểm.
+- Lần thu, hồ sơ đối soát, giữ tồn/điểm/lượt, hóa đơn và sổ điểm.
+
+## Success Criteria
+
+### Measurable Outcomes
+
+- E2E-03 hội viên dùng điểm và được quyết toán đúng trong lịch sử chung. E2E-04 khách vãng lai có hóa đơn và không dùng ưu đãi/điểm.
+- E2E-22 từ chối ưu đãi/điểm cho khách vãng lai và vẫn cho mua giá thường. E2E-31 ghi nhận sự đồng ý, thu ngân và số điểm. Kiểm tra riêng cạnh tranh tồn, điểm và lượt qua hai kênh.
+- Một giao dịch có đúng một hóa đơn và một lần quyết toán khi chạy lại hoặc sau khởi động lại. D11 phải có ca quá hạn và kết quả đến muộn.
+- Quyền sai vai trò, sai chủ hóa đơn và truy cập lịch sử hội viên khác bị từ chối. Thử UI trên 360/768/1280 px, Chrome/Edge.
+
+## Assumptions
+
+- Giữ phạm vi tiền mặt và chuyển khoản mô phỏng. Không tích hợp QR, thanh toán tiền thật, bàn giao tiền COD hoặc đổi trả sau khi hoàn thành.
+- Nguồn [quy tắc](../../docs/04-business-rules.md), [yêu cầu](../../docs/05-functional-requirements.md), [UC/AT](../../docs/08-use-case-specifications.md), [ma trận quyền](../../docs/11-permission-matrix.md), [quyết định](../../docs/12-business-decisions.md), [trạng thái](../../docs/10-state-models.md) và [UML POS](../../docs/uml/activity/pos.md).
