@@ -1,10 +1,10 @@
 # F05 Tasks
 
 ## Foundation
-- [ ] T001 Add sales persistence and loyalty hold/ledger migration in apps/api/src/migrations/sales.ts and verify up/down on PostgreSQL.
+- [x] T001 Add sales persistence and loyalty hold/ledger migration in apps/api/src/migrations/sales.ts and verify up/down on PostgreSQL.
 
 ## US1 — Cart and Checkout
-- [ ] T002 Add customer cart routes and test owner access and retained empty cart in apps/api/src/sales and apps/api/test/sales.test.ts. [FR-CART-01]
+- [x] T002 Add customer cart routes and test owner access and retained empty cart in apps/api/src/sales and apps/api/test/sales.test.ts. [FR-CART-01]
 - [ ] T003 Add atomic checkout using F03/F04 resources and points, with snapshot, prices, rollback and stock/points/promo races. [FR-ORD-01, FR-LOY-01, E2E-05/06/11/21]
 
 ## US2 — Payments and Order History

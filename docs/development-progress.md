@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Đã hoàn thành Clarify với F05-PAY-A và F05-CART-A. Đã lập Plan với hợp đồng, mô hình dữ liệu và kết quả nghiên cứu. |
-| Thay đổi chưa commit | Không còn sau commit mốc Specify/Clarify F05. |
-| Bước tiếp theo | Analyze đã qua cổng kỹ thuật. Implement bắt đầu từ T001, kế tiếp T002/T003. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001/T002 đã kiểm chứng. T003 có checkout trả trước/COD, snapshot và giữ trong giao dịch, còn ma trận race giữa hội viên/đơn. |
+| Thay đổi chưa commit | Không còn sau commit migration, API giỏ và checkout cơ bản. |
+| Bước tiếp theo | Hoàn tất các ca T003 theo E2E-05/06/11/21, sau đó triển khai T004/T005/T006. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -60,4 +60,8 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F05
 
-- [Đặc tả](../specs/005-cart-order-payment-loyalty/spec.md) và [checklist](../specs/005-cart-order-payment-loyalty/checklists/requirements.md) đã đối chiếu Baseline V1.1 và UML. Liên kết nội bộ hợp lệ. Chưa có mã, migration hoặc thay đổi Compose F05. Đã qua cổng Clarify nghiệp vụ. GitHub Actions vẫn chờ chạy từ xa.
+- [Đặc tả](../specs/005-cart-order-payment-loyalty/spec.md) và [checklist](../specs/005-cart-order-payment-loyalty/checklists/requirements.md) đã đối chiếu Baseline V1.1 và UML. Liên kết nội bộ hợp lệ. Tại mốc Specify chưa có mã, migration hoặc thay đổi Compose F05. Đã qua cổng Clarify nghiệp vụ. GitHub Actions vẫn chờ chạy từ xa.
+
+## Mốc Implement F05
+
+- Migration Sales đã được áp dụng, rollback và áp dụng lại trên PostgreSQL test. Build và lint đạt. Jest 26/26, Vitest 2/2. Kiểm tra giữ giỏ rỗng, giá tính từ catalog, CSRF, sai vai trò, hai checkout cùng giỏ và lỗi điểm. T003 còn bằng chứng cạnh tranh riêng cho từng tài nguyên và tính bất biến snapshot. Compose vẫn phục vụ F04. F05 chưa chạy trên Compose.
