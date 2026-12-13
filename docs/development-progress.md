@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | F09 T001–T006 hoàn tất, qua cổng kỹ thuật. |
-| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F09. |
-| Bước tiếp theo | Tích hợp F09 vào main cục bộ, hồi quy và mở F10. |
+| Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
+| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Chờ quyết định có đưa chỉ số M05 vào F10. |
+| Thay đổi chưa commit | Không còn sau commit bản nháp F10 và nhật ký Clarify. |
+| Bước tiếp theo | Ghi lựa chọn M05 và tiếp tục Clarify phạm vi F10. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -43,10 +43,10 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
 | F08 | F02, F05 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
-| F09 | F06, F07, F08 | Đã chốt quyền đọc cả hai loại đánh giá. Checklist đặc tả 9/9. |
-| F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
+| F09 | F06, F07, F08 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
+| F10 | F06, F07, F08, F09 | Đã Specify; chờ quyết định phạm vi M05 tại Clarify. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/15/17/18/21/22/23/24/25/27/28/29/30/31 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/14/15/17/18/21/22/23/24/25/26/27/28/29/30/31/33 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
 
@@ -128,3 +128,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Chrome ca F09 đạt 1/1 trên Compose, khách gửi đánh giá ticket CLOSED và quản lý tra cứu đúng loại. Các viewport 360/768/1280 px đạt. Tiếp theo Converge.
 
 - F09 qua Converge và Acceptance Verification. Build/lint, Jest 60/60, Vitest 2/2, Chrome và Edge Compose 19/19 mỗi trình duyệt. [Bằng chứng F09](../specs/009-customer-reviews/quickstart.md)
+
+- Hồi quy sau fast-forward main tại a06e4d0 đạt build, Jest 60/60, Vitest 2/2 và Chrome Compose 19/19. Edge Compose 19/19 trên cùng mã trước tích hợp.
+
+## Mốc Specify và Clarify F10
+
+- [Bản nháp F10](../specs/010-operational-reports/spec.md) và [checklist](../specs/010-operational-reports/checklists/requirements.md) đã đối chiếu FR-RPT-01–04, M01–M28, E2E-16 và UML. Chờ quyết định phạm vi M05. Chưa có mã F10. Giữ giới hạn dừng trước F11.
