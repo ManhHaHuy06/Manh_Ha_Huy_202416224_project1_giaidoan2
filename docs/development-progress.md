@@ -6,12 +6,12 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tích hợp F01–F10 tại 591ac6e. |
-| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đang đồng bộ F01–F10 lên GitHub theo quyền push lâu dài. |
+| Nhánh tích hợp | Main cục bộ và origin/main đã đồng bộ commit quản trị ae008a0 trên mốc tích hợp F10 591ac6e. |
+| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đã push F01–F10. Đang kiểm chứng CI theo SHA. |
 | Thay đổi chưa commit | Không còn sau commit bàn giao F01–F10. |
 | Kết quả kiểm thử gần nhất | Sau tích hợp main, build, Jest 64/64, Vitest 2/2 và Chrome Compose 20/20 đạt. Lint, migration Compose và Edge 20/20 đạt trên cùng mã trước tích hợp. |
-| Bước tiếp theo | Kiểm tra lịch sử, push main và 10 nhánh feature, đối chiếu SHA và CI. Dừng trước F11. |
-| GitHub | Quyền push thường lệ có hiệu lực theo Constitution 3.0.0. CI từ xa chờ đồng bộ. |
+| Bước tiếp theo | Đối chiếu kết quả CI, xử lý lỗi nếu có rồi dừng trước F11. |
+| GitHub | Đã push main và 10 nhánh feature, xác minh SHA và upstream. GitHub Actions đã kích hoạt. |
 
 ## Mốc thực hiện và bằng chứng
 
@@ -152,3 +152,25 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Acceptance Verification F10 đã chốt T004, truy vết FR/UC/AT-RPT-01–04, NFR và E2E-16. Quality Gate được thông qua theo ủy quyền, đủ điều kiện tích hợp main cục bộ. [Bằng chứng F10](../specs/010-operational-reports/quickstart.md)
 
 - Main fast-forward tới 591ac6e. Hồi quy sau tích hợp đạt build, Jest 64/64, Vitest 2/2, Chrome Compose 20/20. Dừng trước F11. GitHub Actions từ xa và bài đo NFR-01 theo cấu hình nghiệm thu F11 vẫn chờ.
+
+## Đồng bộ GitHub F01–F10
+
+- Chủ dự án cấp quyền Git lâu dài ngày 2026-12-13. Commit quản trị ae008a0 ban hành Constitution 3.0.0 và đồng bộ AGENTS.md. Nghiệm thu kỹ thuật F01–F10 tiếp tục truy về hồ sơ tại từng mốc.
+- Đã rà soát lịch sử và đường dẫn thay đổi trên 92 commit tính năng đã bàn giao, cùng diff commit quản trị. Các mẫu khớp được xác định là fixture hoặc cấu hình CI tổng hợp và metadata dependency. Không phát hiện khóa, token thật, .env chứa bí mật, dữ liệu khách hàng thật hoặc artifact dung lượng lớn dư thừa.
+- Push thường main từ 5263352 đến ae008a0 và tạo upstream cho 10 nhánh feature. Đối chiếu trực tiếp refs GitHub khớp toàn bộ SHA cục bộ. Không thay lịch sử.
+
+| Nhánh | SHA đã đồng bộ | GitHub Actions run |
+| --- | --- | --- |
+| main | ae008a0 | 49117999633 |
+| codex/001-foundation-auth | 9d100a4 | 49118012582 |
+| codex/002-membership-staff | 3899ef7 | 49118013281 |
+| codex/003-inventory-catalog | 0b8714c | 49118013179 |
+| codex/004-promotion | c9222ce | 49118012399 |
+| codex/005-cart-order-payment-loyalty | 177cc68 | 49118013126 |
+| codex/006-delivery-cod | c31ba9f | 49118012453 |
+| codex/007-point-of-sale | 93d9c85 | 49118012669 |
+| codex/008-customer-support | 005f3ef | 49118013480 |
+| codex/009-customer-reviews | a06e4d0 | 49118012335 |
+| codex/010-operational-reports | 591ac6e | 49118013149 |
+
+- CI ban đầu tại ae008a0 và các nhánh feature phát hiện lỗi đăng nhập browser do dùng cùng cơ sở dữ liệu với Jest. Seed không thay đổi thông tin xác thực của tài khoản đã tồn tại. Bản sửa đang kiểm tra tách cơ sở dữ liệu browser, đồng thời khởi động worker cho các nhánh có worker để kiểm chứng luồng xử lý nền.
