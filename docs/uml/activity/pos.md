@@ -49,7 +49,12 @@ endif
 :Chỉ thu ngân lập giao dịch đang hoạt động ghi số tiền mặt thực nhận;
 :Đối soát chuyển khoản theo kết quả cuối của đúng lần thu;
 if (Có đủ căn cứ?) then (Có)
-:Xử lý kết quả đối soát;
+if (Xác nhận chưa thu?) then (Có)
+:Đóng lần thu và giải phóng cả ba tài nguyên;
+:Nếu thử lại, kiểm tra dữ liệu hiện hành rồi giữ và tạo lần thu mới;
+else (Đã thu đủ)
+:Quyết toán và ghi một hóa đơn;
+endif
 else (Chưa)
 :Tiếp tục Chờ đối soát và giữ tài nguyên;
 endif

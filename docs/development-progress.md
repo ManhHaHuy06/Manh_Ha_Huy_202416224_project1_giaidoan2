@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Đã chốt mốc 15 phút, căn cứ và quyền đối soát tiền mặt. Chờ quyết định xử lý giữ tài nguyên khi xác nhận chưa thu. |
-| Thay đổi chưa commit | Không còn sau commit Clarify quyền đối soát tiền mặt POS. |
-| Bước tiếp theo | Xác nhận thời điểm nhả giữ và cách cho phép thu lại khi đã kết luận chưa thu. |
+| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Đã chốt mốc 15 phút, căn cứ và quyền đối soát tiền mặt. Đã chốt giải phóng ngay khi xác nhận chưa thu. Chờ xử lý kết quả đến muộn sau khi đóng lần thu. |
+| Thay đổi chưa commit | Không còn sau commit Clarify giải phóng giữ POS. |
+| Bước tiếp theo | Xác nhận cách xử lý kết quả thành công đến muộn sau khi đã kết luận chưa thu. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -92,4 +92,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F07
 
-- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút và căn cứ xác nhận đã thu hoặc chưa thu. Chủ dự án xác nhận chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt. Câu hỏi hiện tại là thời điểm nhả giữ khi kết luận chưa thu. Chưa có mã, migration hay thay đổi Compose F07.
+- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút và căn cứ xác nhận đã thu hoặc chưa thu. Chủ dự án xác nhận chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt. Chủ dự án chọn nhả giữ ngay khi xác nhận chưa thu. Câu hỏi hiện tại là khoản thu thành công đến muộn sau khi đã đóng lần thu. Chưa có mã, migration hay thay đổi Compose F07.
