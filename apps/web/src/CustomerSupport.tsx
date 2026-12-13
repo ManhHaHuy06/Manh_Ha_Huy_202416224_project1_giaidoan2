@@ -30,6 +30,7 @@ export function CustomerSupport() {
   const [role, setRole] = useState<Role>();
   const [available, setAvailable] = useState(false);
   const [list, setList] = useState<Ticket[]>([]);
+  const [statusFilter, setStatusFilter] = useState<string>();
   const [selected, setSelected] = useState<string>();
   const [detail, setDetail] = useState<Ticket>();
   const [orders, setOrders] = useState<Order[]>([]);
@@ -147,8 +148,11 @@ export function CustomerSupport() {
       <div className="helpdesk-layout"><section className="work-panel helpdesk-inbox">
       {role && <>
         <h2>{role === 'SUPPORT_MANAGER' ? 'Toàn bộ yêu cầu và hàng chờ' : 'Yêu cầu của tôi'}</h2>
-        {!list.length && <p>Chưa có yêu cầu hỗ trợ.</p>}
-        <div className="inbox-records">{list.map(ticket => <Card key={ticket.id} size="small" className={selected === ticket.id ? "ticket-selected" : undefined} title={ticket.subject}>
+        <Select className="inbox-filter" aria-label="Lọc trạng thái yêu cầu" placeholder="Tất cả trạng thái"
+          value={statusFilter} allowClear onChange={setStatusFilter}
+          options={Object.entries(labels).map(([value,label]) => ({value,label}))} />
+        {!list.some(ticket => !statusFilter || ticket.status === statusFilter) && <p>Không có yêu cầu phù hợp.</p>}
+        <div className="inbox-records">{list.filter(ticket => !statusFilter || ticket.status === statusFilter).map(ticket => <Card key={ticket.id} size="small" className={selected === ticket.id ? "ticket-selected" : undefined} title={ticket.subject}>
           <p>{ticket.category} · {labels[ticket.status]}</p>
           <Button disabled={busy} onClick={() => void run(async () => {
             setTarget(undefined);

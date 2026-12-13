@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Space, Spin, Tabs } from 'antd';
+import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Space, Spin, Tabs, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
@@ -22,6 +22,7 @@ const orderLabel = (id: string) => 'Đơn ' + id.slice(0, 8);
 
 export function Delivery() {
   const [tab, setTab] = useState("assigned");
+  const [search, setSearch] = useState("");
   const [queue, setQueue] = useState<Queued[]>([]);
   const [assigned, setAssigned] = useState<Assigned[]>([]);
   const [history, setHistory] = useState<History[]>([]);
@@ -87,7 +88,9 @@ export function Delivery() {
             {key:'queue',label:'Chờ nhận (' + queue.length + ')'},
             {key:'history',label:'Lịch sử (' + history.length + ')'},
           ]} />
-          <Button onClick={() => void run(async () => undefined)} loading={busy}>Làm mới</Button>
+          <Space wrap><Input.Search aria-label="Lọc theo mã đơn" placeholder="Lọc theo mã đơn" value={search}
+            onChange={event => setSearch(event.target.value)} allowClear />
+          <Button onClick={() => void run(async () => undefined)} loading={busy}>Làm mới</Button></Space>
         </div>
         <section className="work-panel" id="delivery-assigned" hidden={tab !== "assigned"}>
         <h2>Đơn đang phụ trách</h2>
@@ -134,20 +137,23 @@ export function Delivery() {
         })}</div>
 
         </section><section className="work-panel" id="delivery-queue" hidden={tab !== "queue"}><h2>Đơn chờ nhận</h2>
-        {!queue.length && <p>Chưa có đơn chờ giao.</p>}
-        <div className="catalog-grid">{queue.map(row => <Card key={row.orderId} title={orderLabel(row.orderId)}>
-          <p>{row.ward} · {row.codDue == null ? 'Trả trước' : 'COD ' + currency.format(row.codDue)}</p>
-          <Button disabled={busy} onClick={() => void act('orders/' + row.orderId + '/claim')}>Nhận đơn</Button>
-        </Card>)}</div>
-
+        <Table rowKey="orderId" dataSource={queue.filter(row => row.orderId.includes(search.trim().toLowerCase()))} scroll={{ x: 530 }} pagination={{ pageSize: 10 }}
+          locale={{ emptyText: 'Chưa có đơn chờ giao.' }} columns={[
+            { title: 'Đơn hàng', render: (_, row) => <strong>{orderLabel(row.orderId)}</strong> },
+            { title: 'Phường', dataIndex: 'ward' },
+            { title: 'Thu khi giao', align: 'right', render: (_, row) => row.codDue == null ? 'Trả trước' : 'COD ' + currency.format(row.codDue) },
+            { title: 'Thao tác', align: 'right', render: (_, row) =>
+              <Button type="primary" disabled={busy} onClick={() => void act('orders/' + row.orderId + '/claim')}>Nhận đơn</Button> },
+          ]} />
         </section><section className="work-panel" id="delivery-history" hidden={tab !== "history"}><h2>Lịch sử giao của tôi</h2>
-        {!history.length && <p>Chưa có lịch sử giao.</p>}
-        {history.map(row => <Card key={row.id} title={orderLabel(row.orderId) + ' · ' + outcomes[row.outcome]}>
-          <p>Nhận {at(row.assignedAt)}{row.startedAt && ' · Bắt đầu ' + at(row.startedAt)} · Kết thúc {at(row.closedAt)}</p>
-          {row.attempt !== null && <p>Lần giao {row.attempt}</p>}
-          {row.reason && <p>{row.reason}</p>}
-          {row.stockReturnedAt && <p>Hàng đã về kho · {at(row.stockReturnedAt)}</p>}
-        </Card>)}
+        <Table rowKey="id" dataSource={history.filter(row => row.orderId.includes(search.trim().toLowerCase()))} scroll={{ x: 780 }} pagination={{ pageSize: 10 }}
+          locale={{ emptyText: 'Chưa có lịch sử giao.' }} columns={[
+            { title: 'Đơn hàng', render: (_, row) => <strong>{orderLabel(row.orderId)}</strong> },
+            { title: 'Kết quả', render: (_, row) => <Tag color={row.outcome === 'DELIVERED' ? 'green' : row.outcome === 'FAILED' ? 'red' : 'default'}>{outcomes[row.outcome]}</Tag> },
+            { title: 'Lần giao', render: (_, row) => row.attempt ?? '—' },
+            { title: 'Thời điểm', render: (_, row) => <>Nhận {at(row.assignedAt)}<br />{row.startedAt && <>Bắt đầu {at(row.startedAt)}<br /></>}Kết thúc {at(row.closedAt)}</> },
+            { title: 'Ghi chú', render: (_, row) => <>{row.reason}{row.stockReturnedAt && <p>Hàng đã về kho · {at(row.stockReturnedAt)}</p>}</> },
+          ]} />
         </section>
       </>}
     </section>

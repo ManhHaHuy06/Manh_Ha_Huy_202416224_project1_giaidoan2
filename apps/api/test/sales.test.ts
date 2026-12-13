@@ -282,6 +282,89 @@ it('does not restore an expired order when a previously queued receipt succeeds'
   await manager.get(url).expect(403);
 });
 
+async function checkoutWithBenefits(price: number) {
+  const [member] = await db.query("SELECT id FROM accounts WHERE identifier='+84300000001'");
+  const [address] = await db.query(
+    `INSERT INTO member_addresses(account_id,recipient_name,recipient_phone,ward,detail)
+      VALUES($1,'Khách thử','0300000001','Hoàng Mai','Địa chỉ thử') RETURNING id`, [member.id],
+  );
+  const [category] = await db.query("INSERT INTO catalog_categories(code,name) VALUES('CRM-TEST','Kiểm thử') RETURNING id");
+  const [product] = await db.query(
+    `INSERT INTO inventory_products(category_id,sku,barcode,name,unit,price,threshold,on_hand)
+      VALUES($1,'TEST','TEST','Sữa','Hộp',$2,0,2) RETURNING id`, [category.id, price],
+  );
+  const [promotion] = await db.query(
+    `INSERT INTO promotions(name,active,kind,value,minimum,channel,member_limit,starts_at,ends_at)
+      VALUES('Ưu đãi thử',true,'FIXED',5000,0,'BOTH',1,clock_timestamp()-interval '1 minute',
+        clock_timestamp()+interval '1 hour') RETURNING id`,
+  );
+  await db.query('UPDATE loyalty_accounts SET balance=100 WHERE account_id=$1', [member.id]);
+  const client = await login('0300000001', 'customer');
+  expect((await write(client, 'put', cartPath + '/items/' + product.id, { quantity: 1 })).status).toBe(200);
+  const checkout = () => write(client, 'post', '/api/sales/orders', {
+    addressId: address.id, method: 'PREPAID', points: 100, promotionId: promotion.id,
+  });
+  return { checkout, client, memberId: member.id, productId: product.id };
+}
+
+it('E2E-19 rejects an unsupported ward and charges the same shipping fee in all three served wards', async () => {
+  const client = await login('0300000001', 'customer');
+  const recipient = { recipientName: 'Khách thử', recipientPhone: '0300000001', detail: 'Địa chỉ thử', isDefault: false };
+  const addressPath = '/api/members/me/addresses';
+  expect((await write(client, 'post', addressPath, { ...recipient, ward: 'Ngoài vùng phục vụ' })).status).toBe(400);
+  const [category] = await db.query("INSERT INTO catalog_categories(code,name) VALUES('CRM-TEST','Kiểm thử') RETURNING id");
+  const [product] = await db.query(
+    `INSERT INTO inventory_products(category_id,sku,barcode,name,unit,price,threshold,on_hand)
+      VALUES($1,'TEST','TEST','Sữa','Hộp',55000,0,3) RETURNING id`, [category.id],
+  );
+  for (const ward of ['Hoàng Mai', 'Hai Bà Trưng', 'Đống Đa']) {
+    const address = await write(client, 'post', addressPath, { ...recipient, ward });
+    expect(address.status).toBe(201);
+    expect((await write(client, 'put', cartPath + '/items/' + product.id, { quantity: 1 })).status).toBe(200);
+    const order = await write(client, 'post', '/api/sales/orders', { addressId: address.body.id, method: 'COD' });
+    expect(order.status).toBe(201);
+    expect(order.body).toMatchObject({ deliveryFee: 15000, total: 70000 });
+  }
+});
+
+it('E2E-32 rejects 100 points at 49,999 after discount and accepts them at 50,000', async () => {
+  const { checkout, productId, memberId } = await checkoutWithBenefits(54999);
+  expect((await checkout()).status).toBe(409);
+  const [stock] = await db.query('SELECT held FROM inventory_products WHERE id=$1', [productId]);
+  expect(stock.held).toBe(0);
+  await db.query('UPDATE inventory_products SET price=55000 WHERE id=$1', [productId]);
+  const accepted = await checkout();
+  expect(accepted.status).toBe(201);
+  expect(accepted.body).toMatchObject({ subtotal: 55000, total: 55000 });
+  const [wallet] = await db.query('SELECT held::int AS held FROM loyalty_accounts WHERE account_id=$1', [memberId]);
+  expect(wallet.held).toBe(100);
+});
+
+it('E2E-20 releases stock, points and promotion holds when an unpaid prepaid order expires', async () => {
+  const { checkout, client, memberId, productId } = await checkoutWithBenefits(55000);
+  const order = await checkout();
+  expect(order.status).toBe(201);
+  const [before] = await db.query(
+    'SELECT extract(epoch FROM deadline-created_at)::int AS duration FROM sales_orders WHERE id=$1', [order.body.id],
+  );
+  expect(before.duration).toBe(900);
+  const holds = async () => {
+    const [row] = await db.query(
+      `SELECT p.held AS stock, l.held::int AS points,
+        (SELECT count(*)::int FROM promotion_usage WHERE state='HELD') AS promotion
+        FROM inventory_products p CROSS JOIN loyalty_accounts l WHERE p.id=$1 AND l.account_id=$2`,
+      [productId, memberId],
+    );
+    return row;
+  };
+  expect(await holds()).toEqual({ stock: 1, points: 100, promotion: 1 });
+  await db.query('UPDATE sales_orders SET deadline=clock_timestamp() WHERE id=$1', [order.body.id]);
+  await app.get(OrderService).expire(order.body.id);
+  expect(await holds()).toEqual({ stock: 0, points: 0, promotion: 0 });
+  const detail = await client.get('/api/sales/orders/' + order.body.id).expect(200);
+  expect(detail.body.status).toBe('CANCELLED');
+});
+
 it('settles a delivered order once and exposes the private loyalty ledger', async () => {
   const { client, id, attempt, productId } = await checkoutForPayment(100);
   const payment = await attempt();

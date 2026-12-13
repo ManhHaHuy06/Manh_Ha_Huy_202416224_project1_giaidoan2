@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, InputNumber, Popconfirm, Radio, Select, Space, Spin } from 'antd';
+import { Table, Tag, Timeline, Alert, Button, Card, Form, InputNumber, Popconfirm, Radio, Select, Space, Spin } from 'antd';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { getCrm, messageFor, writeCrm } from './api';
@@ -39,7 +39,7 @@ function SalesPage({ title, children }: { title: string; children: ReactNode }) 
   return <main className="workspace">
     <header className="workspace-header">Supermarket CRM</header>
     <section className="workspace-content">
-      <Space wrap>
+      <Space wrap className="sales-navigation">
         <Link to="/khu-vuc/CUSTOMER">Khu vực hội viên</Link>
         <Link to="/danh-muc">Danh mục</Link>
         <Link to="/gio-hang">Giỏ hàng</Link>
@@ -167,10 +167,14 @@ export function OrderList() {
   return <SalesPage title="Đơn hàng của tôi">
     {operation.feedback}
     {!orders && !operation.error && <Spin aria-label="Đang tải đơn hàng" />}
-    {orders?.length === 0 && <p>Chưa có đơn hàng.</p>}
-    {orders?.map(order => <p key={order.id}>
-      <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link> · {timestamp(order.createdAt)} · {labels(order.status)} · {vnd(order.total)}
-    </p>)}
+    {orders && <Table className="directory-table" rowKey="id" dataSource={orders} pagination={{ pageSize: 10 }}
+      scroll={{ x: 620 }} locale={{ emptyText: 'Chưa có đơn hàng.' }} columns={[
+        { title: 'Mã đơn', render: (_, order) => <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link> },
+        { title: 'Thời điểm', render: (_, order) => timestamp(order.createdAt) },
+        { title: 'Trạng thái đơn', render: (_, order) => <Tag>{labels(order.status)}</Tag> },
+        { title: 'Thanh toán', render: (_, order) => labels(order.paymentStatus) },
+        { title: 'Tổng tiền', align: 'right', render: (_, order) => vnd(order.total) },
+      ]} />}
   </SalesPage>;
 }
 
@@ -206,7 +210,7 @@ export function OrderDetail() {
     {operation.feedback}
     {!order && !operation.error && <Spin aria-label="Đang tải chi tiết đơn" />}
     {order && <>
-      <div className="catalog-grid">
+      <div className="order-detail-grid">
         <Card title={'Đơn ' + order.id.slice(0, 8)}>
           <p>Đơn hàng · {labels(order.status)}</p>
           <p>Thanh toán · {labels(order.paymentStatus)}</p>
@@ -221,7 +225,7 @@ export function OrderDetail() {
         </Card>
       </div>
       {waiting && <p>Hạn thanh toán · {order.deadline && timestamp(order.deadline)}</p>}
-      <Space wrap>
+      <Space wrap className="order-actions">
         {waiting && <>
           <Button type="primary" disabled={operation.busy || pending} onClick={() => void submit('payment-attempts', { simulateFailure: false })}>
             Thanh toán mô phỏng
@@ -245,7 +249,7 @@ export function OrderDetail() {
       </>}
       {order.status === 'COMPLETED' && <ReviewPanel key={order.id} kind="orders" id={order.id} />}
       <h2>Lịch sử trạng thái</h2>
-      {order.history.map((step, index) => <p key={index}>{timestamp(step.occurredAt)} · {labels(step.status)}</p>)}
+      <Timeline items={order.history.map(step => ({ content: timestamp(step.occurredAt) + " · " + labels(step.status) }))} />
     </>}
   </SalesPage>;
 }

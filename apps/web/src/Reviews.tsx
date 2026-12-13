@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, Radio, Space, Spin } from 'antd';
+import { Table, Alert, Button, Card, Form, Input, Radio, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getCrm, messageFor, writeCrm } from './api';
@@ -104,12 +104,14 @@ export function InternalReviews() {
       }} options={[{ label: 'Đánh giá đơn hàng', value: 'orders' }, { label: 'Đánh giá hỗ trợ', value: 'tickets' }]} />
       {error && <Alert type="error" title={error} showIcon />}
       {!list && !error && <Spin aria-label="Đang tải phản hồi" />}
-      {list?.length === 0 && <p>Chưa có đánh giá trong phạm vi của bạn.</p>}
-      {list?.map(row => <Card key={row.id} style={{ marginTop: 12 }}
-        title={row.subject ?? (row.channel === 'POS' ? 'Đơn tại quầy ' : 'Đơn online ') + row.id.slice(0, 8)}>
-        <p>{row.stars} sao · {at(row.createdAt)}</p>
-        {row.comment && <p style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{row.comment}</p>}
-      </Card>)}
+      {list && <Table className="directory-table" rowKey="id" dataSource={list}
+        pagination={false} scroll={{ x: 620 }} locale={{ emptyText: 'Chưa có đánh giá trong phạm vi của bạn.' }}
+        columns={[
+          { title: 'Đối tượng đánh giá', render: (_, row) => <strong>{row.subject ?? (row.channel === 'POS' ? 'Đơn tại quầy ' : 'Đơn online ') + row.id.slice(0, 8)}</strong> },
+          { title: 'Điểm', render: (_, row) => row.stars + ' sao' },
+          { title: 'Thời điểm', render: (_, row) => at(row.createdAt) },
+          { title: 'Nhận xét', render: (_, row) => <span style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{row.comment ?? '—'}</span> },
+        ]} />}
       <Space wrap style={{ marginTop: 16 }}>
         <Button disabled={offset === 0} onClick={() => setOffset(offset - 50)}>Trang trước</Button>
         <Button disabled={list?.length !== 50} onClick={() => setOffset(offset + 50)}>Trang sau</Button>

@@ -19,6 +19,8 @@ const timestamp = (v: string) => new Date(v).toLocaleString('vi-VN');
 
 export function Inventory() {
   const [tab, setTab] = useState("products");
+  const [productQuery, setProductQuery] = useState("");
+  const [lowStock, setLowStock] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [category, setCategory] = useState<Category>();
@@ -110,7 +112,14 @@ export function Inventory() {
         </Card>
         <Card id="inventory-products" className="inventory-products" hidden={tab !== "products"} title="Sản phẩm và tồn"
           extra={<Button onClick={() => selectProduct()} disabled={!categories.length}>Thêm sản phẩm</Button>}>
-          <Table rowKey="id" dataSource={products} scroll={{ x: 1040 }} pagination={{ pageSize: 10 }} columns={[
+          <div className="workspace-toolbar">
+            <Input.Search aria-label="Lọc sản phẩm tồn kho" placeholder="Tìm tên, SKU hoặc mã vạch"
+              value={productQuery} onChange={event => setProductQuery(event.target.value)} allowClear />
+            <label className="filter-toggle"><Switch checked={lowStock} onChange={setLowStock} /> Chỉ tồn thấp</label>
+          </div>
+          <Table rowKey="id" dataSource={products.filter(row =>
+            (!lowStock || row.warning) && [row.name, row.sku, row.barcode].some(value =>
+              value.toLocaleLowerCase('vi-VN').includes(productQuery.trim().toLocaleLowerCase('vi-VN'))))} scroll={{ x: 1040 }} pagination={{ pageSize: 10 }} columns={[
             { title: 'SKU', dataIndex: 'sku' }, { title: 'Mã vạch', dataIndex: 'barcode' },
             { title: 'Sản phẩm', render: (_, row) => <>{row.name} {!row.active && <Tag>Đã ngừng</Tag>}</> },
             { title: 'Giá', render: (_, row) => money.format(row.price) + ' ₫' },

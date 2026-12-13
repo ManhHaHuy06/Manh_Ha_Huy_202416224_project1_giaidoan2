@@ -43,9 +43,11 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await expect(page.getByRole('heading', { name: 'Giao hàng', exact: true })).toBeVisible();
   await expect(page.getByText('Người nhận F06', { exact: false })).toHaveCount(0);
   const card = (id: string) => page.locator('.ant-card:visible').filter({ hasText: 'Đơn ' + id.slice(0, 8) });
+  const row = (id: string) => page.getByRole('row').filter({ hasText: 'Đơn ' + id.slice(0, 8) });
   const begin = async (id: string) => {
     await page.getByRole('tab', { name: /^Chờ nhận/ }).click();
-    await card(id).getByRole('button', { name: 'Nhận đơn' }).click();
+    await page.getByLabel('Lọc theo mã đơn').fill(id.slice(0, 8));
+    await row(id).getByRole('button', { name: 'Nhận đơn' }).click();
     await expect(card(id).getByText(/Người nhận F06/)).toBeVisible();
     await card(id).getByRole('button', { name: 'Bắt đầu giao' }).click();
     await expect(card(id).getByText('Đang giao · Lần 1')).toBeVisible();
@@ -58,7 +60,7 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await expect(card(completed.id).getByText('Đang giao · Lần 1')).toBeVisible();
   await card(completed.id).getByLabel('Số tiền COD đã thu').fill(String(completed.total));
   await card(completed.id).getByRole('button', { name: 'Lưu kết quả giao' }).click();
-  await expect(card(completed.id).getByText(/Giao thành công/)).toBeVisible();
+  await expect(row(completed.id).getByText(/Giao thành công/)).toBeVisible();
 
   await begin(failed.id);
   await card(failed.id).getByRole('button', { name: 'Báo giao thất bại' }).click();
@@ -67,9 +69,9 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await expect(card(failed.id).getByText('Hàng phải về kho trước khi xác nhận.')).toBeVisible();
   await card(failed.id).getByRole('checkbox', { name: 'Hàng đã về kho' }).check();
   await card(failed.id).getByRole('button', { name: 'Lưu kết quả giao' }).click();
-  await expect(card(failed.id).getByText(/Hàng đã về kho/)).toBeVisible();
+  await expect(row(failed.id).getByText(/Hàng đã về kho/)).toBeVisible();
   await page.getByRole('tab', { name: /^Chờ nhận/ }).click();
-  await expect(card(failed.id).getByRole('button', { name: 'Nhận đơn' })).toBeVisible();
+  await expect(row(failed.id).getByRole('button', { name: 'Nhận đơn' })).toBeVisible();
 
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: 780 });

@@ -33,7 +33,10 @@ test('F04 manager publishes a campaign and a member sees the real calculated dis
   await page.getByLabel('Bắt đầu').fill(dates[0]);
   await page.getByLabel('Kết thúc').fill(dates[1]);
   await page.getByRole('button',{name:'Lưu chương trình'}).click();
-  const card = page.locator('.ant-card').filter({hasText:promoName});
+  await expect(page.getByText('Đã lưu chương trình.')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Chương trình mới' })).toBeHidden();
+  await page.getByLabel('Lọc chương trình').fill(promoName);
+  const card = page.getByRole('row').filter({hasText:promoName});
   await card.getByRole('button',{name:'Kích hoạt',exact:true}).click();
   await expect(card.getByText('Đã kích hoạt')).toBeVisible();
 

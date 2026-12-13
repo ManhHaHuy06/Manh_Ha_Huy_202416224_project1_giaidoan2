@@ -112,11 +112,20 @@ export function OperationalReports() {
         ['M05','Hội viên lâu không mua (90 ngày)',display(report.M05)],
         ['M10','Số đơn trung bình mỗi hội viên đã mua',display(report.M10)],
       ]} />
+      <section className="work-panel channel-distribution" aria-labelledby="channel-distribution-title" data-metric="M09">
+        <h2 id="channel-distribution-title">Tỷ trọng giá trị mua theo kênh</h2>
+        {([
+          ['Online', report.M09.ONLINE],
+          ['Tại quầy', report.M09.POS],
+        ] as const).map(([label, value]) => <div className="channel-share" key={label}>
+          <span>{label}</span>
+          {typeof value === 'number' ? <meter min={0} max={1} value={value} aria-label={label} /> : <span />}
+          <strong>{display(value, percent.format)}</strong>
+        </div>)}
+      </section>
       <MetricGroup title="Bán hàng và giao hàng" metrics={[
         ['M06','Giá trị thực trả phần hàng',display(report.M06)], ['M07','Giao dịch hoàn thành',display(report.M07)],
         ['M08','Giá trị trung bình mỗi giao dịch',display(report.M08,money.format)],
-        ['M09','Tỷ trọng Online trên toàn kênh',display(report.M09.ONLINE,percent.format)],
-        ['M09','Tỷ trọng tại quầy trên toàn kênh',display(report.M09.POS,percent.format)],
         ['M11','Đơn phát sinh trong kỳ',display(report.M11)], ['M12','Tỷ lệ đơn hủy',display(report.M12,percent.format)],
         ['M13','Tỷ lệ đơn hoàn thành',display(report.M13,percent.format)], ['M14','Đơn giao thất bại',display(report.M14)],
         ['M15','Thời gian giao thành công trung bình',display(report.M15,minute)], ['M27','Phí giao hàng',display(report.M27)],

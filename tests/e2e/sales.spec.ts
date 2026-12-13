@@ -62,6 +62,6 @@ test('F05 customer pays, cancels and sees the worker refund', async ({ page, req
     if (verifyRestart) execFileSync('docker', ['compose', 'start', 'sales-worker']);
   }
   await expect(page.getByText('Thanh toán · Đã hoàn tiền')).toBeVisible();
-  await page.getByRole('link', { name: 'Điểm hội viên' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Điểm hội viên' }).click();
   await expect(page.getByText('Tổng điểm 0 · Đang giữ 0 · Khả dụng 0')).toBeVisible();
 });

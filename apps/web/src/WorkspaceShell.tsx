@@ -1,6 +1,6 @@
-import { Alert, Button, Spin } from 'antd';
+import { Alert, Button, Drawer, Dropdown, Form, Input, Spin } from 'antd';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { auth, isUnauthenticated, messageFor, type Account } from './api';
 
 export const roleTitles: Record<string, string> = {
@@ -19,6 +19,61 @@ export const links: Record<string, [string, string][]> = {
   SUPPORT_MANAGER: [['/bao-cao','Báo cáo hoạt động'],['/ho-tro','Hỗ trợ khách hàng'],['/phan-hoi','Phản hồi khách hàng'],
     ['/tra-cuu-hoi-vien','Tra cứu hội viên'],['/nhan-vien','Danh sách nhân viên'],['/khuyen-mai','Quản lý khuyến mãi']],
 };
+
+function AccountMenu({ account, home }: { account: Account; home: string }) {
+  const navigate = useNavigate();
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+  const login = account.role === 'CUSTOMER' ? '/dang-nhap' : '/noi-bo/dang-nhap';
+
+  async function submit(action: () => Promise<unknown>) {
+    setError('');
+    setPending(true);
+    try {
+      await action();
+      navigate(login, { replace: true });
+    } catch (cause) {
+      if (isUnauthenticated(cause)) navigate(login, { replace: true });
+      else setError(messageFor(cause));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <>
+    <Dropdown trigger={['click']} menu={{
+      items: [
+        { key: 'account', label: 'Khu vực tài khoản' },
+        { key: 'password', label: 'Đổi mật khẩu' },
+        { key: 'logout', label: 'Đăng xuất' },
+      ],
+      onClick: ({ key }) => {
+        if (key === 'account') navigate(home);
+        if (key === 'password') { setError(''); setPasswordOpen(true); }
+        if (key === 'logout') void submit(auth.logout);
+      },
+    }}>
+      <Button className="app-account" loading={pending && !passwordOpen}>{account.name}</Button>
+    </Dropdown>
+    {error && !passwordOpen && <Alert type="error" title={error} showIcon />}
+    {passwordOpen && <Drawer title="Đổi mật khẩu" open width="min(440px, 100vw)"
+      onClose={() => setPasswordOpen(false)} closable={!pending} keyboard={!pending} maskClosable={!pending}>
+      {error && <Alert type="error" title={error} showIcon />}
+      <Form layout="vertical" onFinish={(values: { currentPassword: string; newPassword: string }) =>
+        submit(() => auth.changePassword(values))}>
+        <Form.Item label="Mật khẩu hiện tại" name="currentPassword" rules={[{ required: true }]}>
+          <Input.Password autoComplete="current-password" />
+        </Form.Item>
+        <Form.Item label="Mật khẩu mới" name="newPassword" extra="Sử dụng từ 15 đến 64 ký tự."
+          rules={[{ required: true }]}>
+          <Input.Password autoComplete="new-password" />
+        </Form.Item>
+        <Button type="primary" htmlType="submit" loading={pending}>Lưu mật khẩu</Button>
+      </Form>
+    </Drawer>}
+  </>;
+}
 
 export function WorkspaceShell({ account, children, landing = false }: {
   account: Account; children: ReactNode; landing?: boolean;
@@ -45,7 +100,7 @@ export function WorkspaceShell({ account, children, landing = false }: {
         <span className="app-breadcrumb">{roleTitles[account.role]} <span aria-hidden="true">/</span> {
           navigation.find(([to]) => location.pathname === to || location.pathname.startsWith(to + '/'))?.[1] ?? 'Tổng quan'
         }</span>
-        <Link className="app-account" to={home}>{account.name}</Link>
+        {landing ? <Link className="app-account" to={home}>{account.name}</Link> : <AccountMenu account={account} home={home} />}
       </header>
       {children}
     </div>

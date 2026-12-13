@@ -43,6 +43,23 @@ for (const width of [360, 768, 1280]) {
   });
 }
 
+test('UX-AUTH-01 confines cashier navigation and opens account actions within POS', async ({ page }) => {
+  await page.goto('/noi-bo/dang-nhap');
+  await page.getByLabel('Tên đăng nhập').fill('cashier.demo');
+  await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Đăng nhập' }).click();
+  await page.getByRole('link', { name: 'Bán hàng tại quầy' }).click();
+  await expect(page.getByRole('heading', { name: 'Bán hàng tại quầy' })).toBeVisible();
+  await page.getByRole('button', { name: 'Thu ngân demo' }).click();
+  await page.getByRole('menuitem', { name: 'Đổi mật khẩu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Đổi mật khẩu' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Đổi mật khẩu' })).toHaveCount(0);
+  await page.goto('/bao-cao');
+  await expect(page.getByRole('heading', { name: 'Không có quyền truy cập' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Xem báo cáo' })).toHaveCount(0);
+});
+
 test('E2E-34 excludes OTP and recovery and requires the current password', async ({ page, request }) => {
   const fresh = randomBytes(24).toString('hex');
   await page.goto('/dang-nhap');

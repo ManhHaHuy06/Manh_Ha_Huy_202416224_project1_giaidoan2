@@ -140,3 +140,18 @@ h2 { font-size: 20px; line-height: 28px; }
 .workspace-toolbar .ant-input-search { width: min(100%, 360px); }
 .ticket-selected { border-color: #83b890; background: var(--green-soft); }
 .inbox-records .ant-card-body p { margin: 0 0 8px; }
+.inbox-filter { width: 100%; margin-bottom: 12px; }
+.filter-toggle { display: flex; gap: 8px; align-items: center; }
+
+.channel-distribution { max-width: 700px; }
+.channel-share { display: grid; grid-template-columns: minmax(76px, 1fr) minmax(0, 4fr) minmax(52px, max-content); gap: 12px;
+  align-items: center; padding-block: 6px; }
+.channel-share meter { width: 100%; height: 16px; accent-color: var(--green); }
+.channel-share meter::-webkit-meter-optimum-value { background: var(--green); }
+.channel-share strong { text-align: end; font-variant-numeric: tabular-nums; }
+
+.sales-navigation { gap: 12px !important; margin-bottom: 10px; }
+.order-detail-grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,4fr); gap: 18px; margin-block: 12px; }
+.order-detail-grid .ant-card { min-width: 0; overflow-wrap: anywhere; }
+.order-actions { padding-block: 8px 16px; }
+@media (max-width: 767px) { .order-detail-grid { grid-template-columns: minmax(0,1fr); } }

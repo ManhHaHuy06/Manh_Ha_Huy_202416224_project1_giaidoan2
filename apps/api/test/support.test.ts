@@ -105,6 +105,7 @@ it('E2E-12: checks related order ownership and isolates private tickets', async 
        merchandise_total,shipping_fee,total)
      VALUES($1,'COD','READY_FOR_DELIVERY','UNPAID','{}',10,0,0,10,15000,15010) RETURNING id`, [owner.id],
   );
+  await other.agent.get('/api/sales/orders/'+order.id).expect(404);
   expect((await newTicket(other.agent,'Sai đơn',order.id)).status).toBe(404);
   const created=await newTicket(owner.agent,'Đúng đơn',order.id);
   expect(created.status).toBe(201);

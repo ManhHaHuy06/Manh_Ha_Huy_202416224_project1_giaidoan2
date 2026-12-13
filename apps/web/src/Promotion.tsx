@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, InputNumber, Radio, Select, Space, Switch, Tag } from 'antd';
+import { Drawer, Table, Alert, Button, Card, Form, Input, InputNumber, Radio, Select, Space, Switch, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { auth, getCrm, messageFor, writeCrm } from './api';
@@ -42,6 +42,7 @@ function useOperation() {
 
 export function Campaigns() {
   const [list,setList] = useState<Campaign[]>();
+  const [filter,setFilter] = useState('');
   const [editing,setEditing] = useState<Campaign|'new'>();
   const [form] = Form.useForm<CampaignForm>();
   const kind = Form.useWatch('kind',form);
@@ -80,9 +81,12 @@ export function Campaigns() {
   return <Layout title="Quản lý khuyến mãi" role="SUPPORT_MANAGER">
     {operation.feedback}
     {list && <>
-      <Button type="primary" onClick={() => edit('new')}>Thêm chương trình</Button>
+      <div className="workspace-toolbar"><Input.Search aria-label="Lọc chương trình" placeholder="Tên chương trình"
+        value={filter} onChange={event => setFilter(event.target.value)} allowClear />
+        <Button type="primary" onClick={() => edit('new')}>Thêm chương trình</Button></div>
       {!list.length && <p>Chưa có chương trình.</p>}
-      {editing && <Card title={editing==='new' ? 'Chương trình mới' : 'Sửa chương trình'} style={{marginTop:16}}>
+      {editing && <Drawer open title={editing==='new' ? 'Chương trình mới' : 'Sửa chương trình'} width="min(600px, 100vw)"
+        onClose={() => setEditing(undefined)} closable={!operation.busy} keyboard={!operation.busy} maskClosable={!operation.busy}>
         <Form layout="vertical" form={form} onFinish={save}>
           <Form.Item label="Tên chương trình" name="name" rules={required}><Input /></Form.Item>
           <Form.Item label="Loại giảm" name="kind" rules={required}><Select options={kinds} /></Form.Item>
@@ -101,14 +105,16 @@ export function Campaigns() {
           <Space><Button htmlType="submit" type="primary" loading={operation.busy}>Lưu chương trình</Button>
             <Button onClick={() => setEditing(undefined)}>Hủy</Button></Space>
         </Form>
-      </Card>}
-      {list.map(row => <Card key={row.id} title={row.name} style={{marginTop:12}}>
-        <Tag color={row.active?'green':'default'}>{row.active?'Đã kích hoạt':'Đã ngừng'}</Tag>
-        <p>{row.kind==='FIXED'?money(row.value):row.value/100+'% · trần '+money(row.cap!)} · {row.memberLimit} lượt/hội viên</p>
-        <p>{channels.find(item=>item.value===row.channel)?.label} · Tối thiểu {money(row.minimum)}</p>
-        <Space wrap><Button onClick={() => edit(row)}>Sửa chương trình</Button>
-          <Button onClick={() => void toggle(row)} disabled={operation.busy}>{row.active?'Ngừng chương trình':'Kích hoạt'}</Button></Space>
-      </Card>)}
+      </Drawer>}
+      <Table className="directory-table" rowKey="id" dataSource={list.filter(row => row.name.toLocaleLowerCase('vi-VN').includes(filter.trim().toLocaleLowerCase('vi-VN')))} pagination={{ pageSize: 10 }}
+        scroll={{ x: 820 }} columns={[
+          { title: 'Chương trình', dataIndex: 'name', render: name => <strong>{name}</strong> },
+          { title: 'Trạng thái', render: (_, row) => <Tag color={row.active ? 'green' : 'default'}>{row.active ? 'Đã kích hoạt' : 'Đã ngừng'}</Tag> },
+          { title: 'Mức giảm', render: (_, row) => row.kind === 'FIXED' ? money(row.value) : row.value / 100 + '% · trần ' + money(row.cap!) },
+          { title: 'Điều kiện', render: (_, row) => <>{channels.find(item => item.value === row.channel)?.label}<br />Tối thiểu {money(row.minimum)} · {row.memberLimit} lượt/hội viên</> },
+          { title: 'Thao tác', render: (_, row) => <Space wrap><Button onClick={() => edit(row)}>Sửa chương trình</Button>
+            <Button onClick={() => void toggle(row)} disabled={operation.busy}>{row.active ? 'Ngừng chương trình' : 'Kích hoạt'}</Button></Space> },
+        ]} />
     </>}
   </Layout>;
 }
