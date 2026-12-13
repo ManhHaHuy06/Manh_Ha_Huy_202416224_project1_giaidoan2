@@ -7,8 +7,8 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | Implement F09 trên codex/009-customer-reviews. T001–T003 đã kiểm chứng PostgreSQL. |
-| Thay đổi chưa commit | UI và ca trình duyệt đang chờ commit tại mốc API. |
+| Task đang thực hiện | Implement F09 trên codex/009-customer-reviews. T001–T004 đã kiểm chứng PostgreSQL và UI. |
+| Thay đổi chưa commit | Không còn sau commit UI và kiểm thử trình duyệt F09. |
 | Bước tiếp theo | Hoàn thiện UI và ca Playwright, rồi Converge và hồi quy. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
@@ -124,3 +124,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Implement F09
 
 - Migration Reviews đã áp dụng PostgreSQL test và Compose. Bộ riêng F09 đạt 3/3, kiểm tra tránh đánh giá trùng, mốc 30 ngày, quyền xem trên cùng đơn, khách vãng lai, POS, ticket đã đóng và trước/sau chuyển giao.
+
+- Chrome ca F09 đạt 1/1 trên Compose, khách gửi đánh giá ticket CLOSED và quản lý tra cứu đúng loại. Các viewport 360/768/1280 px đạt. Tiếp theo Converge.

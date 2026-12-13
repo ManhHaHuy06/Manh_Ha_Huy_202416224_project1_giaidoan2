@@ -13,6 +13,8 @@ const Membership = lazy(() => import('./Membership').then(module => ({ default: 
 const Directory = lazy(() => import('./Membership').then(module => ({ default: module.Directory })));
 
 const Campaigns = lazy(() => import('./Promotion').then(module => ({ default: module.Campaigns })));
+const PosOrderReview = lazy(() => import('./Reviews').then(module => ({ default: module.PosOrderReview })));
+const InternalReviews = lazy(() => import('./Reviews').then(module => ({ default: module.InternalReviews })));
 const CustomerSupport = lazy(() => import('./CustomerSupport').then(module => ({ default: module.CustomerSupport })));
 const PointOfSale = lazy(() => import('./PointOfSale').then(module => ({ default: module.PointOfSale })));
 const Delivery = lazy(() => import('./Delivery').then(module => ({ default: module.Delivery })));
@@ -176,6 +178,8 @@ export function App() {
     <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
     <Route path="/nhan-vien" element={<Directory staff />} />
     <Route path="/khuyen-mai" element={<Campaigns />} />
+    <Route path="/phan-hoi" element={<InternalReviews />} />
+    <Route path="/danh-gia/tai-quay/:id" element={<PosOrderReview />} />
     <Route path="/ho-tro" element={<CustomerSupport />} />
     <Route path="/ban-tai-quay" element={<PointOfSale />} />
     <Route path="/giao-hang" element={<Delivery />} />

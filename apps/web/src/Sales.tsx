@@ -3,6 +3,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { getCrm, messageFor, writeCrm } from './api';
 
+import { ReviewPanel } from './Reviews';
+
 type Line = { productId: string; name: string; quantity: number; price: number; unit: string; active: boolean };
 type Cart = { lines: Line[]; subtotal: number };
 type Address = { id: string; recipientName: string; detail: string; ward: string; isDefault: boolean };
@@ -240,6 +242,7 @@ export function OrderDetail() {
             ? 'Đang hoàn khoản thu dư' : 'Hoàn tiền: ' + labels(row.refundStatus)) + ' · ' + vnd(row.refundAmount ?? 0)}
         </p>)}
       </>}
+      {order.status === 'COMPLETED' && <ReviewPanel kind="orders" id={order.id} />}
       <h2>Lịch sử trạng thái</h2>
       {order.history.map((step, index) => <p key={index}>{timestamp(step.occurredAt)} · {labels(step.status)}</p>)}
     </>}
@@ -263,7 +266,7 @@ export function LoyaltyPage() {
       <h2>Đơn đã hoàn thành</h2>
       {loyalty.purchases.length === 0 && <p>Chưa có đơn hoàn thành.</p>}
       {loyalty.purchases.map(order => <p key={order.id}>
-        {order.channel === 'POS' ? 'Tại quầy ' + order.id.slice(0, 8) : <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link>} · {vnd(order.total)}
+        {order.channel === 'POS' ? <Link to={'/danh-gia/tai-quay/' + order.id}>{'Tại quầy ' + order.id.slice(0, 8)}</Link> : <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link>} · {vnd(order.total)}
       </p>)}
     </>}
   </SalesPage>;

@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import { auth, getCrm, messageFor, writeCrm } from './api';
 import { useSessionActivity } from './useSessionActivity';
 
+import { ReviewPanel } from './Reviews';
+
 type Role = 'CUSTOMER' | 'SUPPORT_STAFF' | 'SUPPORT_MANAGER';
 type Ticket = {
   id: string; subject: string; category: string; status: string; assigneeId: string | null; orderId: string | null;
@@ -111,6 +113,7 @@ export function CustomerSupport() {
     <section className="workspace-content">
       {role ? <Link to={'/khu-vuc/' + role}>Về khu vực tài khoản</Link> : <Link to={login}>Về đăng nhập</Link>}
       <h1>Hỗ trợ khách hàng</h1>
+      {(role === 'SUPPORT_STAFF' || role === 'SUPPORT_MANAGER') && <Link to="/phan-hoi">Tra cứu phản hồi</Link>}
       {error && <Alert type="error" title={error} showIcon />}
       {role === 'SUPPORT_STAFF' && <p>
         <Switch aria-label="Sẵn sàng nhận việc" checked={available} loading={busy} onChange={value => void run(async () =>
@@ -191,6 +194,7 @@ export function CustomerSupport() {
             }))} />
           <Button disabled={busy || !target} onClick={() => void submit('transfer',{recipientId:target})}>Chuyển giao</Button>
         </Space>}
+        {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel kind="tickets" id={detail.id} />}
         <h2>Lịch sử xử lý</h2>
         {detail.history?.map(row => <p key={row.id}>
           {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
