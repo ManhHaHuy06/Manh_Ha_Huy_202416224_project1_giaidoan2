@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ đã tích hợp F01 tại `9d100a4` và F03 tại `0b8714c`. |
-| Task đang thực hiện | F02 đạt Acceptance Verification kỹ thuật, đang tích hợp cục bộ; sau đó tiếp tục F04. |
-| Thay đổi chưa commit | Không có sau commit nghiệm thu F02. |
-| Bước tiếp theo | Hồi quy main sau tích hợp F02, sau đó Specify/Clarify F04. |
+| Nhánh tích hợp | Main cục bộ tại 3899ef7, đã tích hợp F01, F02, F03. |
+| Task đang chờ | Clarify F04 trên codex/004-promotion: xử lý giảm giới hạn dưới số lượt đã dùng + đang giữ. |
+| Thay đổi chưa commit | Không có sau commit Specify F04. Chưa tạo mã nguồn F04. |
+| Bước tiếp theo | Ghi quyết định của chủ dự án vào Clarify F04 rồi tiếp tục Plan. F05–F10 chưa đủ dependency. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -17,7 +17,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Feature | Task và commit đã hoàn thành | Kết quả |
 | --- | --- | --- |
 | F01 Foundation & Authentication | T001–T003 workspace/migration `ba5d20e`; T004–T009 AUTH `d1ef2b6`; T010–T013 Compose và Converge `d3cb715`; Acceptance Verification `9d100a4`. | Build/typecheck, PostgreSQL 17 migration/seed, Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. Xác minh bootstrap lặp, khởi động lại API/DB, test corpus và hồi quy sau tích hợp. |
-| F02 Membership & Staff | Specify tại `19a2ba3`, chủ dự án đã chốt D07-A. | T001–T008 hoàn tất. D07-A và Plan e815c7c, API 62cb16a, UI 491c095. Migration, build/typecheck, Jest 19/19, Vitest 2/2, Edge Compose 13/13. E2E-18 đạt; E2E-28 phần phiên đạt. |
+| F02 Membership & Staff | Specify tại `19a2ba3`, chủ dự án đã chốt D07-A. | T001–T008 hoàn tất. D07-A và Plan e815c7c, API 62cb16a, UI 491c095. Migration, build/typecheck, Jest 19/19, Vitest 2/2, Edge Compose 13/13. E2E-18 đạt; E2E-28 phần phiên đạt. Main 3899ef7 đã qua hồi quy build, Jest 19/19, Vitest 2/2 và Chrome Compose 13/13. |
 | F03 Inventory & Catalog | Spec/Plan/Analyze `34aab4c`; T001–T003 và API/PG `294e67d`; UI/E2E `d436c2a`; Converge T010 và Acceptance Verification `0b8714c`. | Build/typecheck, Jest 14/14 gồm F01 và F03, Vitest 2/2, Chrome và Edge Compose 11/11. Đã xác minh quyền, tra cứu, tồn và hai cập nhật cạnh tranh trên PostgreSQL. Hồi quy sau fast-forward main: build, Jest 14/14, Vitest 2/2 và Chrome Compose 11/11 đều đạt. |
 
 Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-auth/quickstart.md) và [F03](../specs/003-inventory-catalog/quickstart.md). Cấu hình demo ở `.env` bị Git ignore. Compose dùng volume riêng theo project, PostgreSQL dev bind loopback. Node 24.24.0 dùng bản phân phối chính thức, trong phiên này giải nén vào thư mục TEMP `supermarket-node-24.24.0`. Lệnh vận hành và định danh demo xem [README](../README.md#chạy-f01).
@@ -33,12 +33,12 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 
 ## Quyết định và dependency
 
-F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
+F04 còn câu hỏi giảm giới hạn khi có cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
-| F04 | F02, F03 | Tiếp tục Specify và Clarify F04. |
+| F04 | F02, F03 | Specify xong; Clarify chờ chính sách giảm giới hạn. |
 | F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
