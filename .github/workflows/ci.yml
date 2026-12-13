@@ -33,10 +33,17 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - name: Browser acceptance
+        env:
+          CI_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
+          docker exec "$CI_POSTGRES_CONTAINER" createdb -U crm crm_browser
+          export DATABASE_URL="${DATABASE_URL%/*}/crm_browser"
           npm run migrate
           npm run seed
           npm run start --workspace @crm/api &
+          if [ -f apps/api/dist/sales-worker.js ]; then
+            node apps/api/dist/sales-worker.js &
+          fi
           npm run dev:web &
           for i in $(seq 1 30); do
             if curl --silent --fail http://127.0.0.1:5173/api/health > /dev/null; then break; fi
