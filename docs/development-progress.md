@@ -6,12 +6,12 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ và origin/main đã đồng bộ bản sửa CI e11bfd3 trên mốc tích hợp F10 591ac6e. |
-| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đã push F01–F10. Đang kiểm chứng CI theo SHA. |
-| Thay đổi chưa commit | Đang hoàn tất hồ sơ kết quả GitHub Actions. |
+| Nhánh tích hợp | Main cục bộ và origin/main đã đồng bộ F01–F10, gồm mốc tích hợp 591ac6e, quy tắc Git ae008a0 và bản sửa test 3e2aa82. |
+| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đã đồng bộ F01–F10 và xác minh CI cho main cùng 10 nhánh feature. Không có task đang triển khai. |
+| Thay đổi chưa commit | Không còn sau commit bàn giao đồng bộ GitHub. |
 | Kết quả kiểm thử gần nhất | Sau tích hợp main, build, Jest 64/64, Vitest 2/2 và Chrome Compose 20/20 đạt. Lint, migration Compose và Edge 20/20 đạt trên cùng mã trước tích hợp. |
-| Bước tiếp theo | Đối chiếu kết quả CI, xử lý lỗi nếu có rồi dừng trước F11. |
-| GitHub | Đã push main và 10 nhánh feature, xác minh SHA và upstream. GitHub Actions đã kích hoạt. |
+| Bước tiếp theo | Dừng trước F11. NFR-01 và nghiệm thu cuối của chủ dự án vẫn chờ. |
+| GitHub | Đã push main và 10 nhánh feature, xác minh SHA và upstream. CRM checks đạt trên main tại 3e2aa82 và trên đầu cả 10 nhánh feature. |
 
 ## Mốc thực hiện và bằng chứng
 
@@ -197,3 +197,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Riêng nhánh F03, lần chạy 49118648072 ghi nhận deadlock giữa đăng xuất và cập nhật phiên. Nhánh đã nhận bản sửa và ca hồi quy từ 465372f, vốn đã có trên main. Commit 0b48e06 đạt build/lint, Jest 15/15, Vitest 2/2 và Chrome 11/11 trước push. SHA F03 cũ vẫn nằm trong lịch sử.
 
 - Trên main, run 49118580548 đạt lint, build, Jest/Vitest và 19/20 Chromium. Ca F08 hết hạn chờ trạng thái ở cửa sổ khách hàng. Đã tăng giới hạn chờ cập nhật qua polling sau khi xác nhận phản hồi thành công của thao tác lưu kết quả. Bước này giữ nguyên kiểm tra hiển thị trên hai vai trò và đóng ticket.
+
+- Sau sửa ca F08 tại 3e2aa82, hồi quy Chrome local đạt 20/20. GitHub Actions [run 49119756190](https://github.com/ManhHaHuy06/Manh_Ha_Huy_202416224_project1_giaidoan2/actions/runs/49119756190) thành công trên main với build, lint, Jest 64/64, Vitest 2/2, 12 migration và Chromium 20/20. Cả 10 nhánh feature đạt theo bảng. Mốc tích hợp và hồ sơ nghiệm thu ban đầu vẫn nằm trong lịch sử. Bài đo NFR-01 và nghiệm thu cuối thuộc bước sau.
