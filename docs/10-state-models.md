@@ -29,7 +29,7 @@ Không đồng nhất trạng thái Order, PaymentAttempt, Refund, Delivery và 
 | Ticket | WAITING_CUSTOMER | IN_PROGRESS | khách phản hồi |
 | Ticket | RESOLVED | IN_PROGRESS / CLOSED | chỉ khách yêu cầu xử lý lại hoặc xác nhận đóng |
 
-Order COMPLETED/CANCELLED/DELIVERY_FAILED là cuối. Thanh toán tổng hợp UNPAID, PENDING, PAID, FAILED, REFUND_PENDING, REFUND_FAILED, REFUNDED; không ghi đè lần thử cũ. Thời điểm server xác nhận thanh toán phải < deadline; tại deadline hết hạn; xử lý cạnh tranh hủy/thanh toán/nhận đơn nguyên tử. Thu đến muộn ghi khoản ngoại lệ và hoàn, không phục hồi đơn. Khi trả đơn hoặc giao lỗi đầu, không có người phụ trách hiện tại; khách được hủy. Khi đang ASSIGNED/SHIPPING thì không.
+Order COMPLETED/CANCELLED/DELIVERY_FAILED là cuối. Thanh toán tổng hợp UNPAID, PENDING, PAID, FAILED, REFUND_PENDING, REFUND_FAILED, REFUNDED; không ghi đè lần thử cũ. Thời điểm server xác nhận thanh toán phải < deadline; tại deadline hết hạn; xử lý cạnh tranh hủy/thanh toán/nhận đơn nguyên tử. Thu đến muộn ghi khoản ngoại lệ và hoàn, không phục hồi đơn. Khi khoản hợp lệ còn hiệu lực, việc hoàn khoản dư được theo dõi theo từng khoản thu và trạng thái tổng hợp vẫn PAID (F05-PAY-A). Khi trả đơn hoặc giao lỗi đầu, không có người phụ trách hiện tại; khách được hủy. Khi đang ASSIGNED/SHIPPING thì không.
 
 Ticket CLOSED cuối, không tự đóng. RESOLVED vẫn tính tải. Chuyển giao do quản lý không tự thay trạng thái; lưu lịch sử. OPEN không có người phụ trách; hàng chờ FIFO được thử lại khi nhân viên đủ điều kiện. AVAILABLE chỉ ảnh hưởng nhận mới, không ảnh hưởng xử lý ticket cũ. Không giới hạn tải. Khách khóa không đóng được ticket cho đến mở khóa; không thay đổi C14.
 

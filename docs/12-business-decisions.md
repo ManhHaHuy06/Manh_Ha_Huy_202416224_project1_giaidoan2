@@ -90,3 +90,5 @@ Chỉ phường Hoàng Mai, Hai Bà Trưng, Đống Đa thuộc Hà Nội; phí 
 | D16 | Địa chỉ chọn ba phường Hà Nội và nhập chi tiết; không xác minh địa lý tự động, không GPS; phí cố định 15.000, POS 0. |
 
 Dxx là phương án phân tích được đề xuất để nhất quán hóa, không phải quyết định được người dùng xác nhận từng mục. D07-A đã được xác nhận. D11 còn điểm chặn trước Implement phần liên quan; các quy ước khác cần rà soát trong Clarify nếu có ảnh hưởng.
+
+**F05-PAY-A (2026-12-13, chủ dự án phê duyệt)**. Khi đã có khoản thanh toán hợp lệ và phát sinh khoản thu dư riêng, chi tiết đơn giữ Đã thanh toán (PAID) khi khoản hợp lệ còn hiệu lực. Trạng thái hoàn được hiển thị trên giao dịch dư. Hoàn toàn bộ khoản dư theo lần thu và giữ tiến trình giao hiện tại.

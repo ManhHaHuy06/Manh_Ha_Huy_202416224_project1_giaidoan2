@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Câu hỏi hiện tại là hiển thị khoản thu hợp lệ khi khoản thu dư đang hoàn. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Chủ dự án đã chốt F05-PAY-A. Đang chờ xác nhận vòng đời giỏ khi xóa dòng cuối. |
 | Thay đổi chưa commit | Không còn sau commit mốc Specify/Clarify F05. |
-| Bước tiếp theo | Ghi nhận lựa chọn của chủ dự án, tiếp tục Clarify F05 và kiểm tra checklist trước Plan. |
+| Bước tiếp theo | Ghi nhận quyết định về giỏ rỗng, đồng bộ đặc tả và kiểm tra checklist trước Plan. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -39,7 +39,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
-| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05 đang chờ quyết định về trạng thái thanh toán và hoàn khoản dư. |
+| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05-PAY-A đã chốt. Cổng Clarify còn quyết định về giỏ rỗng. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |

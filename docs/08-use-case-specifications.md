@@ -196,7 +196,7 @@
 - Yêu cầu: FR-PAY-01; quy tắc BR-PAY-01.
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
 - Luồng chính: Mô phỏng không QR, thành công/thất bại, thử lại trước hạn; server xác nhận đúng số tiền.
-- Luồng thay thế/ngoại lệ: Thất bại: thử lại trước hạn; kết quả muộn/đúp: xử lý theo BR-PAY-01.
+- Luồng thay thế/ngoại lệ: Thất bại: thử lại trước hạn; kết quả muộn/đúp: xử lý theo BR-PAY-01. Với khoản thu dư riêng sau khoản hợp lệ, đơn vẫn hiển thị PAID và hiển thị tiến độ hoàn ở giao dịch dư.
 - Hậu điều kiện / nghiệm thu AT-PAY-01: Không QR, đúng số tiền, không tạo hiệu ứng trùng; thành công đúng hạn chuyển chờ giao.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 
@@ -215,7 +215,7 @@
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
 - Luồng chính: Tự động mô phỏng hoàn toàn bộ khoản đã thu gồm phí giao; lưu kết quả và thử lại nếu lỗi; không hoàn khoản chưa thu.
 - Luồng thay thế/ngoại lệ: Chưa thu: không hoàn; lỗi hoàn: lưu FAILED và thử lại cùng nghĩa vụ.
-- Hậu điều kiện / nghiệm thu AT-PAY-03: Hoàn toàn bộ số đã thu gồm 15.000 phí nếu có, không hoàn hai lần.
+- Hậu điều kiện / nghiệm thu AT-PAY-03: Hoàn toàn bộ số đã thu gồm 15.000 phí nếu có, không hoàn hai lần. Khi có khoản hợp lệ còn hiệu lực, hoàn đủ khoản dư riêng và giữ PAID cùng tiến trình giao hiện tại.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 
 ## UC-POS-01 — Lập đơn tại quầy
