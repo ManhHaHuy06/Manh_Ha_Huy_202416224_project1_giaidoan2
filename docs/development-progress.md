@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 hoàn thành Clarify D11 trên codex/007-point-of-sale. Đã lập Plan. |
-| Thay đổi chưa commit | Không còn sau commit Clarify khoản thu POS đến muộn. |
-| Bước tiếp theo | Checklist F07 đạt 6/6. Analyze đã qua cổng kỹ thuật. Bắt đầu Implement migration và giữ tài nguyên POS. |
+| Task đang thực hiện | Implement F07 trên codex/007-point-of-sale. T001–T004 đã kiểm chứng PostgreSQL. |
+| Thay đổi chưa commit | Không còn sau commit migration, checkout, đối soát và hóa đơn POS ở API. |
+| Bước tiếp theo | Hoàn thiện UI POS, kiểm chứng worker sau khởi động lại trên Compose và chạy Converge. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -93,3 +93,7 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Specify và Clarify F07
 
 - [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút và căn cứ xác nhận đã thu hoặc chưa thu. Chủ dự án xác nhận chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt. Chủ dự án chọn nhả giữ ngay khi xác nhận chưa thu. Chủ dự án chốt tự động hoàn đủ khoản chuyển khoản mô phỏng thành công đến muộn theo lần thu đã đóng. Checklist đặc tả 9/9. Chưa có mã, migration hay thay đổi Compose F07.
+
+## Mốc Implement F07
+
+- Migration POS và API đã chạy PostgreSQL test. Build đạt, hồi quy trước ca POS 44/44 Jest và 2/2 Vitest. Suite riêng POS đạt 7/7 với khách vãng lai, quyền chủ hóa đơn, đồng ý dùng điểm, quyết toán 0 VNĐ, D11, hoàn khoản cũ và cạnh tranh tồn/điểm/lượt với online. T005 còn bằng chứng worker sau restart, T006 còn UI.

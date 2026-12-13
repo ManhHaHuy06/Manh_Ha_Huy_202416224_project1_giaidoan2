@@ -91,7 +91,7 @@ export class PaymentService {
           resolved_at = CASE WHEN $2 = 'SUCCEEDED' THEN clock_timestamp() END WHERE attempt_id = $1`,
         [attemptId, status],
       );
-      if (order.payment_status !== 'PAID') {
+      if (order.channel === 'ONLINE' && order.payment_status !== 'PAID') {
         const [{ aggregate }] = await manager.query(
           `SELECT CASE
             WHEN bool_or(r.status = 'PENDING') THEN 'REFUND_PENDING'

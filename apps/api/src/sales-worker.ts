@@ -5,19 +5,23 @@ import { AppModule } from './app.module';
 import { OrderService } from './sales/order.service';
 import { PaymentService } from './sales/payment.service';
 
+import { PosPayments } from './pos/pos-payments';
+
 async function run() {
   const app = await NestFactory.createApplicationContext(AppModule);
   const db = app.get(DataSource);
   const orders = app.get(OrderService);
   const payments = app.get(PaymentService);
+  const pos = app.get(PosPayments);
   let running = true;
   const stop = () => { running = false; };
   process.once('SIGTERM', stop);
   process.once('SIGINT', stop);
   try {
     while (running) {
+      await pos.tick();
       const due = await db.query(
-        `SELECT id FROM sales_orders WHERE status = 'PENDING_PAYMENT' AND deadline <= clock_timestamp()
+        `SELECT id FROM sales_orders WHERE channel = 'ONLINE' AND status = 'PENDING_PAYMENT' AND deadline <= clock_timestamp()
          ORDER BY deadline,id LIMIT 100`,
       );
       for (const { id } of due) await orders.expire(id);

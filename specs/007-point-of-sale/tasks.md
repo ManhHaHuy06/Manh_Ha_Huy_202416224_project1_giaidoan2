@@ -1,12 +1,12 @@
 # F07 Tasks
 
 ## Foundation and US1
-- [ ] T001 Add POS sale, attempt, invoice, durable result schemas and shared resource settlement in apps/api/src.
-- [ ] T002 Add cashier-owned attempt creation and current server pricing with member consent and guest checks. FR-POS-01, E2E-22/31.
-- [ ] T003 Verify shared stock, points and offer races against online checkout on PostgreSQL.
+- [x] T001 Add POS sale, attempt, invoice, durable result schemas and shared resource settlement in apps/api/src.
+- [x] T002 Add cashier-owned attempt creation and current server pricing with member consent and guest checks. FR-POS-01, E2E-22/31.
+- [x] T003 Verify shared stock, points and offer races against online checkout on PostgreSQL.
 
 ## US2 — Payments
-- [ ] T004 Process exact cash, transfer simulation, zero-due, deadline, uncollected release and old-attempt refund. FR-POS-02, AT-POS-02.
+- [x] T004 Process exact cash, transfer simulation, zero-due, deadline, uncollected release and old-attempt refund. FR-POS-02, AT-POS-02.
 - [ ] T005 Verify replay, deadline, late refund, wrong owner, and restart persistence.
 
 ## US3 — History and Acceptance

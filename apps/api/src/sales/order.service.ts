@@ -3,10 +3,12 @@ import { DataSource, EntityManager } from 'typeorm';
 import { AuthService } from '../auth/auth.service';
 import { PromotionService } from '../promotion/promotion.service';
 
-interface SalesOrder {
+export interface SalesOrder {
   id: string;
-  account_id: string;
-  method: 'COD' | 'PREPAID';
+  account_id: string | null;
+  method: 'COD' | 'PREPAID' | 'CASH' | 'TRANSFER';
+  channel: 'ONLINE' | 'POS';
+  pos_sale_id: string | null;
   status: string;
   payment_status: string;
   deadline: Date | null;
@@ -32,7 +34,7 @@ export class OrderService {
 
   list(token: string | undefined) {
     return this.auth.authorizedTransaction(token, 'CUSTOMER', (manager, actor) =>
-      manager.query(`SELECT ${summary} FROM sales_orders WHERE account_id = $1 ORDER BY created_at DESC, id`, [actor]),
+      manager.query(`SELECT ${summary} FROM sales_orders WHERE account_id = $1 AND channel = 'ONLINE' ORDER BY created_at DESC, id`, [actor]),
     );
   }
 
@@ -41,7 +43,7 @@ export class OrderService {
       const [order] = await manager.query(
         `SELECT ${summary}, recipient, subtotal::float8 AS subtotal, promotion_discount::float8 AS discount,
           points::float8 AS points, merchandise_total::float8 AS "merchandiseTotal", shipping_fee AS "deliveryFee"
-         FROM sales_orders WHERE id = $1 AND account_id = $2`, [id, actor],
+         FROM sales_orders WHERE id = $1 AND account_id = $2 AND channel = 'ONLINE'`, [id, actor],
       );
       if (!order) throw new NotFoundException('Không tìm thấy đơn hàng.');
       const lines = await manager.query(
@@ -65,7 +67,7 @@ export class OrderService {
 
   async lockOrder(manager: EntityManager, id: string, owner?: string): Promise<SalesOrder> {
     const [order] = await manager.query(
-      `SELECT * FROM sales_orders WHERE id = $1 AND ($2::uuid IS NULL OR account_id = $2) FOR UPDATE`,
+      `SELECT * FROM sales_orders WHERE id = $1 AND ($2::uuid IS NULL OR (account_id = $2 AND channel = 'ONLINE')) FOR UPDATE`,
       [id, owner ?? null],
     );
     if (!order) throw new NotFoundException('Không tìm thấy đơn hàng.');
@@ -112,11 +114,7 @@ export class OrderService {
     manager: EntityManager, order: SalesOrder, next: 'CANCELLED' | 'DELIVERY_FAILED',
     reason: string, actor: string | null,
   ) {
-    await this.changeInventory(manager, order.id, null);
-    if (order.promotion_id) await this.promotions.transition(manager, order.id, 'RELEASED');
-    if (Number(order.points) > 0) {
-      await manager.query('UPDATE loyalty_accounts SET held = held - $2 WHERE account_id = $1', [order.account_id, order.points]);
-    }
+    await this.releaseResources(manager, order);
     await manager.query(
       `INSERT INTO sales_refunds(attempt_id,amount,status)
        SELECT id,amount,'PENDING' FROM sales_attempts WHERE order_id = $1 AND outcome = 'ACCEPTED'
@@ -126,6 +124,14 @@ export class OrderService {
       : order.payment_status === 'PENDING' ? 'UNPAID' : order.payment_status;
     await manager.query('UPDATE sales_orders SET status = $2,payment_status = $3 WHERE id = $1', [order.id, next, payment]);
     await this.addHistory(manager, order.id, next, reason, actor);
+  }
+
+  async releaseResources(manager: EntityManager, order: SalesOrder) {
+    await this.changeInventory(manager, order.id, null);
+    if (order.promotion_id) await this.promotions.transition(manager, order.id, 'RELEASED');
+    if (Number(order.points) > 0) {
+      await manager.query('UPDATE loyalty_accounts SET held = held - $2 WHERE account_id = $1', [order.account_id, order.points]);
+    }
   }
 
   async changeInventory(manager: EntityManager, orderId: string, deliveryActor: string | null) {
