@@ -6,11 +6,11 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
-| Task đang thực hiện | F10 T001–T004 đã hoàn tất và đạt Quality Gate trên codex/010-operational-reports. |
-| Thay đổi chưa commit | Không còn sau commit nghiệm thu kỹ thuật F10. |
-| Kết quả kiểm thử gần nhất | Build/lint và migration Compose đạt. Jest 64/64, Vitest 2/2, Chrome Compose 20/20, Edge Compose 20/20. |
-| Bước tiếp theo | Fast-forward main cục bộ, xác minh hồi quy rồi dừng trước F11. |
+| Nhánh tích hợp | Main cục bộ tích hợp F01–F10 tại 591ac6e. |
+| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Không có task đang triển khai. |
+| Thay đổi chưa commit | Không còn sau commit bàn giao F01–F10. |
+| Kết quả kiểm thử gần nhất | Sau tích hợp main, build, Jest 64/64, Vitest 2/2 và Chrome Compose 20/20 đạt. Lint, migration Compose và Edge 20/20 đạt trên cùng mã trước tích hợp. |
+| Bước tiếp theo | Dừng trước F11. Nghiệm thu cuối thuộc chủ dự án. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -150,3 +150,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 - Testing F10 và hồi quy F01–F10 đạt build/lint, PostgreSQL migration, Jest 64/64, Vitest 2/2, Chrome và Edge Compose 20/20 mỗi trình duyệt.
 - Acceptance Verification F10 đã chốt T004, truy vết FR/UC/AT-RPT-01–04, NFR và E2E-16. Quality Gate được thông qua theo ủy quyền, đủ điều kiện tích hợp main cục bộ. [Bằng chứng F10](../specs/010-operational-reports/quickstart.md)
+
+- Main fast-forward tới 591ac6e. Hồi quy sau tích hợp đạt build, Jest 64/64, Vitest 2/2, Chrome Compose 20/20. Dừng trước F11. GitHub Actions từ xa và bài đo NFR-01 theo cấu hình nghiệm thu F11 vẫn chờ.

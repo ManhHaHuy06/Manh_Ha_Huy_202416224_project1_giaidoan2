@@ -21,4 +21,4 @@
 - [x] Traceability links to FR, UC, AT, M01–M28, E2E and UML.
 - [x] Specification is ready for delegated verification and Plan.
 
-Clarify M05 and scope commitment before Plan. The metric dictionary establishes the time zone, period semantics and empty-data behavior.
+Clarify confirmed the 90-day M05 threshold and included M24/M25 in the F10 Quality Gate. The metric dictionary establishes the time zone, period semantics and empty-data behavior.
