@@ -6,9 +6,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ và origin/main đã đồng bộ commit quản trị ae008a0 trên mốc tích hợp F10 591ac6e. |
+| Nhánh tích hợp | Main cục bộ và origin/main đã đồng bộ bản sửa CI e11bfd3 trên mốc tích hợp F10 591ac6e. |
 | Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đã push F01–F10. Đang kiểm chứng CI theo SHA. |
-| Thay đổi chưa commit | Không còn sau commit bàn giao F01–F10. |
+| Thay đổi chưa commit | Đang hoàn tất hồ sơ kết quả GitHub Actions. |
 | Kết quả kiểm thử gần nhất | Sau tích hợp main, build, Jest 64/64, Vitest 2/2 và Chrome Compose 20/20 đạt. Lint, migration Compose và Edge 20/20 đạt trên cùng mã trước tích hợp. |
 | Bước tiếp theo | Đối chiếu kết quả CI, xử lý lỗi nếu có rồi dừng trước F11. |
 | GitHub | Đã push main và 10 nhánh feature, xác minh SHA và upstream. GitHub Actions đã kích hoạt. |
@@ -174,3 +174,26 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 | codex/010-operational-reports | 591ac6e | 49118013149 |
 
 - CI ban đầu tại ae008a0 và các nhánh feature phát hiện lỗi đăng nhập browser do dùng cùng cơ sở dữ liệu với Jest. Seed không thay đổi thông tin xác thực của tài khoản đã tồn tại. Bản sửa đang kiểm tra tách cơ sở dữ liệu browser, đồng thời khởi động worker cho các nhánh có worker để kiểm chứng luồng xử lý nền.
+
+### Lần chạy sau sửa CI
+
+- Commit e11bfd3 và các cherry-pick tương ứng chỉ thay đổi workflow. Browser dùng PostgreSQL riêng và chạy worker khi có. Các mốc F01–F10 ban đầu vẫn nằm trong lịch sử.
+- Hồi quy trước push đạt build/lint, Jest 64/64, Vitest 2/2 và Chrome 20/20 với API, Vite và worker trên cơ sở dữ liệu browser riêng. Push đã xác minh SHA và upstream cho main và cả 10 nhánh.
+
+| Nhánh | SHA sau sửa CI | GitHub Actions run | Kết quả |
+| --- | --- | --- | --- |
+| main | e11bfd3 | 49118580548 | Build, lint và test đạt. Chromium 19/20, F08 hết hạn chờ giao diện. |
+| codex/001-foundation-auth | 60a2016 | 49118585220 | Thành công |
+| codex/002-membership-staff | de9a149 | 49118647708 | Thành công |
+| codex/003-inventory-catalog | 0b48e06 | 49119024741 | Thành công |
+| codex/004-promotion | abee6a7 | 49118648389 | Thành công |
+| codex/005-cart-order-payment-loyalty | abb99ba | 49118648878 | Thành công |
+| codex/006-delivery-cod | 6df1c6a | 49118648994 | Thành công |
+| codex/007-point-of-sale | acc40ba | 49118647791 | Thành công |
+| codex/008-customer-support | 91baade | 49118648715 | Thành công |
+| codex/009-customer-reviews | 3e64204 | 49118649120 | Thành công |
+| codex/010-operational-reports | 9acad6b | 49118650222 | Thành công |
+
+- Riêng nhánh F03, lần chạy 49118648072 ghi nhận deadlock giữa đăng xuất và cập nhật phiên. Nhánh đã nhận bản sửa và ca hồi quy từ 465372f, vốn đã có trên main. Commit 0b48e06 đạt build/lint, Jest 15/15, Vitest 2/2 và Chrome 11/11 trước push. SHA F03 cũ vẫn nằm trong lịch sử.
+
+- Trên main, run 49118580548 đạt lint, build, Jest/Vitest và 19/20 Chromium. Ca F08 hết hạn chờ trạng thái ở cửa sổ khách hàng. Đã tăng giới hạn chờ cập nhật qua polling sau khi xác nhận phản hồi thành công của thao tác lưu kết quả. Bước này giữ nguyên kiểm tra hiển thị trên hai vai trò và đóng ticket.
