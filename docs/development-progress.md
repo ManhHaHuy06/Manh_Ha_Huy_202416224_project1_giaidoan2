@@ -135,3 +135,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 - [Bản nháp F10](../specs/010-operational-reports/spec.md) và [checklist](../specs/010-operational-reports/checklists/requirements.md) đã đối chiếu FR-RPT-01–04, M01–M28, E2E-16 và UML. Chủ dự án duyệt M05 với ngưỡng 90 ngày. Chủ dự án duyệt FR-RPT-04 cho Quality Gate. Chưa có mã hoặc migration F10. Giữ giới hạn dừng trước F11.
 - F10 Plan đã ghi nguồn chỉ số, báo cáo nhất quán và giới hạn ngày đăng ký cũ.
+- Checklist thiết kế F10 đạt 4/4.
