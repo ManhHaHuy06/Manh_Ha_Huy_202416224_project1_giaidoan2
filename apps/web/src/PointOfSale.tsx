@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Select, Space, Tabs } from 'antd';
+import { Alert, Button, Card, Drawer, Checkbox, Form, Input, InputNumber, Select, Space, Tabs } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
@@ -38,6 +38,7 @@ export function PointOfSale() {
   const [lines, setLines] = useState<Line[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [detailOpen, setDetailOpen] = useState(false);
   const [tab, setTab] = useState("sale");
   const [invoices, setInvoices] = useState<Attempt[]>([]);
   const [attempt, setAttempt] = useState<Attempt>();
@@ -147,12 +148,39 @@ export function PointOfSale() {
   const subtotal = lines.reduce((sum, line) => sum + (line.price ?? 0) * line.quantity, 0);
   const discount = offers.find(offer => offer.campaignId === promotionId)?.discount ?? 0;
   const member = members.find(item => item.id === memberId);
+  const attemptDetails = attempt && <>
+          <h2>{attempt.invoiceId ? 'Chi tiết hóa đơn' : 'Chi tiết lần thu'}</h2>
+          <Card title={(attempt.invoiceId ?? attempt.id).slice(0, 8)}>
+            <p>Thanh toán · {captions[attempt.paymentStatus] ?? attempt.paymentStatus}</p>
+            <p>Tổng phải thu {vnd.format(attempt.total)} · Điểm {attempt.points} · Ưu đãi {vnd.format(attempt.discount)}</p>
+            {attempt.lines?.map(line => <p key={line.productId}>{line.name} × {line.quantity} · {vnd.format(line.price ?? 0)}</p>)}
+            {attempt.status === 'PENDING_PAYMENT' && <>
+              <p>Mốc đối soát · {at(attempt.deadline)}</p>
+              {attempt.method === 'CASH' ?
+                <Form key={attempt.id} layout="vertical" onFinish={input => record('cash', input)}>
+                  <Form.Item name="received" label="Tiền mặt thực nhận" rules={[{ required: true }]}>
+                    <InputNumber min={0} max={Number.MAX_SAFE_INTEGER} precision={0} />
+                  </Form.Item>
+                  <Button htmlType="submit" type="primary" loading={busy}>Ghi nhận tiền mặt</Button>
+                </Form> : <Space wrap>
+                  <Button disabled={busy} onClick={() => void record('simulate', { success: true })}>Mô phỏng đã thu</Button>
+                  <Button disabled={busy} onClick={() => void record('simulate', { success: false })}>Mô phỏng chưa thu</Button>
+                </Space>}
+            </>}
+            {attempt.status === 'CANCELLED' && <Button onClick={() => { prepareRetry(); setDetailOpen(false); setTab("sale"); }}>Chuẩn bị lần thu mới</Button>}
+            {attempt.receipts?.map(receipt => <p key={receipt.id}>
+              {captions[receipt.outcome] ?? receipt.outcome} · {vnd.format(receipt.amount)}
+              {receipt.refundStatus && ' · Hoàn tiền: ' + (captions[receipt.refundStatus] ?? receipt.refundStatus)}
+            </p>)}
+          </Card>
+        </>;
+
   return <main className="workspace">
     <header className="workspace-header">Supermarket CRM</header>
     <section className="workspace-content">
       <Link to="/khu-vuc/CASHIER">Khu vực thu ngân</Link>
       <h1>Bán hàng tại quầy</h1>
-      {error && <Alert type="error" title={error} showIcon />}
+      {error && !detailOpen && <Alert type="error" title={error} showIcon />}
       {needLogin && <Link to="/noi-bo/dang-nhap">Đăng nhập nội bộ</Link>}
       {ready && <>
         <Tabs activeKey={tab} onChange={setTab} items={[{key:"sale",label:"Bán hàng"},{key:"attempts",label:"Lần thu và đối soát"},{key:"invoices",label:"Hóa đơn"}]} />
@@ -216,40 +244,21 @@ export function PointOfSale() {
           <p className="money-total">Tổng dự kiến {vnd.format(Math.max(0, subtotal - discount - points * 100))}</p>
           <Button type="primary" htmlType="submit" loading={busy} disabled={!lines.length}>Bắt đầu thanh toán</Button>
         </Form>
-        {attempt && <>
-          <h2>{attempt.invoiceId ? 'Chi tiết hóa đơn' : 'Chi tiết lần thu'}</h2>
-          <Card title={(attempt.invoiceId ?? attempt.id).slice(0, 8)}>
-            <p>Thanh toán · {captions[attempt.paymentStatus] ?? attempt.paymentStatus}</p>
-            <p>Tổng phải thu {vnd.format(attempt.total)} · Điểm {attempt.points} · Ưu đãi {vnd.format(attempt.discount)}</p>
-            {attempt.lines?.map(line => <p key={line.productId}>{line.name} × {line.quantity} · {vnd.format(line.price ?? 0)}</p>)}
-            {attempt.status === 'PENDING_PAYMENT' && <>
-              <p>Mốc đối soát · {at(attempt.deadline)}</p>
-              {attempt.method === 'CASH' ?
-                <Form key={attempt.id} layout="vertical" onFinish={input => record('cash', input)}>
-                  <Form.Item name="received" label="Tiền mặt thực nhận" rules={[{ required: true }]}>
-                    <InputNumber min={0} max={Number.MAX_SAFE_INTEGER} precision={0} />
-                  </Form.Item>
-                  <Button htmlType="submit" type="primary" loading={busy}>Ghi nhận tiền mặt</Button>
-                </Form> : <Space wrap>
-                  <Button disabled={busy} onClick={() => void record('simulate', { success: true })}>Mô phỏng đã thu</Button>
-                  <Button disabled={busy} onClick={() => void record('simulate', { success: false })}>Mô phỏng chưa thu</Button>
-                </Space>}
-            </>}
-            {attempt.status === 'CANCELLED' && <Button onClick={prepareRetry}>Chuẩn bị lần thu mới</Button>}
-            {attempt.receipts?.map(receipt => <p key={receipt.id}>
-              {captions[receipt.outcome] ?? receipt.outcome} · {vnd.format(receipt.amount)}
-              {receipt.refundStatus && ' · Hoàn tiền: ' + (captions[receipt.refundStatus] ?? receipt.refundStatus)}
-            </p>)}
-          </Card>
-        </>}
+        {!detailOpen && tab === "sale" && attemptDetails}
         </section></div>
         <div hidden={tab === "sale"}><section hidden={tab !== "attempts"} className="work-panel"><h2>Lần thu của tôi</h2><div className="record-list">
         {attempts.map(row => <p key={row.id}><Button disabled={busy} onClick={() => void run(async () =>
-          { setAttempt(await getCrm(base + '/' + row.id)); setTab('sale'); })}>{row.id.slice(0, 8)} · {captions[row.paymentStatus] ?? row.paymentStatus}</Button></p>)}
+          { setAttempt(await getCrm(base + '/' + row.id)); setDetailOpen(true); })}>{row.id.slice(0, 8)} · {captions[row.paymentStatus] ?? row.paymentStatus}</Button></p>)}
         </div></section><section className="work-panel" hidden={tab !== "invoices"}><h2>Hóa đơn của tôi</h2><div className="record-list">
         {invoices.map(row => <p key={row.id}><Button disabled={busy} onClick={() => void run(async () =>
-          { setAttempt(await getCrm('/pos/invoices/' + row.invoiceId)); setTab('sale'); })}>Hóa đơn {row.invoiceId?.slice(0, 8)} · {vnd.format(row.total)}</Button></p>)}
+          { setAttempt(await getCrm('/pos/invoices/' + row.invoiceId)); setDetailOpen(true); })}>Hóa đơn {row.invoiceId?.slice(0, 8)} · {vnd.format(row.total)}</Button></p>)}
         </div></section></div>
+        {detailOpen && attempt && <Drawer title={attempt.invoiceId ? "Hóa đơn tại quầy" : "Thông tin lần thu"}
+          open width="min(560px, 100vw)" onClose={() => setDetailOpen(false)}
+          closable={!busy} keyboard={!busy} maskClosable={!busy}>
+          {error && <Alert type="error" title={error} showIcon />}
+          {attemptDetails}
+        </Drawer>}
       </>}
     </section>
   </main>;

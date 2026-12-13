@@ -259,6 +259,10 @@ it('retries payment, preserves PAID while refunding an excess receipt and replay
   expect(detail.body).toMatchObject({ status: 'CANCELLED', paymentStatus: 'REFUND_PENDING' });
   const accepted = detail.body.transactions.find((row: { outcome: string }) => row.outcome === 'ACCEPTED');
   expect(accepted).toMatchObject({ refundStatus: 'PENDING', refundAmount: 75000 });
+  const [obligation] = await db.query(
+    'SELECT count(*)::int AS count FROM sales_refunds WHERE attempt_id=$1', [accepted.id],
+  );
+  expect(obligation.count).toBe(1);
   await payments.refund(id, accepted.id);
   expect((await client.get(url).expect(200)).body.paymentStatus).toBe('REFUNDED');
   const [stock] = await db.query('SELECT on_hand,held FROM inventory_products WHERE id=$1', [productId]);

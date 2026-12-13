@@ -98,7 +98,7 @@ it('E2E-04/22: creates one guest invoice, rejects benefits, protects owner, and 
 it('E2E-03/31: records member consent, settles points and separates online order history', async () => {
   const productId = await product();
   const promotionId = await campaign();
-  const { agent: cashier } = await signIn('cashier.demo');
+  const { agent: cashier, id: cashierId } = await signIn('cashier.demo');
   const { agent: customer, id:memberId } = await signIn('0300000001','customer');
   await db.query('UPDATE loyalty_accounts SET balance=100 WHERE account_id=$1',[memberId]);
   const pending = { method:'TRANSFER', simulation:'SUCCESS', lines:item(productId), memberId, promotionId, points:100 };
@@ -108,6 +108,11 @@ it('E2E-03/31: records member consent, settles points and separates online order
   await app.get(PosPayments).tick();
   const attempt = await cashier.get(base + '/' + res.body.id).expect(200);
   expect(attempt.body).toMatchObject({ total:50000, discount:5000, pointConsent:true, status:'COMPLETED' });
+  const [consent] = await db.query(
+    `SELECT s.cashier_id, o.point_consent, o.points
+      FROM sales_orders o JOIN pos_sales s ON s.id=o.pos_sale_id WHERE o.id=$1`, [res.body.id],
+  );
+  expect(consent).toEqual({ cashier_id:cashierId, point_consent:true, points:'100' });
   await customer.get('/api/sales/orders').expect(200,[]);
   await customer.get('/api/sales/orders/' + res.body.id).expect(404);
   const { body } = await customer.get('/api/sales/loyalty').expect(200);

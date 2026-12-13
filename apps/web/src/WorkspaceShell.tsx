@@ -96,7 +96,7 @@ export function WorkspaceShell({ account, children, landing = false }: {
     <div className="app-shell-body">
       <header className="app-topbar">
         <Button className="app-menu-toggle" aria-controls="workspace-navigation" aria-expanded={menu}
-          onClick={() => setMenu(!menu)}>Danh mục chức năng</Button>
+          aria-label="Danh mục chức năng" onClick={() => setMenu(!menu)}>Menu</Button>
         <span className="app-breadcrumb">{roleTitles[account.role]} <span aria-hidden="true">/</span> {
           navigation.find(([to]) => location.pathname === to || location.pathname.startsWith(to + '/'))?.[1] ?? 'Tổng quan'
         }</span>

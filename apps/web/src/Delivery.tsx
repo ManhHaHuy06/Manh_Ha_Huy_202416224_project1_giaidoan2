@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Space, Spin, Tabs, Table, Tag } from 'antd';
+import { Alert, Button, Card, Checkbox, Drawer, Form, Input, InputNumber, Space, Spin, Tabs, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
@@ -77,7 +77,7 @@ export function Delivery() {
     <section className="workspace-content">
       <Link to="/khu-vuc/DELIVERY_STAFF">Khu vực giao hàng</Link>
       <h1>Giao hàng</h1>
-      {error && <Alert type="error" showIcon title={error} />}
+      {error && !editing && <Alert type="error" showIcon title={error} />}
       {signIn && <Link to="/noi-bo/dang-nhap">Đăng nhập nội bộ</Link>}
       {notice && <Alert type="success" title={notice} />}
       {!ready && busy && <Spin aria-label="Đang tải đơn giao" />}
@@ -114,7 +114,15 @@ export function Delivery() {
                 <Button disabled={busy} onClick={() => setEditing({ id: order.id, command: 'fail' })}>Báo giao thất bại</Button>
               </>}
             </Space>
-            {command && <Form key={command} layout="vertical" onFinish={body => act(path + command, body)}>
+            {command && <Drawer open title={orderLabel(order.orderId) + ' · ' + (
+              command === 'complete' ? 'Xác nhận giao thành công' : command === 'fail' ? 'Báo giao thất bại' : 'Trả đơn'
+            )} width="min(520px, 100vw)" onClose={() => setEditing(undefined)}
+              closable={!busy} keyboard={!busy} maskClosable={!busy}>
+              {error && <Alert type="error" showIcon title={error} />}
+              <p>{order.recipient.name} · {order.recipient.phone}</p>
+              <p>{order.recipient.detail}, {order.recipient.ward}</p>
+              <p>{order.method === 'COD' ? 'COD phải thu ' + currency.format(order.total) : 'Đã thanh toán trả trước'}</p>
+              <Form key={command} layout="vertical" onFinish={body => act(path + command, body)}>
               {command === 'complete' && order.method === 'COD' &&
                 <Form.Item label="Số tiền COD đã thu" name="codReceived" rules={[{ required: true }]}>
                   <InputNumber min={0} max={Number.MAX_SAFE_INTEGER} precision={0} />
@@ -132,7 +140,8 @@ export function Delivery() {
                 <Button htmlType="submit" type="primary" loading={busy}>Lưu kết quả giao</Button>
                 <Button disabled={busy} onClick={() => setEditing(undefined)}>Quay lại</Button>
               </Space>
-            </Form>}
+              </Form>
+            </Drawer>}
           </Card>;
         })}</div>
 

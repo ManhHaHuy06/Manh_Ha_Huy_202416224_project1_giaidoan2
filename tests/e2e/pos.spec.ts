@@ -61,6 +61,11 @@ test('F07 cashier issues guest invoices for cash and simulated transfer', async 
   await expect(page.getByText('Thanh toán · Đã thanh toán')).toBeVisible();
   await page.getByRole('tab', { name: 'Hóa đơn', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hóa đơn của tôi' })).toBeVisible();
+  await page.getByRole('button', { name: /^Hóa đơn .*60\.000/ }).first().click();
+  const invoice = page.getByRole('dialog', { name: 'Hóa đơn tại quầy' });
+  await expect(invoice.getByText('Thanh toán · Đã thanh toán')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(invoice).toBeHidden();
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: 780 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
