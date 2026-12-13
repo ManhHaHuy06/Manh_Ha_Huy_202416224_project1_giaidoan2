@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Chờ quyền đọc đánh giá hỗ trợ của nhân viên sau chuyển giao. |
-| Thay đổi chưa commit | Không còn sau commit bản nháp F09 và nhật ký Clarify. |
-| Bước tiếp theo | Xác nhận phạm vi quyền đọc phản hồi rồi tiếp tục Clarify F09. |
+| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Đã chốt quyền đọc đánh giá hỗ trợ theo người phụ trách lúc đóng. Chờ xác nhận phạm vi xem đánh giá đơn. |
+| Thay đổi chưa commit | Không còn sau commit Clarify quyền đọc đánh giá hỗ trợ. |
+| Bước tiếp theo | Xác nhận quan hệ bắt buộc giữa đánh giá đơn và ticket mà nhân viên được xem. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -43,7 +43,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
 | F08 | F02, F05 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
-| F09 | F06, F07, F08 | Đã Specify; chờ quyết định quyền đọc trong Clarify. |
+| F09 | F06, F07, F08 | Đã chốt quyền đọc đánh giá hỗ trợ. Đang Clarify quyền đọc đánh giá đơn. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
 **Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/15/17/18/21/22/23/24/25/27/28/29/30/31 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
@@ -119,4 +119,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F09
 
-- [Đặc tả F09](../specs/009-customer-reviews/spec.md) và [checklist](../specs/009-customer-reviews/checklists/requirements.md) đã đối chiếu REV-01–03, C16/C17, D13 và UML. Liên kết hợp lệ. Chờ quyết định phạm vi quyền đọc đánh giá hỗ trợ của CSKH sau chuyển giao. Chưa có mã hoặc migration F09.
+- [Đặc tả F09](../specs/009-customer-reviews/spec.md) và [checklist](../specs/009-customer-reviews/checklists/requirements.md) đã đối chiếu REV-01–03, C16/C17, D13 và UML. Liên kết hợp lệ. Chủ dự án chốt người phụ trách tại thời điểm đóng ticket được xem đánh giá hỗ trợ. Chờ xác nhận phạm vi đọc đánh giá đơn. Chưa có mã hoặc migration F09.
