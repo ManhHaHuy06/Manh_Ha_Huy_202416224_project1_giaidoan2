@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại 3899ef7 trước cổng tích hợp F04. |
-| Task đang thực hiện | F04 T001–T008 hoàn tất, đạt cổng kỹ thuật. |
-| Thay đổi chưa commit | Mốc cổng kỹ thuật bao gồm các sửa đổi Converge và bằng chứng. |
-| Bước tiếp theo | Fast-forward main cục bộ, chạy hồi quy và bắt đầu Specify F05. |
+| Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Câu hỏi hiện tại là hiển thị khoản thu hợp lệ khi khoản thu dư đang hoàn. |
+| Thay đổi chưa commit | Không còn sau commit mốc Specify/Clarify F05. |
+| Bước tiếp theo | Ghi nhận lựa chọn của chủ dự án, tiếp tục Clarify F05 và kiểm tra checklist trước Plan. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -33,13 +33,13 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 
 ## Quyết định và dependency
 
-F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
+F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02. D11 chờ F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
-| F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
+| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05 đang chờ quyết định về trạng thái thanh toán và hoàn khoản dư. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
@@ -55,3 +55,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Migration PostgreSQL 17 đã chạy. Build và typecheck đạt, Jest 23/23, Vitest 2/2. Các ca F04 kiểm tra giá server, quyền, ngoại lệ, snapshot và cập nhật giới hạn cạnh tranh với giữ lượt. Chưa ghi E2E-21/22 đầy đủ, các luồng checkout thật vẫn chờ F05/F07.
 
 - UI tại 6c4d12a. Converge T008 và Acceptance Verification đã qua build, lint, Jest 23/23, Vitest 2/2 và Edge Compose 14/14. Xem [F04](../specs/004-promotion/quickstart.md).
+
+- Hồi quy mã tại main c9222ce sau fast-forward đã chạy build, Jest 23/23, Vitest 2/2 và Chrome Compose 14/14. Playwright chạy tuần tự trong thư mục kết quả riêng sau một lần hai tiến trình trùng kết quả. API/DB healthy, web đang chạy. Vite có cảnh báo kích thước bundle, build đạt.
+
+## Mốc Specify và Clarify F05
+
+- [Đặc tả](../specs/005-cart-order-payment-loyalty/spec.md) và [checklist](../specs/005-cart-order-payment-loyalty/checklists/requirements.md) đã đối chiếu Baseline V1.1 và UML. Liên kết nội bộ hợp lệ. Chưa có mã, migration hoặc thay đổi Compose F05. Cổng trước Plan chờ Clarify nghiệp vụ. GitHub Actions vẫn chờ chạy từ xa.
