@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Đã chốt quyền đọc đánh giá hỗ trợ theo người phụ trách lúc đóng. Đã chốt phạm vi xem đánh giá đơn. Đã lập Plan. |
-| Thay đổi chưa commit | Không còn sau commit Clarify quyền đọc đánh giá đơn. |
-| Bước tiếp theo | Checklist thiết kế F09 đạt 6/6. Analyze đã qua cổng kỹ thuật. Bắt đầu Implement. |
+| Task đang thực hiện | Implement F09 trên codex/009-customer-reviews. T001–T003 đã kiểm chứng PostgreSQL. |
+| Thay đổi chưa commit | UI và ca trình duyệt đang chờ commit tại mốc API. |
+| Bước tiếp theo | Hoàn thiện UI và ca Playwright, rồi Converge và hồi quy. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -120,3 +120,7 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Specify và Clarify F09
 
 - [Đặc tả F09](../specs/009-customer-reviews/spec.md) và [checklist](../specs/009-customer-reviews/checklists/requirements.md) đã đối chiếu REV-01–03, C16/C17, D13 và UML. Liên kết hợp lệ. Chủ dự án chốt người phụ trách tại thời điểm đóng ticket được xem đánh giá hỗ trợ. Chủ dự án chốt xem đánh giá của đúng đơn liên kết với ticket thuộc phạm vi phụ trách. Chưa có mã hoặc migration F09.
+
+## Mốc Implement F09
+
+- Migration Reviews đã áp dụng PostgreSQL test và Compose. Bộ riêng F09 đạt 3/3, kiểm tra tránh đánh giá trùng, mốc 30 ngày, quyền xem trên cùng đơn, khách vãng lai, POS, ticket đã đóng và trước/sau chuyển giao.

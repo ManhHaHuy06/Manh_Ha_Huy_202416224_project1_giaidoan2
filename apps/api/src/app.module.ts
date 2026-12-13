@@ -14,6 +14,8 @@ import { PosModule } from './pos/pos.module';
 
 import { SupportModule } from './support/support.module';
 
+import { ReviewModule } from './reviews/review.module';
+
 @Controller('health')
 class HealthController {
   constructor(private readonly db: DataSource) {}
@@ -26,7 +28,7 @@ class HealthController {
 }
 
 @Module({
-  imports: [DatabaseModule, AuthModule, InventoryModule, MembershipModule, PromotionModule, SalesModule, DeliveryModule, PosModule, SupportModule],
+  imports: [DatabaseModule, AuthModule, InventoryModule, MembershipModule, PromotionModule, SalesModule, DeliveryModule, PosModule, SupportModule, ReviewModule],
   controllers: [HealthController],
 })
 export class AppModule {}
