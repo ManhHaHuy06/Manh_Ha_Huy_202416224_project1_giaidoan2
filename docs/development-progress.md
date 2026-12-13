@@ -7,9 +7,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
-| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Đã chốt M05 với ngưỡng 90 ngày. Đã chốt M24/M25 bắt buộc cho Quality Gate. Implement F10. |
-| Thay đổi chưa commit | Không còn sau commit Clarify M05. |
-| Bước tiếp theo | T001/T002: migration ngày đăng ký, API và kiểm thử báo cáo. |
+| Task đang thực hiện | F10 T004 Testing và Acceptance Verification trên codex/010-operational-reports. T001–T003 đã hoàn tất. |
+| Thay đổi chưa commit | Không còn sau commit mốc Converge. |
+| Kết quả kiểm thử gần nhất | Compose và migration đạt. Jest 64/64, Vitest 2/2, Chrome E2E-16 1/1. |
+| Bước tiếp theo | Chờ kết quả build/lint và hồi quy đầy đủ trên Chrome, Edge. Hoàn tất T004 khi đủ bằng chứng. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -144,3 +145,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Mốc này commit toàn bộ mã API và kiểm thử. Tiếp tục T003 để hoàn thành giao diện, chạy Compose và kiểm thử trình duyệt.
 
 - T003 đã triển khai trang báo cáo tiếng Việt dành cho quản lý. Build/lint và migration Compose đạt. Chrome E2E-16 đạt 1/1, xác minh kỳ trống, bộ lọc và viewport 360/768/1280 px. Mốc này commit mã giao diện và ca browser. Tiếp tục Converge và hồi quy toàn bộ.
+
+- Converge đã đối chiếu 4 FR, 5 tiêu chí đo được và T001–T004 với mã hiện có. API áp dụng quyền quản lý, tính trong một câu truy vấn và giao diện hiển thị toàn bộ M01–M28. Chênh lệch số liệu lịch sử do hồ sơ cũ được công bố trong báo cáo. Không phát sinh task triển khai mới. T004 đang chạy hồi quy đầy đủ.
