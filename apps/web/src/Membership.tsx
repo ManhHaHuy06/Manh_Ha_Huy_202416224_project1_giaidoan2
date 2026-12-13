@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, Popconfirm, Select, Space, Switch } from 'antd';
+import { Alert, Button, Card, Form, Input, Popconfirm, Select, Space, Switch, Table, Drawer } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { auth, getCrm, messageFor, writeCrm } from './api';
@@ -114,6 +114,7 @@ export function Directory({ staff = false }: { staff?: boolean }) {
   const [rows,setRows] = useState<RecordView[]>([]);
   const [editing,setEditing] = useState<RecordView | 'new'>();
   const [target,setTarget] = useState<RecordView>();
+  const [staffFilter,setStaffFilter] = useState('');
   const [query,setQuery] = useState('');
   const [ready,setReady] = useState(false);
   useSessionActivity(ready,'/noi-bo/dang-nhap');
@@ -135,23 +136,33 @@ export function Directory({ staff = false }: { staff?: boolean }) {
   return <Layout title={staff ? 'Danh sách nhân viên' : 'Tra cứu hội viên'} role={role}>
     {operation.feedback}
     {ready && <>
-      {staff ? <Button onClick={() => {setEditing('new');setTarget(undefined);}}>Thêm nhân viên</Button> :
+      {staff ? <div className="workspace-toolbar">
+        <Input.Search aria-label="Lọc nhân viên" placeholder="Tìm theo tên hoặc tên đăng nhập"
+          value={staffFilter} onChange={event => setStaffFilter(event.target.value)} allowClear />
+        <Button type="primary" onClick={() => {setEditing('new');setTarget(undefined);}}>Thêm nhân viên</Button>
+      </div> :
         <Form layout="inline" onFinish={({q}) => {setQuery(q);setTarget(undefined);void operation.run(() => load(q));}}>
           <Form.Item label="Mã, tên hoặc số điện thoại" name="q" rules={required}><Input /></Form.Item>
           <Button type="primary" htmlType="submit" loading={operation.busy}>Tìm hội viên</Button>
         </Form>}
-      {!rows.length && <p>Không có kết quả.</p>}
-      {rows.map(row => <Card key={row.id} title={row.name} style={{marginTop:12}}>
-        <p>{staff ? [row.username,roles.find(item => item.value === row.role)?.label].join(' · ') :
-          [row.memberCode,row.mobile,'Điểm khả dụng: '+row.availablePoints].filter(Boolean).join(' · ')}</p>
-        {row.status && <p>{row.status === 'LOCKED' ? 'Đã khóa' : 'Hoạt động'}</p>}
-        <Space wrap>
-          {staff && <Button onClick={() => {setEditing(row);setTarget(undefined);}}>Sửa nhân viên</Button>}
-          {role === 'SUPPORT_MANAGER' && row.status && <Button onClick={() => {setTarget(row);setEditing(undefined);}}>
-            {row.status === 'LOCKED' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}</Button>}
-        </Space>
-      </Card>)}
-      {editing && <Card style={{marginTop:16}} title={editing === 'new' ? 'Thêm nhân viên' : 'Sửa nhân viên'}>
+      <Table className="directory-table" rowKey="id" dataSource={staff ? rows.filter(row =>
+          (row.name + " " + (row.username ?? "")).toLocaleLowerCase("vi-VN").includes(staffFilter.trim().toLocaleLowerCase("vi-VN"))) : rows}
+        pagination={{ pageSize: 10 }} scroll={{ x: 620 }} locale={{ emptyText: 'Không có kết quả.' }}
+        columns={[
+          { title: 'Họ và tên', dataIndex: 'name', render: name => <strong>{name}</strong> },
+          { title: staff ? 'Tên đăng nhập' : 'Mã hội viên', render: (_, row) => staff ? row.username : row.memberCode },
+          { title: staff ? 'Vai trò' : 'Thông tin hội viên', render: (_, row) => staff
+            ? roles.find(item => item.value === row.role)?.label
+            : [row.mobile, row.availablePoints == null ? '' : 'Điểm khả dụng: ' + row.availablePoints].filter(Boolean).join(' · ') },
+          { title: 'Trạng thái', render: (_, row) => row.status && (row.status === 'LOCKED' ? 'Đã khóa' : 'Hoạt động') },
+          { title: 'Thao tác', render: (_, row) => <Space wrap>
+            {staff && <Button onClick={() => {setEditing(row);setTarget(undefined);}}>Sửa nhân viên</Button>}
+            {role === 'SUPPORT_MANAGER' && row.status && <Button onClick={() => {setTarget(row);setEditing(undefined);}}>
+              {row.status === 'LOCKED' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}</Button>}
+          </Space> },
+        ]} />
+      {editing && <Drawer open width="min(560px, 100vw)" onClose={() => setEditing(undefined)}
+        maskClosable={!operation.busy} closable={!operation.busy} keyboard={!operation.busy} title={editing === 'new' ? 'Thêm nhân viên' : 'Sửa nhân viên'}>
         <Form key={editing === 'new' ? 'new' : editing.id} layout="vertical" initialValues={editing === 'new' ? undefined : editing}
           onFinish={values => operation.run(async () => {
             await writeCrm(editing === 'new' ? 'POST' : 'PATCH', '/staff' + (editing === 'new' ? '' : '/' + editing.id),values);
@@ -163,8 +174,9 @@ export function Directory({ staff = false }: { staff?: boolean }) {
           {editing === 'new' && <Form.Item label="Mật khẩu ban đầu" name="password" rules={required}><Input.Password autoComplete="new-password" /></Form.Item>}
           <Space><Button type="primary" htmlType="submit" loading={operation.busy}>Lưu nhân viên</Button><Button onClick={() => setEditing(undefined)}>Hủy</Button></Space>
         </Form>
-      </Card>}
-      {target && <Card style={{marginTop:16}} title={(target.status === 'LOCKED' ? 'Mở khóa' : 'Khóa')+' — '+target.name}>
+      </Drawer>}
+      {target && <Drawer open width="min(520px, 100vw)" onClose={() => setTarget(undefined)}
+        maskClosable={!operation.busy} closable={!operation.busy} keyboard={!operation.busy} title={(target.status === 'LOCKED' ? 'Mở khóa' : 'Khóa')+' — '+target.name}>
         <Form key={target.id} layout="vertical" onFinish={({reason}) => operation.run(async () => {
           await writeCrm('PATCH',(staff ? '/staff/' : '/members/')+target.id+'/status',
             {reason,status:target.status === 'LOCKED' ? 'ACTIVE' : 'LOCKED'});
@@ -173,7 +185,7 @@ export function Directory({ staff = false }: { staff?: boolean }) {
           <Form.Item label="Lý do" name="reason" rules={required}><Input.TextArea /></Form.Item>
           <Space><Button type="primary" htmlType="submit" loading={operation.busy}>Xác nhận trạng thái</Button><Button onClick={() => setTarget(undefined)}>Hủy</Button></Space>
         </Form>
-      </Card>}
+      </Drawer>}
     </>}
   </Layout>;
 }

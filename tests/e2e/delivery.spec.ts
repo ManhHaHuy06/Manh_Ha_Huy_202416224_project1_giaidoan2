@@ -42,8 +42,9 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await page.getByRole('link', { name: 'Đơn giao hàng' }).click();
   await expect(page.getByRole('heading', { name: 'Giao hàng', exact: true })).toBeVisible();
   await expect(page.getByText('Người nhận F06', { exact: false })).toHaveCount(0);
-  const card = (id: string) => page.locator('.ant-card').filter({ hasText: 'Đơn ' + id.slice(0, 8) });
+  const card = (id: string) => page.locator('.ant-card:visible').filter({ hasText: 'Đơn ' + id.slice(0, 8) });
   const begin = async (id: string) => {
+    await page.getByRole('tab', { name: /^Chờ nhận/ }).click();
     await card(id).getByRole('button', { name: 'Nhận đơn' }).click();
     await expect(card(id).getByText(/Người nhận F06/)).toBeVisible();
     await card(id).getByRole('button', { name: 'Bắt đầu giao' }).click();
@@ -67,6 +68,7 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await card(failed.id).getByRole('checkbox', { name: 'Hàng đã về kho' }).check();
   await card(failed.id).getByRole('button', { name: 'Lưu kết quả giao' }).click();
   await expect(card(failed.id).getByText(/Hàng đã về kho/)).toBeVisible();
+  await page.getByRole('tab', { name: /^Chờ nhận/ }).click();
   await expect(card(failed.id).getByRole('button', { name: 'Nhận đơn' })).toBeVisible();
 
   for (const width of [360, 768, 1280]) {

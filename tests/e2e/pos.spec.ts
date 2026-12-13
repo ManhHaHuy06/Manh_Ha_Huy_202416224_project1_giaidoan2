@@ -59,6 +59,7 @@ test('F07 cashier issues guest invoices for cash and simulated transfer', async 
     if (restart) execFileSync('docker', ['compose', 'start', 'sales-worker']);
   }
   await expect(page.getByText('Thanh toán · Đã thanh toán')).toBeVisible();
+  await page.getByRole('tab', { name: 'Hóa đơn', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hóa đơn của tôi' })).toBeVisible();
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: 780 });

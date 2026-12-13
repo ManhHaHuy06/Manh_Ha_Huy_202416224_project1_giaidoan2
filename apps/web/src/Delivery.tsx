@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Space, Spin } from 'antd';
+import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Space, Spin, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
@@ -21,6 +21,7 @@ const at = (value: string) => new Date(value).toLocaleString('vi-VN');
 const orderLabel = (id: string) => 'Đơn ' + id.slice(0, 8);
 
 export function Delivery() {
+  const [tab, setTab] = useState("assigned");
   const [queue, setQueue] = useState<Queued[]>([]);
   const [assigned, setAssigned] = useState<Assigned[]>([]);
   const [history, setHistory] = useState<History[]>([]);
@@ -63,6 +64,8 @@ export function Delivery() {
   async function act(path: string, body: object = {}) {
     await run(async () => {
       await writeCrm('POST', '/delivery/' + path, body);
+      if (path.endsWith('/claim')) setTab('assigned');
+      if (/\/(complete|fail|return)$/.test(path)) setTab('history');
       setEditing(undefined);
       setNotice('Đã cập nhật đơn giao.');
     });
@@ -78,9 +81,17 @@ export function Delivery() {
       {notice && <Alert type="success" title={notice} />}
       {!ready && busy && <Spin aria-label="Đang tải đơn giao" />}
       {ready && <>
-        <Button onClick={() => void run(async () => undefined)} loading={busy}>Làm mới</Button>
+        <div className="workspace-toolbar">
+          <Tabs activeKey={tab} onChange={setTab} items={[
+            {key:'assigned',label:'Đang phụ trách (' + assigned.length + ')'},
+            {key:'queue',label:'Chờ nhận (' + queue.length + ')'},
+            {key:'history',label:'Lịch sử (' + history.length + ')'},
+          ]} />
+          <Button onClick={() => void run(async () => undefined)} loading={busy}>Làm mới</Button>
+        </div>
+        <section className="work-panel" id="delivery-assigned" hidden={tab !== "assigned"}>
         <h2>Đơn đang phụ trách</h2>
-        {!assigned.length && <p>Chưa có đơn đang phụ trách.</p>}
+        {!assigned.length && <div><p>Chưa có đơn đang phụ trách.</p>{queue.length > 0 && <Button onClick={() => setTab("queue")}>Xem đơn chờ nhận</Button>}</div>}
         <div className="catalog-grid">{assigned.map(order => {
           const path = 'assignments/' + order.id + '/';
           const command = editing?.id === order.id ? editing.command : undefined;
@@ -122,14 +133,14 @@ export function Delivery() {
           </Card>;
         })}</div>
 
-        <h2>Đơn chờ nhận</h2>
+        </section><section className="work-panel" id="delivery-queue" hidden={tab !== "queue"}><h2>Đơn chờ nhận</h2>
         {!queue.length && <p>Chưa có đơn chờ giao.</p>}
         <div className="catalog-grid">{queue.map(row => <Card key={row.orderId} title={orderLabel(row.orderId)}>
           <p>{row.ward} · {row.codDue == null ? 'Trả trước' : 'COD ' + currency.format(row.codDue)}</p>
           <Button disabled={busy} onClick={() => void act('orders/' + row.orderId + '/claim')}>Nhận đơn</Button>
         </Card>)}</div>
 
-        <h2>Lịch sử giao của tôi</h2>
+        </section><section className="work-panel" id="delivery-history" hidden={tab !== "history"}><h2>Lịch sử giao của tôi</h2>
         {!history.length && <p>Chưa có lịch sử giao.</p>}
         {history.map(row => <Card key={row.id} title={orderLabel(row.orderId) + ' · ' + outcomes[row.outcome]}>
           <p>Nhận {at(row.assignedAt)}{row.startedAt && ' · Bắt đầu ' + at(row.startedAt)} · Kết thúc {at(row.closedAt)}</p>
@@ -137,6 +148,7 @@ export function Delivery() {
           {row.reason && <p>{row.reason}</p>}
           {row.stockReturnedAt && <p>Hàng đã về kho · {at(row.stockReturnedAt)}</p>}
         </Card>)}
+        </section>
       </>}
     </section>
   </main>;

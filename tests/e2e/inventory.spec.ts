@@ -11,12 +11,14 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button', { name:'Đăng nhập' }).click();
   await page.getByRole('link', { name:'Danh mục và tồn kho' }).click();
+  await page.getByRole('tab', { name:'Danh mục', exact:true }).click();
   await page.getByRole('button', { name:'Thêm danh mục' }).click();
   await page.getByLabel('Mã danh mục').fill(prefix);
   await page.getByLabel('Tên danh mục').fill('Trái cây ' + prefix);
   await page.getByRole('button', { name:'Lưu danh mục' }).click();
   await expect(page.getByText('Đã lưu thay đổi.')).toBeVisible();
 
+  await page.getByRole('tab', { name:'Sản phẩm và tồn kho' }).click();
   await page.getByRole('button', { name:'Thêm sản phẩm' }).click();
   const category = page.getByRole('combobox', { name:'Danh mục sản phẩm' });
   await category.fill(prefix);
@@ -56,6 +58,7 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await expect(page.getByRole('heading', { name:'Chi tiết sản phẩm' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/ton-kho');
+  await page.getByRole('tab', { name:'Danh mục', exact:true }).click();
   await expect(page.getByRole('button', { name:'Thêm danh mục' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

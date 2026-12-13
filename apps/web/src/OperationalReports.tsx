@@ -37,7 +37,7 @@ function MetricGroup({ title, metrics }: { title: string; metrics: Metric[] }) {
   return <section aria-label={title}>
     <h2>{title}</h2>
     <Row gutter={[12, 12]}>
-      {metrics.map(([id, label, value]) => <Col key={label} xs={24} sm={12} lg={8}>
+      {metrics.map(([id, label, value]) => <Col key={label} xs={24} sm={12} lg={8} xl={6}>
         <Card size="small" data-metric={id}><Statistic title={label} value={value} /></Card>
       </Col>)}
     </Row>
@@ -78,10 +78,10 @@ export function OperationalReports() {
     setQuery({ start, end: end.toISOString().slice(0, 10), channel });
   }
 
-  return <main className="workspace" style={{ maxWidth: 1180, margin: 'auto', padding: 16 }}>
+  return <main className="workspace reports-page">
     <Link to="/khu-vuc/SUPPORT_MANAGER">Về trang quản lý</Link>
     <h1>Báo cáo hoạt động</h1>
-    <form onSubmit={event => { event.preventDefault(); viewReport(); }}>
+    <form className="work-panel report-filters" onSubmit={event => { event.preventDefault(); viewReport(); }}>
       <Space wrap align="end">
         <label style={{ display: 'grid' }}>Từ ngày
           <input type="date" required value={start} onChange={event => setStart(event.target.value)} />

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, InputNumber, Select, Space, Switch, Table, Tag } from 'antd';
+import { Alert, Button, Card, Form, Input, InputNumber, Select, Space, Tabs, Drawer, Switch, Table, Tag } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, messageFor, writeCrm } from './api';
@@ -18,6 +18,7 @@ const money = new Intl.NumberFormat('vi-VN');
 const timestamp = (v: string) => new Date(v).toLocaleString('vi-VN');
 
 export function Inventory() {
+  const [tab, setTab] = useState("products");
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [category, setCategory] = useState<Category>();
@@ -89,14 +90,14 @@ export function Inventory() {
       {failure && <Alert type="error" showIcon title={failure} />}
       {notice && <Alert type="success" showIcon title={notice} />}
       {!ready && !failure && <p>Đang tải hàng hóa...</p>}
-      {ready && <>
-        <Card title="Danh mục" extra={<Button onClick={() => selectCategory()}>Thêm danh mục</Button>}>
+      {ready && <><Tabs activeKey={tab} onChange={setTab} items={[{key:"products",label:"Sản phẩm và tồn kho"},{key:"categories",label:"Danh mục"}]} /><div className="inventory-layout">
+        <Card id="inventory-categories" className="inventory-categories" hidden={tab !== "categories"} title="Danh mục" extra={<Button onClick={() => selectCategory()}>Thêm danh mục</Button>}>
           <Table rowKey="id" dataSource={categories} pagination={false} scroll={{ x: 450 }} columns={[
             { title: 'Mã', dataIndex: 'code' }, { title: 'Tên danh mục', dataIndex: 'name' },
             { title: 'Trạng thái', render: (_, row) => row.active ? 'Hoạt động' : 'Đã ngừng' },
             { title: 'Thao tác', render: (_, row) => <Button onClick={() => selectCategory(row)}>Sửa danh mục</Button> },
           ]} />
-          {edit === 'category' && <Form form={categoryForm} layout="vertical" style={{marginTop:16}}
+          {edit === 'category' && <Drawer open title={category ? 'Sửa danh mục' : 'Thêm danh mục'} width="min(520px, 100vw)" onClose={() => setEdit(null)} maskClosable={!busy} closable={!busy} keyboard={!busy}><Form form={categoryForm} layout="vertical" style={{marginTop:16}}
             onFinish={values => save(() => writeCrm(category ? 'PATCH' : 'POST',
               '/inventory/categories' + (category ? '/' + category.id : ''),
               category ? { name: values.name, active: values.active } : values))}>
@@ -105,9 +106,9 @@ export function Inventory() {
             <Form.Item label="Danh mục hoạt động" name="active" valuePropName="checked"><Switch /></Form.Item>
             <Space><Button type="primary" htmlType="submit" loading={busy}>Lưu danh mục</Button>
               <Button onClick={() => setEdit(null)}>Hủy</Button></Space>
-          </Form>}
+          </Form></Drawer>}
         </Card>
-        <Card title="Sản phẩm và tồn" style={{ marginTop: 16 }}
+        <Card id="inventory-products" className="inventory-products" hidden={tab !== "products"} title="Sản phẩm và tồn"
           extra={<Button onClick={() => selectProduct()} disabled={!categories.length}>Thêm sản phẩm</Button>}>
           <Table rowKey="id" dataSource={products} scroll={{ x: 1040 }} pagination={{ pageSize: 10 }} columns={[
             { title: 'SKU', dataIndex: 'sku' }, { title: 'Mã vạch', dataIndex: 'barcode' },
@@ -121,7 +122,7 @@ export function Inventory() {
               <Button onClick={() => void showHistory(row)}>Lịch sử</Button>
             </Space> },
           ]} />
-          {edit === 'product' && <Form form={productForm} layout="vertical"
+          {edit === 'product' && <Drawer open title={product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'} width="min(600px, 100vw)" onClose={() => setEdit(null)} maskClosable={!busy} closable={!busy} keyboard={!busy}><Form form={productForm} layout="vertical"
             onFinish={values => save(() => writeCrm(product ? 'PATCH' : 'POST',
               '/inventory/products' + (product ? '/' + product.id : ''), {
                 categoryId: values.categoryId, sku: values.sku, barcode: values.barcode, name: values.name,
@@ -137,8 +138,8 @@ export function Inventory() {
             <Form.Item name="active" label="Đang bán" valuePropName="checked"><Switch /></Form.Item>
             <Space><Button type="primary" htmlType="submit" loading={busy}>Lưu sản phẩm</Button>
               <Button onClick={() => setEdit(null)}>Hủy</Button></Space>
-          </Form>}
-          {edit === 'movement' && movement && <Form form={movementForm} layout="vertical"
+          </Form></Drawer>}
+          {edit === 'movement' && movement && <Drawer open title='Biến động tồn kho' width="min(520px, 100vw)" onClose={() => setEdit(null)} maskClosable={!busy} closable={!busy} keyboard={!busy}><Form form={movementForm} layout="vertical"
             onFinish={values => save(() => writeCrm('POST', '/inventory/products/' + movement.id + '/movements', values))}>
             <h2>Biến động — {movement.name}</h2>
             <Form.Item label="Loại biến động" name="kind" rules={[{ required: true }]}>
@@ -148,7 +149,7 @@ export function Inventory() {
             <Form.Item label="Lý do" name="reason" rules={[{ required: true }]}><Input /></Form.Item>
             <Space><Button type="primary" htmlType="submit" loading={busy}>Lưu biến động</Button>
               <Button onClick={() => setEdit(null)}>Hủy</Button></Space>
-          </Form>}
+          </Form></Drawer>}
           {history && movement && <section>
             <h2>Lịch sử — {movement.name}</h2>
             <h3>Biến động tồn</h3>
@@ -167,6 +168,7 @@ export function Inventory() {
             ]} />
           </section>}
         </Card>
+        </div>
       </>}
     </section>
   </main>;

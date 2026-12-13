@@ -144,10 +144,11 @@ export function CustomerSupport() {
           <Button type="primary" htmlType="submit" loading={busy}>Gửi yêu cầu</Button>
         </Form>
       </Card>}
+      <div className="helpdesk-layout"><section className="work-panel helpdesk-inbox">
       {role && <>
         <h2>{role === 'SUPPORT_MANAGER' ? 'Toàn bộ yêu cầu và hàng chờ' : 'Yêu cầu của tôi'}</h2>
         {!list.length && <p>Chưa có yêu cầu hỗ trợ.</p>}
-        <div className="catalog-grid">{list.map(ticket => <Card key={ticket.id} title={ticket.subject}>
+        <div className="inbox-records">{list.map(ticket => <Card key={ticket.id} size="small" className={selected === ticket.id ? "ticket-selected" : undefined} title={ticket.subject}>
           <p>{ticket.category} · {labels[ticket.status]}</p>
           <Button disabled={busy} onClick={() => void run(async () => {
             setTarget(undefined);
@@ -157,7 +158,9 @@ export function CustomerSupport() {
           })}>Xem yêu cầu {ticket.subject}</Button>
         </Card>)}</div>
       </>}
-      {detail && <Card title={detail.subject} style={{ marginTop: 16 }}>
+      </section><section className="helpdesk-thread">
+      {!detail && role && <div className="work-panel"><h2>Chi tiết yêu cầu</h2><p>Chọn yêu cầu trong danh sách để xem cuộc trao đổi.</p></div>}
+      {detail && <Card title={detail.subject}>
         <p>Trạng thái · {labels[detail.status]}</p>
         {detail.orderId && <p>Đơn liên quan · {detail.orderId.slice(0,8)}</p>}
         {detail.resolution && <p style={{ overflowWrap:'anywhere' }}>Kết quả · {detail.resolution}</p>}
@@ -195,12 +198,14 @@ export function CustomerSupport() {
           <Button disabled={busy || !target} onClick={() => void submit('transfer',{recipientId:target})}>Chuyển giao</Button>
         </Space>}
         {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel key={detail.id} kind="tickets" id={detail.id} />}
-        <h2>Lịch sử xử lý</h2>
-        {detail.history?.map(row => <p key={row.id}>
+      </Card>}
+      </section><aside className="work-panel helpdesk-history" aria-label="Lịch sử yêu cầu">
+      <h2>Lịch sử xử lý</h2>
+        {detail?.history?.map(row => <p key={row.id}>
           {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
           {role === 'SUPPORT_MANAGER' && row.fromName && row.toName && ' · '+row.fromName+' → '+row.toName}
         </p>)}
-      </Card>}
+      </aside></div>
     </section>
   </main>;
 }

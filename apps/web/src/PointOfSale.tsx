@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Select, Space } from 'antd';
+import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Select, Space, Tabs } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
@@ -38,6 +38,7 @@ export function PointOfSale() {
   const [lines, setLines] = useState<Line[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [tab, setTab] = useState("sale");
   const [invoices, setInvoices] = useState<Attempt[]>([]);
   const [attempt, setAttempt] = useState<Attempt>();
   const [retry, setRetry] = useState<string>();
@@ -154,18 +155,20 @@ export function PointOfSale() {
       {error && <Alert type="error" title={error} showIcon />}
       {needLogin && <Link to="/noi-bo/dang-nhap">Đăng nhập nội bộ</Link>}
       {ready && <>
+        <Tabs activeKey={tab} onChange={setTab} items={[{key:"sale",label:"Bán hàng"},{key:"attempts",label:"Lần thu và đối soát"},{key:"invoices",label:"Hóa đơn"}]} />
+        <div className="pos-layout" hidden={tab !== "sale"}><section className="work-panel">
         <h2>{retry ? 'Thử lại giao dịch' : 'Lập giao dịch'}</h2>
         <Space wrap>
-          <Input aria-label="Tên, SKU hoặc mã vạch" value={query} onChange={event => setQuery(event.target.value)} />
+          <Input aria-label="Tên, SKU hoặc mã vạch" placeholder="Tên, SKU hoặc mã vạch" value={query} onChange={event => setQuery(event.target.value)} />
           <Button disabled={busy} onClick={() => void run(async () =>
             setProducts(await getCrm('/catalog/products', { q: query })))}>Tìm sản phẩm</Button>
-          <Select aria-label="Sản phẩm POS" showSearch optionFilterProp="label" value={product} onChange={setProduct}
+          <Select aria-label="Sản phẩm POS" placeholder="Chọn sản phẩm" showSearch optionFilterProp="label" value={product} onChange={setProduct}
             style={{ minWidth: 210 }} options={products.map(row => ({
               value: row.id, label: row.barcode + ' · ' + row.name,
             }))} />
           <Button disabled={busy || !product || lines.length >= 50} onClick={selectProduct}>Thêm vào giao dịch</Button>
         </Space>
-        {lines.map(line => <p key={line.productId}>
+        {lines.map(line => <div className="pos-line" key={line.productId}>
           <Space wrap>
             {line.name} · {vnd.format(line.price ?? 0)}
             <InputNumber aria-label={'Số lượng ' + line.name} min={1} max={2147483647} precision={0} value={line.quantity}
@@ -174,9 +177,11 @@ export function PointOfSale() {
               }} />
             <Button disabled={busy} onClick={() => changeLines(lines.filter(row => row.productId !== line.productId))}>Xóa</Button>
           </Space>
-        </p>)}
+        </div>)}
+        </section><section className="work-panel pos-payment" aria-label="Hội viên và thanh toán">
+        <h2>Thanh toán</h2>
         <Space wrap>
-          <Input aria-label="Mã, tên hoặc số điện thoại hội viên" value={memberQuery}
+          <Input aria-label="Mã, tên hoặc số điện thoại hội viên" placeholder="Tìm hội viên" value={memberQuery}
             onChange={event => setMemberQuery(event.target.value)} />
           <Button disabled={busy} onClick={() => void run(async () =>
             setMembers(await getCrm('/members/search', { q: memberQuery })))}>Tìm hội viên</Button>
@@ -208,7 +213,7 @@ export function PointOfSale() {
           <Form.Item label="Phương thức thu" name="method">
             <Select options={[{ value: 'CASH', label: 'Tiền mặt' }, { value: 'TRANSFER', label: 'Chuyển khoản mô phỏng' }]} />
           </Form.Item>
-          <p>Tổng dự kiến {vnd.format(Math.max(0, subtotal - discount - points * 100))}</p>
+          <p className="money-total">Tổng dự kiến {vnd.format(Math.max(0, subtotal - discount - points * 100))}</p>
           <Button type="primary" htmlType="submit" loading={busy} disabled={!lines.length}>Bắt đầu thanh toán</Button>
         </Form>
         {attempt && <>
@@ -237,12 +242,14 @@ export function PointOfSale() {
             </p>)}
           </Card>
         </>}
-        <h2>Lần thu của tôi</h2>
+        </section></div>
+        <div hidden={tab === "sale"}><section hidden={tab !== "attempts"} className="work-panel"><h2>Lần thu của tôi</h2><div className="record-list">
         {attempts.map(row => <p key={row.id}><Button disabled={busy} onClick={() => void run(async () =>
-          setAttempt(await getCrm(base + '/' + row.id)))}>{row.id.slice(0, 8)} · {captions[row.paymentStatus] ?? row.paymentStatus}</Button></p>)}
-        <h2>Hóa đơn của tôi</h2>
+          { setAttempt(await getCrm(base + '/' + row.id)); setTab('sale'); })}>{row.id.slice(0, 8)} · {captions[row.paymentStatus] ?? row.paymentStatus}</Button></p>)}
+        </div></section><section className="work-panel" hidden={tab !== "invoices"}><h2>Hóa đơn của tôi</h2><div className="record-list">
         {invoices.map(row => <p key={row.id}><Button disabled={busy} onClick={() => void run(async () =>
-          setAttempt(await getCrm('/pos/invoices/' + row.invoiceId)))}>Hóa đơn {row.invoiceId?.slice(0, 8)} · {vnd.format(row.total)}</Button></p>)}
+          { setAttempt(await getCrm('/pos/invoices/' + row.invoiceId)); setTab('sale'); })}>Hóa đơn {row.invoiceId?.slice(0, 8)} · {vnd.format(row.total)}</Button></p>)}
+        </div></section></div>
       </>}
     </section>
   </main>;

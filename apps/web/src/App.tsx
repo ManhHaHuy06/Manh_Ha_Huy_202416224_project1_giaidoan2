@@ -4,6 +4,7 @@ import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-rou
 import { Account, auth, isUnauthenticated, messageFor, Portal } from './api';
 
 import { useSessionActivity } from './useSessionActivity';
+import { links, ProtectedWorkspace, StorefrontShell, WorkspaceShell } from './WorkspaceShell';
 
 const OperationalReports = lazy(() => import('./OperationalReports').then(module => ({ default: module.OperationalReports })));
 const Inventory = lazy(() => import('./Inventory').then(module => ({ default: module.Inventory })));
@@ -61,7 +62,9 @@ function Login({ portal }: { portal: Portal }) {
   return <main className="entry">
     <aside className="entry-brand" aria-label="Supermarket CRM">
       <span className="brand-mark" aria-hidden="true">SC</span>
-      <p>Supermarket CRM</p>
+      <span className="entry-brand-name">Supermarket CRM</span>
+      <p>{customer ? 'Mua sắm thuận tiện. Chăm sóc tận tâm.' : 'Không gian làm việc của siêu thị'}</p>
+      <span>{customer ? 'Quản lý đơn hàng, điểm hội viên và yêu cầu hỗ trợ ở cùng một nơi.' : 'Truy cập khu vực nghiệp vụ theo quyền của tài khoản nội bộ.'}</span>
     </aside>
     <section className="entry-content" aria-labelledby="login-title">
       <div className="entry-form">
@@ -124,7 +127,7 @@ function Landing() {
     }
   }
 
-  return <main className="workspace">
+  const workspace = <main className="workspace landing-page">
     <header className="workspace-header"><span className="brand-mark" aria-hidden="true">SC</span> Supermarket CRM</header>
     <section className="workspace-content" aria-labelledby="landing-title">
       <h1 id="landing-title">{destinations[role] ?? 'Khu vực tài khoản'}</h1>
@@ -133,21 +136,10 @@ function Landing() {
       {!account && error && <Link to={login}>Về trang đăng nhập</Link>}
       {account && <>
         <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
-        <div className="actions">
-          {account.role === 'SUPPORT_MANAGER' && <Link to="/bao-cao">Báo cáo hoạt động</Link>}
-          {account.role === 'SUPPORT_MANAGER' && <Link to="/khuyen-mai">Quản lý khuyến mãi</Link>}
-          {['CUSTOMER','CASHIER'].includes(account.role) && <Link to="/uu-dai">Kiểm tra ưu đãi</Link>}
-          {account.role === 'CUSTOMER' && <Link to="/hoi-vien">Hồ sơ và địa chỉ</Link>}
-          {['SUPPORT_MANAGER','SUPPORT_STAFF','CASHIER'].includes(account.role) && <Link to="/tra-cuu-hoi-vien">Tra cứu hội viên</Link>}
-          {account.role === 'SUPPORT_MANAGER' && <Link to="/nhan-vien">Danh sách nhân viên</Link>}
-          {['CUSTOMER', 'SUPPORT_STAFF', 'SUPPORT_MANAGER'].includes(account.role) && <Link to="/ho-tro">Hỗ trợ khách hàng</Link>}
-          {account.role === 'CASHIER' && <Link to="/ban-tai-quay">Bán hàng tại quầy</Link>}
-          {account.role === 'DELIVERY_STAFF' && <Link to="/giao-hang">Đơn giao hàng</Link>}
-          {account.role === 'INVENTORY_STAFF' && <Link to="/ton-kho">Danh mục và tồn kho</Link>}
-          {['CUSTOMER', 'CASHIER'].includes(account.role) && <Link to="/danh-muc">Xem danh mục</Link>}
-          {account.role === 'CUSTOMER' && <>
-            <Link to="/gio-hang">Giỏ hàng</Link><Link to="/don-hang">Đơn hàng</Link><Link to="/diem">Điểm hội viên</Link>
-          </>}
+        <nav className="landing-links" aria-label="Lối tắt nghiệp vụ">
+          {(links[account.role] ?? []).map(([to, title]) => <Link key={to} to={to}>{title}<span aria-hidden="true">→</span></Link>)}
+        </nav>
+        <div className="actions account-actions">
           <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
           <Button type="primary" onClick={() => void action(auth.logout)} loading={busy && !changing}>Đăng xuất</Button>
         </div>
@@ -165,6 +157,7 @@ function Landing() {
       </>}
     </section>
   </main>;
+  return account ? <WorkspaceShell account={account} landing>{workspace}</WorkspaceShell> : workspace;
 }
 
 export function App() {
@@ -172,25 +165,25 @@ export function App() {
     <Route path="/dang-nhap" element={<Login key="customer" portal="customer" />} />
     <Route path="/noi-bo/dang-nhap" element={<Login key="staff" portal="staff" />} />
     <Route path="/khu-vuc/:role" element={<Landing />} />
-    <Route path="/bao-cao" element={<OperationalReports />} />
-    <Route path="/ton-kho" element={<Inventory />} />
-    <Route path="/danh-muc" element={<Catalog />} />
-    <Route path="/danh-muc/:id" element={<Catalog />} />
-    <Route path="/dang-ky" element={<RegisterMember />} />
-    <Route path="/hoi-vien" element={<Membership />} />
-    <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
-    <Route path="/nhan-vien" element={<Directory staff />} />
-    <Route path="/khuyen-mai" element={<Campaigns />} />
-    <Route path="/phan-hoi" element={<InternalReviews />} />
-    <Route path="/danh-gia/tai-quay/:id" element={<PosOrderReview />} />
-    <Route path="/ho-tro" element={<CustomerSupport />} />
-    <Route path="/ban-tai-quay" element={<PointOfSale />} />
-    <Route path="/giao-hang" element={<Delivery />} />
-    <Route path="/gio-hang" element={<ShoppingCart />} />
-    <Route path="/don-hang" element={<OrderList />} />
-    <Route path="/don-hang/:id" element={<OrderDetail />} />
-    <Route path="/diem" element={<LoyaltyPage />} />
-    <Route path="/uu-dai" element={<PromotionPreview />} />
+    <Route path="/bao-cao" element={<ProtectedWorkspace key="OperationalReports" roles={["SUPPORT_MANAGER"]}><OperationalReports /></ProtectedWorkspace>} />
+    <Route path="/ton-kho" element={<ProtectedWorkspace key="Inventory" roles={["INVENTORY_STAFF"]}><Inventory /></ProtectedWorkspace>} />
+    <Route path="/danh-muc" element={<StorefrontShell><Catalog /></StorefrontShell>} />
+    <Route path="/danh-muc/:id" element={<StorefrontShell><Catalog /></StorefrontShell>} />
+    <Route path="/dang-ky" element={<StorefrontShell><RegisterMember /></StorefrontShell>} />
+    <Route path="/hoi-vien" element={<ProtectedWorkspace key="Membership" roles={["CUSTOMER"]}><Membership /></ProtectedWorkspace>} />
+    <Route path="/tra-cuu-hoi-vien" element={<ProtectedWorkspace key="Directory" roles={["CASHIER","SUPPORT_STAFF","SUPPORT_MANAGER"]}><Directory /></ProtectedWorkspace>} />
+    <Route path="/nhan-vien" element={<ProtectedWorkspace key="Directory staff" roles={["SUPPORT_MANAGER"]}><Directory staff /></ProtectedWorkspace>} />
+    <Route path="/khuyen-mai" element={<ProtectedWorkspace key="Campaigns" roles={["SUPPORT_MANAGER"]}><Campaigns /></ProtectedWorkspace>} />
+    <Route path="/phan-hoi" element={<ProtectedWorkspace key="InternalReviews" roles={["SUPPORT_STAFF","SUPPORT_MANAGER"]}><InternalReviews /></ProtectedWorkspace>} />
+    <Route path="/danh-gia/tai-quay/:id" element={<ProtectedWorkspace key="PosOrderReview" roles={["CUSTOMER"]}><PosOrderReview /></ProtectedWorkspace>} />
+    <Route path="/ho-tro" element={<ProtectedWorkspace key="CustomerSupport" roles={["CUSTOMER","SUPPORT_STAFF","SUPPORT_MANAGER"]}><CustomerSupport /></ProtectedWorkspace>} />
+    <Route path="/ban-tai-quay" element={<ProtectedWorkspace key="PointOfSale" roles={["CASHIER"]}><PointOfSale /></ProtectedWorkspace>} />
+    <Route path="/giao-hang" element={<ProtectedWorkspace key="Delivery" roles={["DELIVERY_STAFF"]}><Delivery /></ProtectedWorkspace>} />
+    <Route path="/gio-hang" element={<ProtectedWorkspace key="ShoppingCart" roles={["CUSTOMER"]}><ShoppingCart /></ProtectedWorkspace>} />
+    <Route path="/don-hang" element={<ProtectedWorkspace key="OrderList" roles={["CUSTOMER"]}><OrderList /></ProtectedWorkspace>} />
+    <Route path="/don-hang/:id" element={<ProtectedWorkspace key="OrderDetail" roles={["CUSTOMER"]}><OrderDetail /></ProtectedWorkspace>} />
+    <Route path="/diem" element={<ProtectedWorkspace key="LoyaltyPage" roles={["CUSTOMER"]}><LoyaltyPage /></ProtectedWorkspace>} />
+    <Route path="/uu-dai" element={<ProtectedWorkspace key="PromotionPreview" roles={["CUSTOMER","CASHIER"]}><PromotionPreview /></ProtectedWorkspace>} />
     <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
   </Routes></Suspense>;
 }

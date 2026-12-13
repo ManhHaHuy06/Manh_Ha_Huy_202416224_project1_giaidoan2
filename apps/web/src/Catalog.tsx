@@ -10,7 +10,7 @@ const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND
 function ProductInformation({ item }: { item: Product }) {
   return <>
     <p>{item.category} · {item.unit}</p>
-    <p><strong>{money.format(item.price)}</strong> · Khả dụng: {item.available}</p>
+    <p><strong className="product-price">{money.format(item.price)}</strong> · Khả dụng: {item.available}</p>
     <p>SKU {item.sku} · Mã vạch {item.barcode}</p>
   </>;
 }
@@ -65,8 +65,9 @@ export function Catalog() {
   return <main className="workspace">
     <header className="workspace-header"><Link to="/dang-nhap" style={{color:'white'}}>Supermarket CRM</Link></header>
     <section className="workspace-content">
-      <h1>{id ? 'Chi tiết sản phẩm' : 'Danh mục mua sắm'}</h1>
-      {id ? <Link to="/danh-muc">Về danh mục</Link> : <Form layout="vertical" onFinish={setFilter}>
+      <div className={id ? "catalog-heading" : "catalog-heading catalog-hero"}><h1>{id ? 'Chi tiết sản phẩm' : 'Danh mục mua sắm'}</h1>
+      {!id && <p>Tìm theo tên, SKU hoặc mã vạch và xem số lượng khả dụng trước khi chọn mua.</p>}</div>
+      {id ? <Link to="/danh-muc">Về danh mục</Link> : <Form className="work-panel catalog-toolbar" layout="vertical" onFinish={setFilter}>
         <Space align="end" wrap>
           <Form.Item label="Tìm sản phẩm" name="q"><Input placeholder="Tên, SKU hoặc mã vạch" /></Form.Item>
           <Form.Item label="Danh mục" name="categoryId"><Select allowClear style={{ minWidth: 160 }}
@@ -79,7 +80,7 @@ export function Catalog() {
       {error && <Alert type="error" showIcon title={error} />}
       {loading ? <Spin aria-label="Đang tải danh mục" /> : !error && (
         items.length ? <div className="catalog-grid">{items.map(item =>
-          <Card key={item.id} title={id ? item.name : <Link to={'/danh-muc/' + item.id}>{item.name}</Link>}>
+          <Card className="product-card" key={item.id} title={id ? item.name : <Link to={'/danh-muc/' + item.id}>{item.name}</Link>}>
             <ProductInformation item={item} />
             {member && <Button loading={adding === item.id} disabled={Boolean(adding) || item.available < 1}
               onClick={() => void add(item)}>Thêm vào giỏ</Button>}

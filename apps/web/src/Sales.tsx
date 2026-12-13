@@ -113,7 +113,7 @@ export function ShoppingCart() {
   return <SalesPage title="Giỏ hàng">
     {operation.feedback}
     {!cart && !operation.error && <Spin aria-label="Đang tải giỏ hàng" />}
-    {cart && (cart.lines.length === 0 ? <p>Giỏ hàng trống.</p> : <>
+    {cart && (cart.lines.length === 0 ? <div className="work-panel"><p>Giỏ hàng trống.</p><Link to="/danh-muc">Tiếp tục mua sắm</Link></div> : <div className="checkout-layout"><section className="work-panel">
       <div className="catalog-grid">{cart.lines.map(line => <Card key={line.productId} title={line.name}>
         <p>{vnd(line.price)} / {line.unit}{!line.active && ' · Ngừng bán'}</p>
         <Space wrap>
@@ -121,7 +121,8 @@ export function ShoppingCart() {
           <Button danger disabled={operation.busy} onClick={() => void update(line)}>Xóa {line.name}</Button>
         </Space>
       </Card>)}</div>
-      <p>Tạm tính {vnd(cart.subtotal)}</p>
+      <p className="money-total">Tạm tính {vnd(cart.subtotal)}</p></section>
+      <section className="work-panel"><h2>Thông tin đặt hàng</h2>
       {!addresses.length && <p><Link to="/hoi-vien">Thêm địa chỉ giao hàng</Link> để đặt đơn.</p>}
       <Form form={form} layout="vertical" initialValues={{ method: 'COD', points: 0 }} onFinish={values =>
         operation.run(async () => {
@@ -155,7 +156,7 @@ export function ShoppingCart() {
           Xác nhận đặt hàng
         </Button>
       </Form>
-    </>)}
+    </section></div>)}
   </SalesPage>;
 }
 

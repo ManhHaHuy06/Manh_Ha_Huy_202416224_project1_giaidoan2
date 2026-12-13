@@ -199,3 +199,10 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Trên main, run 49118580548 đạt lint, build, Jest/Vitest và 19/20 Chromium. Ca F08 hết hạn chờ trạng thái ở cửa sổ khách hàng. Đã tăng giới hạn chờ cập nhật qua polling sau khi xác nhận phản hồi thành công của thao tác lưu kết quả. Bước này giữ nguyên kiểm tra hiển thị trên hai vai trò và đóng ticket.
 
 - Sau sửa ca F08 tại 3e2aa82, hồi quy Chrome local đạt 20/20. GitHub Actions [run 49119756190](https://github.com/ManhHaHuy06/Manh_Ha_Huy_202416224_project1_giaidoan2/actions/runs/49119756190) thành công trên main với build, lint, Jest 64/64, Vitest 2/2, 12 migration và Chromium 20/20. Cả 10 nhánh feature đạt theo bảng. Mốc tích hợp và hồ sơ nghiệm thu ban đầu vẫn nằm trong lịch sử. Bài đo NFR-01 và nghiệm thu cuối thuộc bước sau.
+
+## Desktop-first redesign V2 — 2026-12-14
+
+- Nhánh codex/ui-ux-redesign tạo từ 7cba5b5. Handoff giữ trên nhánh codex/ui-ux-handoff. Tài liệu V2 và change spec đã có commit riêng.
+- Baseline build, lint, Jest 64/64 và Vitest 2/2. Bản triển khai có shell vai trò và route UX gate từ phiên server, storefront, checkout hai vùng, POS và các tab kho/giao, helpdesk ba vùng, bảng nhân viên và báo cáo.
+- Đã quan sát mẫu HTML bằng Chrome, chụp 114 ảnh ứng dụng trên desktop và fallback. Đã chỉnh khả năng tìm kiếm danh sách nhân viên, mục trống giao hàng và nhãn trường POS từ kết quả chạy thử. Ảnh local tại D:/UI_UX_Redesign_V2_Preview.
+- Đang chạy Chrome/Edge cho bản chỉnh sửa. Việc tiếp theo là hoàn tất màn hình, ledger, các ca biên và Quality Gate. Tích hợp main và nghiệm thu trực quan thuộc chủ dự án.

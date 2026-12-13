@@ -49,7 +49,8 @@ test('F02 manager creates and locks an inventory staff account', async ({ page }
   await page.getByLabel('Mật khẩu ban đầu').fill(randomBytes(20).toString('hex'));
   await page.getByRole('button', { name:'Lưu nhân viên' }).click();
   await expect(page.getByText('Đã lưu nhân viên.')).toBeVisible();
-  const card = page.locator('.ant-card').filter({hasText:name});
+  await page.getByLabel('Lọc nhân viên').fill(name);
+  const card = page.getByRole('row').filter({hasText:name});
   await card.getByRole('button', { name:'Khóa tài khoản',exact:true }).click();
   await page.getByLabel('Lý do').fill('Nghiệm thu khóa thông thường');
   await page.getByRole('button', { name:'Xác nhận trạng thái' }).click();
