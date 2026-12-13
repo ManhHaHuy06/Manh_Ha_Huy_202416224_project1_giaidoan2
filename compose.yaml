@@ -49,6 +49,13 @@ services:
       interval: 5s
       timeout: 3s
       retries: 15
+  sales-worker:
+    <<: *api
+    command: ["node", "apps/api/dist/sales-worker.js"]
+    restart: on-failure
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
   web:
     build:
       context: .

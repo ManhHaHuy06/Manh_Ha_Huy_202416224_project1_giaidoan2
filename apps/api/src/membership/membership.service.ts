@@ -59,7 +59,7 @@ export class MembershipService {
     const { id } = await this.customer(token);
     const [profile] = await this.db.query(
       `SELECT a.name, a.identifier AS mobile, m.member_code AS "memberCode",
-       m.email, m.birth_date::text AS "birthDate", l.balance AS "availablePoints"
+       m.email, m.birth_date::text AS "birthDate", (l.balance - l.held)::float8 AS "availablePoints"
        FROM accounts a JOIN member_profiles m ON m.account_id=a.id
        JOIN loyalty_accounts l ON l.account_id=a.id WHERE a.id=$1`, [id],
     );
@@ -124,7 +124,7 @@ export class MembershipService {
     if (!query) return [];
     const phone = canonicalIdentifier('customer',query) ?? query;
     return this.db.query(
-      `SELECT a.id, a.name, p.member_code AS "memberCode", l.balance AS "availablePoints"
+      `SELECT a.id, a.name, p.member_code AS "memberCode", (l.balance - l.held)::float8 AS "availablePoints"
        ${role === 'CASHIER' ? '' : ', a.identifier AS mobile, a.status'}
        FROM member_profiles p JOIN accounts a ON a.id=p.account_id
        JOIN loyalty_accounts l ON l.account_id=p.account_id

@@ -58,6 +58,7 @@ export class Sales1765929600000 implements MigrationInterface {
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         order_id uuid NOT NULL REFERENCES sales_orders(id) ON DELETE CASCADE,
         amount bigint NOT NULL CHECK (amount > 0),
+        simulate_failure boolean NOT NULL DEFAULT false,
         outcome text NOT NULL CHECK (outcome IN ('PENDING','FAILED','ACCEPTED','EXCESS')),
         created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
         resolved_at timestamptz,
