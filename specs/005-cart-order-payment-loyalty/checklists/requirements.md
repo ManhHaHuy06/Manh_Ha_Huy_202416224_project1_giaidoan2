@@ -10,8 +10,8 @@
 
 ## Requirement Completeness
 
-- [ ] Material decisions resolved.
-- [ ] Requirements and edge-case acceptance are unambiguous.
+- [x] Material decisions resolved.
+- [x] Requirements and edge-case acceptance are unambiguous.
 - [x] Confirmed requirements have measurable criteria independent of implementation.
 - [x] Scope, dependencies and follow-on evidence are identified.
 
@@ -19,6 +19,6 @@
 
 - [x] Stories cover the primary flows.
 - [x] Traceability links to FR, BR, UC, AT, NFR, E2E and UML.
-- [ ] Specification is ready for delegated verification and Plan.
+- [x] Specification is ready for delegated verification and Plan.
 
 Clarify is in progress. The review found a payment presentation gap and a conflicting cart cardinality. Confirmed rules for retry before the deadline already have a source in the baseline.

@@ -152,7 +152,7 @@
 - Kích hoạt: tác nhân yêu cầu thực hiện quản lý giỏ hoặc sự kiện nghiệp vụ tương ứng.
 - Luồng chính: Thêm, sửa số lượng, xóa, xem tạm tính.
 - Luồng thay thế/ngoại lệ: Sản phẩm ngừng bán hoặc số lượng sai: báo lỗi.
-- Hậu điều kiện / nghiệm thu AT-CART-01: Giỏ phản ánh đúng lựa chọn, chưa phát sinh giao dịch.
+- Hậu điều kiện / nghiệm thu AT-CART-01: Giỏ phản ánh đúng lựa chọn, chưa phát sinh giao dịch. Xóa dòng cuối giữ cùng giỏ hoạt động với 0 dòng. Thêm sản phẩm dùng lại giỏ đó. Giỏ rỗng không được xác nhận thành đơn.
 - Khi thất bại: không ghi nhận hiệu ứng nghiệp vụ thành công; lưu lỗi có thể truy vết nếu cần.
 
 ## UC-ORD-01 — Đặt hàng

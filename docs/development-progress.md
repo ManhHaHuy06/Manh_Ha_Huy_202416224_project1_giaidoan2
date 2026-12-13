@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Chủ dự án đã chốt F05-PAY-A. Đang chờ xác nhận vòng đời giỏ khi xóa dòng cuối. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Đã hoàn thành Clarify với F05-PAY-A và F05-CART-A. Đang lập Plan. |
 | Thay đổi chưa commit | Không còn sau commit mốc Specify/Clarify F05. |
-| Bước tiếp theo | Ghi nhận quyết định về giỏ rỗng, đồng bộ đặc tả và kiểm tra checklist trước Plan. |
+| Bước tiếp theo | Hoàn thành thiết kế F05, rà soát checklist kỹ thuật và lập Tasks. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -39,7 +39,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
-| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05-PAY-A đã chốt. Cổng Clarify còn quyết định về giỏ rỗng. |
+| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả đạt 9/9. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
@@ -60,4 +60,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F05
 
-- [Đặc tả](../specs/005-cart-order-payment-loyalty/spec.md) và [checklist](../specs/005-cart-order-payment-loyalty/checklists/requirements.md) đã đối chiếu Baseline V1.1 và UML. Liên kết nội bộ hợp lệ. Chưa có mã, migration hoặc thay đổi Compose F05. Cổng trước Plan chờ Clarify nghiệp vụ. GitHub Actions vẫn chờ chạy từ xa.
+- [Đặc tả](../specs/005-cart-order-payment-loyalty/spec.md) và [checklist](../specs/005-cart-order-payment-loyalty/checklists/requirements.md) đã đối chiếu Baseline V1.1 và UML. Liên kết nội bộ hợp lệ. Chưa có mã, migration hoặc thay đổi Compose F05. Đã qua cổng Clarify nghiệp vụ. GitHub Actions vẫn chờ chạy từ xa.
