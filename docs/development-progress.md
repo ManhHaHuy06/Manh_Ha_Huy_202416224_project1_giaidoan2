@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001–T003 đã kiểm chứng. Backend, worker và UI F05 đã chạy trên Compose. Đang hoàn tất Converge và hồi quy trình duyệt. |
-| Thay đổi chưa commit | Mốc sửa hồi quy AUTH đã ghi nhận. UI F05 và các kiểm tra Converge đang chờ commit tích hợp. |
-| Bước tiếp theo | Kiểm chứng worker trên Compose, hoàn thiện trang giỏ, đơn và điểm, thêm browser E2E. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. F05 T001–T012 hoàn thành và đạt cổng kỹ thuật. |
+| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F05. |
+| Bước tiếp theo | Tích hợp F05 trên main cục bộ, chạy hồi quy rồi bắt đầu Specify F06. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -37,9 +37,9 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
-| F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
+| F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đã kiểm chứng trên API/PostgreSQL tại F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
-| F05 | F02, F03, F04 | F02–F04 đã tích hợp. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả đạt 9/9. |
+| F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
@@ -71,3 +71,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Build/lint, Jest 32/32, Vitest 2/2 sau nhóm API theo dõi, hết hạn, thanh toán và sổ điểm. Ca F05 chạy retry, PAID khi hoàn khoản dư, hủy lặp, thu đến muộn, quyết toán một lần. T004–T006 còn kiểm chứng tích hợp Compose và giao quyền cho luồng giao hàng F06.
 
 - Converge phát hiện lỗi thứ tự khóa AUTH giữa đăng xuất và cập nhật hoạt động, đã sửa và chạy Jest 36/36 gồm ca cạnh tranh, Vitest 2/2 và lint. Kiểm tra trình duyệt đang xác minh lại trên bản Compose mới.
+
+- F05 qua Converge và Acceptance Verification. Build/lint, Jest 36/36, Vitest 2/2, Edge Compose 15/15, Chrome Compose 15/15. Hoàn tiền tiếp tục sau khởi động lại sales-worker. E2E-05/06/07/11/17/21/28 có bằng chứng trên API/PostgreSQL. [Bằng chứng F05](../specs/005-cart-order-payment-loyalty/quickstart.md)

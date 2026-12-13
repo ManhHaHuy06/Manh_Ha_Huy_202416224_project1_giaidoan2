@@ -11,11 +11,13 @@ import { Promotion1765843200000 } from './migrations/promotion';
 
 import { Sales1765929600000 } from './migrations/sales';
 
+import { SalesPointRange1766016000000 } from './migrations/sales-point-range';
+
 export function createDatabase(url: string): DataSource {
   return new DataSource({
     type: 'postgres',
     url,
-    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000, Promotion1765843200000, Sales1765929600000],
+    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000, Promotion1765843200000, Sales1765929600000, SalesPointRange1766016000000],
     synchronize: false,
   });
 }

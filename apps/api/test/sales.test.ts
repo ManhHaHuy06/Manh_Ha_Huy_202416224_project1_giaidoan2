@@ -37,7 +37,7 @@ afterAll(async () => {
   if (db?.isInitialized) await db.destroy();
 });
 
-async function write(client: Agent, method: 'post' | 'put' | 'delete', path: string, body: object = {}) {
+async function write(client: Agent, method: 'post' | 'put' | 'patch' | 'delete', path: string, body: object = {}) {
   const { body: csrf } = await client.get('/api/auth/csrf').expect(200);
   return client[method](path).set('x-csrf-token', csrf.proof).send(body);
 }
@@ -76,10 +76,11 @@ it('retains an empty customer cart, prices lines on the server and isolates cust
 
 it('reapplies the sales migration on the dedicated test database', async () => {
   await db.undoLastMigration();
+  await db.undoLastMigration();
   const [state] = await db.query("SELECT to_regclass('sales_orders') AS orders");
   expect(state.orders).toBeNull();
   const applied = await db.runMigrations();
-  expect(applied.map(migration => migration.name)).toEqual(['Sales1765929600000']);
+  expect(applied.map(migration => migration.name)).toEqual(['Sales1765929600000', 'SalesPointRange1766016000000']);
 });
 
 it('serializes checkout and leaves the cart intact on a failed points check', async () => {
@@ -158,6 +159,7 @@ it.each(['stock', 'points', 'promotion'] as const)('limits concurrent checkouts 
   }
   const cartUpdate = await write(a, 'put', item, { quantity: 1 });
   expect(cartUpdate.status).toBe(200);
+  if (promotionId) expect((await a.get(cartPath + '/offers').expect(200)).body.offers).toContainEqual(expect.objectContaining({ campaignId: promotionId, discount: 5000 }));
   const payload = { method: 'COD', promotionId, points: seedLoyalty };
   let results;
   if (other) {
@@ -195,13 +197,13 @@ it.each(['stock', 'points', 'promotion'] as const)('limits concurrent checkouts 
   expect(order).toMatchObject({
     recipient: { detail: 'Địa chỉ cũ' }, discount: promotionId ? 5000 : 0, name: 'Sữa', price: 60000, held: 1,
   });
-  const [{ held }] = await db.query('SELECT held FROM loyalty_accounts WHERE account_id=$1', [member.id]);
+  const [{ held }] = await db.query('SELECT held::float8 AS held FROM loyalty_accounts WHERE account_id=$1', [member.id]);
   expect(held).toBe(seedLoyalty);
   const [{ used }] = await db.query("SELECT count(*)::int AS used FROM promotion_usage WHERE state='HELD'");
   expect(used).toBe(promotionId ? 1 : 0);
 });
 
-async function checkoutForPayment() {
+async function checkoutForPayment(points = 0) {
   const [member] = await db.query("SELECT id FROM accounts WHERE identifier='+84300000001'");
   const [address] = await db.query(
     `INSERT INTO member_addresses(account_id,recipient_name,recipient_phone,ward,detail)
@@ -215,7 +217,8 @@ async function checkoutForPayment() {
   const client = await login('0300000001', 'customer');
   const item = await write(client, 'put', cartPath + '/items/' + product.id, { quantity: 1 });
   expect(item.status).toBe(200);
-  const order = await write(client, 'post', '/api/sales/orders', { addressId: address.id, method: 'PREPAID' });
+  if (points) await db.query('UPDATE loyalty_accounts SET balance=$2 WHERE account_id=$1', [member.id, points]);
+  const order = await write(client, 'post', '/api/sales/orders', { addressId: address.id, method: 'PREPAID', points });
   expect(order.status).toBe(201);
   const url = '/api/sales/orders/' + order.body.id;
   const attempt = async (simulateFailure = false): Promise<string> => {
@@ -280,7 +283,7 @@ it('does not restore an expired order when a previously queued receipt succeeds'
 });
 
 it('settles a delivered order once and exposes the private loyalty ledger', async () => {
-  const { client, id, attempt, productId } = await checkoutForPayment();
+  const { client, id, attempt, productId } = await checkoutForPayment(100);
   const payment = await attempt();
   await app.get(PaymentService).resolve(id, payment);
   const [staff] = await db.query("SELECT id FROM accounts WHERE role='DELIVERY_STAFF'");
@@ -288,12 +291,67 @@ it('settles a delivered order once and exposes the private loyalty ledger', asyn
   const complete = () => db.transaction(manager => app.get(LoyaltyService).completeDelivery(manager, id, staff.id));
   await Promise.all([complete(), complete()]);
   const points = await client.get('/api/sales/loyalty').expect(200);
-  expect(points.body).toMatchObject({ balance: 6, held: 0, available: 6,
-    entries: [{ orderId: id, kind: 'EARN', points: 6 }],
-    purchases: [{ id, total: 75000 }],
+  expect(points.body).toMatchObject({ balance: 5, held: 0, available: 5,
+    entries: [{ orderId: id, kind: 'EARN', points: 5 }, { orderId: id, kind: 'SPEND', points: 100 }],
+    purchases: [{ id, total: 65000 }],
   });
   const [stock] = await db.query('SELECT held,on_hand FROM inventory_products WHERE id=$1', [productId]);
   expect(stock).toEqual({ held: 0, on_hand: 3 });
   const movements = await db.query('SELECT delta,kind FROM inventory_movements WHERE sale_order_id=$1', [id]);
   expect(movements).toEqual([{ delta: -1, kind: 'SALE' }]);
+});
+
+it('rejects products in a hidden category even if the previous cart line exists', async () => {
+  const { client, productId } = await checkoutForPayment();
+  const [order] = await db.query('SELECT account_id FROM sales_orders LIMIT 1');
+  const [address] = await db.query('SELECT id FROM member_addresses WHERE account_id=$1', [order.account_id]);
+  const path = cartPath + '/items/' + productId;
+  expect((await write(client, 'put', path, { quantity: 1 })).status).toBe(200);
+  await db.query('UPDATE catalog_categories SET active=false');
+  expect((await client.get(cartPath).expect(200)).body.lines[0].active).toBe(false);
+  const rejected = await write(client, 'post', '/api/sales/orders', { addressId: address.id, method: 'COD' });
+  expect(rejected.status).toBe(409);
+  await client.get(cartPath + '/offers').expect(400);
+});
+
+it('settles earned points beyond the PostgreSQL int32 range', async () => {
+  const { client, productId } = await checkoutForPayment();
+  const [address] = await db.query('SELECT id FROM member_addresses LIMIT 1');
+  const [staff] = await db.query("SELECT id FROM accounts WHERE role='DELIVERY_STAFF'");
+  await db.query('UPDATE inventory_products SET price=1500000000,on_hand=15001 WHERE id=$1', [productId]);
+  const path = cartPath + '/items/' + productId;
+  expect((await write(client, 'put', path, { quantity: 15000 })).status).toBe(200);
+  const result = await write(client, 'post', '/api/sales/orders', { addressId: address.id, method: 'COD' });
+  expect(result.status).toBe(201);
+  const id = result.body.id;
+  await db.query("UPDATE sales_orders SET status='SHIPPING' WHERE id=$1", [id]);
+  await db.transaction(manager => app.get(LoyaltyService).completeDelivery(manager, id, staff.id, result.body.total));
+  expect((await client.get('/api/sales/loyalty').expect(200)).body).toMatchObject({
+    available: 2250000000, entries: [{ orderId: id, points: 2250000000 }],
+  });
+});
+
+it('E2E-28 preserves order history and processes an outstanding refund after member lock', async () => {
+  const { client, id, url, attempt } = await checkoutForPayment();
+  const payments = app.get(PaymentService);
+  const accepted = await attempt();
+  await payments.resolve(id, accepted);
+  expect((await write(client, 'post', url + '/cancel')).status).toBe(201);
+  const [member] = await db.query('SELECT account_id FROM sales_orders WHERE id=$1', [id]);
+  const manager = await login('manager.demo', 'staff');
+  const statusPath = '/api/members/' + member.account_id + '/status';
+  expect((await write(manager, 'patch', statusPath, { status: 'LOCKED', reason: 'Kiểm thử khóa tài khoản' })).status).toBe(204);
+  await client.get(url).expect(401);
+  await payments.refund(id, accepted);
+  const [refund] = await db.query('SELECT status FROM sales_refunds WHERE attempt_id=$1', [accepted]);
+  expect(refund.status).toBe('SUCCEEDED');
+  expect((await write(manager, 'patch', statusPath, { status: 'ACTIVE', reason: 'Kiểm thử mở khóa' })).status).toBe(204);
+  const reopened = await login('0300000001', 'customer');
+  const { body } = await reopened.get(url).expect(200);
+  expect(body).toMatchObject({ status: 'CANCELLED', paymentStatus: 'REFUNDED',
+    transactions: [{ outcome: 'ACCEPTED', refundStatus: 'SUCCEEDED' }],
+  });
+  expect(body.history.map((row: { action: string }) => row.action)).toEqual([
+    'CHECKOUT', 'PAYMENT_ACCEPTED', 'CANCEL', 'REFUND_SUCCEEDED',
+  ]);
 });

@@ -18,16 +18,23 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await expect(page.getByText('Đã lưu thay đổi.')).toBeVisible();
 
   await page.getByRole('button', { name:'Thêm sản phẩm' }).click();
-  await page.getByLabel('Danh mục sản phẩm').click();
-  await page.getByText('Trái cây ' + prefix, { exact:true }).last().click();
+  const category = page.getByRole('combobox', { name:'Danh mục sản phẩm' });
+  await category.fill(prefix);
+  await category.press('Enter');
   await page.getByLabel('SKU', { exact:true }).fill(prefix);
   await page.getByLabel('Mã vạch', { exact:true }).fill('B-'+prefix);
   await page.getByLabel('Tên sản phẩm').fill(itemName);
   await page.getByLabel('Đơn vị', { exact:true }).fill('quả');
   await page.getByLabel('Giá VNĐ').fill('12000');
   await page.getByLabel('Ngưỡng cảnh báo').fill('2');
-  await page.getByRole('button', { name:'Lưu sản phẩm' }).click();
+  const saveProduct = page.getByRole('button', { name:'Lưu sản phẩm' });
+  await saveProduct.click();
+  await expect(saveProduct).toHaveCount(0);
   const product = page.getByRole('row').filter({ hasText:itemName });
+  const next = page.getByRole('button', { name:'Trang Kế' });
+  while (!(await product.isVisible()) && await next.isVisible() && await next.isEnabled()) {
+    await next.click();
+  }
   await expect(product.getByText('Tồn thấp')).toBeVisible();
 
   await product.getByRole('button', { name:'Biến động' }).click();

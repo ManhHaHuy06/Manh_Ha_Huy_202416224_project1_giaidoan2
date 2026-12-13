@@ -20,7 +20,7 @@ class CheckoutRequest {
 
   @IsInt()
   @Min(0)
-  @Max(2147483647)
+  @Max(Number.MAX_SAFE_INTEGER)
   points = 0;
 }
 

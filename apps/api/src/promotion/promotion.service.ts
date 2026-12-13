@@ -87,9 +87,14 @@ export class PromotionService {
     const subtotal = input.lines.reduce((total,line) => total + prices.get(line.productId)! * line.quantity,0);
     const member = actor.role === 'CUSTOMER' ? actor.id : input.memberId;
     const channel = actor.role === 'CUSTOMER' ? 'ONLINE' : 'POS';
-    if (!member || !await this.activeMember(this.db.manager,member)) return {subtotal,offers:[]};
+    return this.previewPriced(this.db.manager, member ?? undefined, channel, subtotal);
+  }
 
-    const rowsToCheck: Array<Campaign & {committed:number}> = await this.db.query(
+  async previewPriced(manager: EntityManager, member: string | undefined, channel: Channel, subtotal: number) {
+    if (!Number.isSafeInteger(subtotal) || subtotal < 0) throw new BadRequestException('Giá trị tiền hàng không hợp lệ.');
+    if (!member || !await this.activeMember(manager,member)) return {subtotal,offers:[]};
+
+    const rowsToCheck: Array<Campaign & {committed:number}> = await manager.query(
       `SELECT ${fields},
        (SELECT count(*)::int FROM promotion_usage u WHERE u.campaign_id=p.id
         AND u.member_id=$1 AND u.state IN ('HELD','USED')) AS committed

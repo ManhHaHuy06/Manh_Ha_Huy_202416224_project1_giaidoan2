@@ -128,7 +128,7 @@ export function Inventory() {
                 unit: values.unit, price: values.price, threshold: values.threshold, active: values.active,
               }))}>
             <Form.Item label="Danh mục sản phẩm" name="categoryId" rules={[{ required: true }]}>
-              <Select options={categories.map(item => ({ value: item.id, label: item.name }))} />
+              <Select showSearch optionFilterProp="label" options={categories.map(item => ({ value: item.id, label: item.name }))} />
             </Form.Item>
             {([['sku','SKU'],['barcode','Mã vạch'],['name','Tên sản phẩm'],['unit','Đơn vị']] as const).map(([key,label]) =>
               <Form.Item key={key} name={key} label={label} rules={[{ required: true }]}><Input /></Form.Item>)}
@@ -153,7 +153,7 @@ export function Inventory() {
             <h2>Lịch sử — {movement.name}</h2>
             <h3>Biến động tồn</h3>
             <Table rowKey="id" dataSource={history.movements} scroll={{ x: 630 }} columns={[
-              { title:'Loại', render: (_, row) => row.kind === 'REPLENISH' ? 'Bổ sung' : 'Điều chỉnh' },
+              { title:'Loại', render: (_, row) => ({ REPLENISH: 'Bổ sung', ADJUST: 'Điều chỉnh', SALE: 'Xuất bán' } as Record<string, string>)[row.kind] ?? row.kind },
               { title:'Thay đổi', dataIndex:'delta' }, { title:'Tồn sau', dataIndex:'onHand' },
               { title:'Lý do', dataIndex:'reason' }, { title:'Người thao tác', dataIndex:'actor' },
               { title:'Thời điểm', render: (_, row) => timestamp(row.occurredAt) },

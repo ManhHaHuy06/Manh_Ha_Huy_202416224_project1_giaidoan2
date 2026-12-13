@@ -38,8 +38,8 @@ export class CheckoutService {
     return this.auth.authorizedTransaction(token, 'CUSTOMER', async (manager, actor) => {
       const cartId = await this.cart.lockCart(manager, actor);
       const lines: CheckoutLine[] = await manager.query(
-        `SELECT p.id, p.name, p.unit, p.price, p.active, p.on_hand, p.held, l.quantity
-         FROM sales_cart_lines l JOIN inventory_products p ON p.id = l.product_id
+        `SELECT p.id, p.name, p.unit, p.price, (p.active AND c.active) AS active, p.on_hand, p.held, l.quantity
+         FROM sales_cart_lines l JOIN inventory_products p ON p.id = l.product_id JOIN catalog_categories c ON c.id = p.category_id
          WHERE l.cart_id = $1 ORDER BY p.id FOR UPDATE OF p`, [cartId],
       );
       if (lines.length === 0) throw new BadRequestException('Giỏ hàng trống.');
@@ -70,7 +70,7 @@ export class CheckoutService {
           'SELECT balance, held FROM loyalty_accounts WHERE account_id = $1 FOR UPDATE', [actor],
         );
         if (!loyalty || points < 100 || points > Math.floor((subtotal - discount) / 500) ||
-            points > loyalty.balance - loyalty.held) {
+            BigInt(points) > BigInt(loyalty.balance) - BigInt(loyalty.held)) {
           throw new ConflictException('Không đủ điểm khả dụng hoặc vượt giới hạn dùng điểm.');
         }
         await manager.query('UPDATE loyalty_accounts SET held = held + $2 WHERE account_id = $1', [actor, points]);

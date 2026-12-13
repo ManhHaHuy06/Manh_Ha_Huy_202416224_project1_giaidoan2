@@ -1,7 +1,7 @@
 import { Alert, Button, Card, Empty, Form, Input, Select, Space, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { getCrm, messageFor } from './api';
+import { auth, getCrm, messageFor, writeCrm } from './api';
 
 type Product = { id: string; sku: string; barcode: string; name: string; unit: string; price: number; category: string; available: number };
 type Category = { id: string; name: string };
@@ -19,6 +19,9 @@ export function Catalog() {
   const { id } = useParams<{ id: string }>();
   const [items, setItems] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [member, setMember] = useState(false);
+  const [added, setAdded] = useState('');
+  const [adding, setAdding] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<{ q?: string; categoryId?: string }>({});
@@ -41,6 +44,24 @@ export function Catalog() {
     return () => abort.abort();
   }, [id, filter]);
 
+  useEffect(() => {
+    void auth.me().then(account => setMember(account.role === 'CUSTOMER')).catch(() => setMember(false));
+  }, []);
+
+  async function add(item: Product) {
+    setAdding(item.id);
+    setError('');
+    setAdded('');
+    try {
+      await writeCrm('POST', '/sales/cart/items/' + item.id, { quantity: 1 });
+      setAdded('Đã thêm ' + item.name + ' vào giỏ.');
+    } catch (cause) {
+      setError(messageFor(cause));
+    } finally {
+      setAdding('');
+    }
+  }
+
   return <main className="workspace">
     <header className="workspace-header"><Link to="/dang-nhap" style={{color:'white'}}>Supermarket CRM</Link></header>
     <section className="workspace-content">
@@ -53,11 +74,15 @@ export function Catalog() {
           <Form.Item><Button type="primary" htmlType="submit">Tìm kiếm</Button></Form.Item>
         </Space>
       </Form>}
+      {member && <p><Link to="/gio-hang">Xem giỏ hàng</Link></p>}
+      {added && <Alert type="success" title={added} />}
       {error && <Alert type="error" showIcon title={error} />}
       {loading ? <Spin aria-label="Đang tải danh mục" /> : !error && (
         items.length ? <div className="catalog-grid">{items.map(item =>
           <Card key={item.id} title={id ? item.name : <Link to={'/danh-muc/' + item.id}>{item.name}</Link>}>
             <ProductInformation item={item} />
+            {member && <Button loading={adding === item.id} disabled={Boolean(adding) || item.available < 1}
+              onClick={() => void add(item)}>Thêm vào giỏ</Button>}
           </Card>)}</div> : <Empty description="Không có sản phẩm phù hợp." />)}
     </section>
   </main>;

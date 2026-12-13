@@ -13,6 +13,11 @@ const Membership = lazy(() => import('./Membership').then(module => ({ default: 
 const Directory = lazy(() => import('./Membership').then(module => ({ default: module.Directory })));
 
 const Campaigns = lazy(() => import('./Promotion').then(module => ({ default: module.Campaigns })));
+const ShoppingCart = lazy(() => import('./Sales').then(module => ({ default: module.ShoppingCart })));
+const OrderList = lazy(() => import('./Sales').then(module => ({ default: module.OrderList })));
+const OrderDetail = lazy(() => import('./Sales').then(module => ({ default: module.OrderDetail })));
+const LoyaltyPage = lazy(() => import('./Sales').then(module => ({ default: module.LoyaltyPage })));
+
 const PromotionPreview = lazy(() => import('./Promotion').then(module => ({ default: module.PromotionPreview })));
 
 const destinations: Record<string, string> = {
@@ -130,6 +135,9 @@ function Landing() {
           {account.role === 'SUPPORT_MANAGER' && <Link to="/nhan-vien">Danh sách nhân viên</Link>}
           {account.role === 'INVENTORY_STAFF' && <Link to="/ton-kho">Danh mục và tồn kho</Link>}
           {['CUSTOMER', 'CASHIER'].includes(account.role) && <Link to="/danh-muc">Xem danh mục</Link>}
+          {account.role === 'CUSTOMER' && <>
+            <Link to="/gio-hang">Giỏ hàng</Link><Link to="/don-hang">Đơn hàng</Link><Link to="/diem">Điểm hội viên</Link>
+          </>}
           <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
           <Button type="primary" onClick={() => void action(auth.logout)} loading={busy && !changing}>Đăng xuất</Button>
         </div>
@@ -162,6 +170,10 @@ export function App() {
     <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
     <Route path="/nhan-vien" element={<Directory staff />} />
     <Route path="/khuyen-mai" element={<Campaigns />} />
+    <Route path="/gio-hang" element={<ShoppingCart />} />
+    <Route path="/don-hang" element={<OrderList />} />
+    <Route path="/don-hang/:id" element={<OrderDetail />} />
+    <Route path="/diem" element={<LoyaltyPage />} />
     <Route path="/uu-dai" element={<PromotionPreview />} />
     <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
   </Routes></Suspense>;

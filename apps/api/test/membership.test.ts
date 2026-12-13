@@ -54,7 +54,7 @@ it('AT-MEM-01: canonical concurrent duplicates create one account, profile and z
   expect(responses.map(result => result.status).sort()).toEqual([201,409]);
   expect(responses.find(result => result.status===201)?.body.memberCode).toMatch(/^HV-/);
   const rows = await db.query(
-    `SELECT p.member_code,l.balance FROM accounts a JOIN member_profiles p ON p.account_id=a.id
+    `SELECT p.member_code,l.balance::float8 AS balance FROM accounts a JOIN member_profiles p ON p.account_id=a.id
      JOIN loyalty_accounts l ON l.account_id=a.id WHERE a.identifier=$1`,['+84340000012'],
   );
   expect(rows).toEqual([{ member_code: expect.stringMatching(/^HV-/), balance:0 }]);

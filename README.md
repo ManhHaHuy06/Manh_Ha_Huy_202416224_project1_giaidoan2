@@ -53,3 +53,7 @@ Mật khẩu demo là giá trị `DEMO_PASSWORD` khi nạp dữ liệu lần đ�
 ### Kiểm chứng
 
 Chạy `npm run lint`, `npm test`, `npm run build` và `npm run test:e2e`. Playwright mặc định dùng Chromium cài qua `npx playwright install chromium`. Có thể đặt `PLAYWRIGHT_CHANNEL=chrome` hoặc `msedge` cho browser đã cài và dùng `E2E_BASE_URL` để trỏ bản Compose. Xem [quickstart F01](specs/001-foundation-auth/quickstart.md) và [nhật ký](docs/development-progress.md) để đối chiếu kết quả.
+
+## Chạy bán hàng online F05
+
+Compose khởi động sales-worker sau migration. Worker xử lý lần thanh toán mô phỏng đang chờ, hết hạn đơn và hoàn tiền. Với API local, sau khi build và migrate, mở terminal riêng và chạy node apps/api/dist/sales-worker.js từ thư mục gốc với cùng cấu hình DATABASE_URL. Dùng tài khoản hội viên, địa chỉ hợp lệ và sản phẩm có tồn để thử qua Danh mục → Giỏ hàng → Đơn hàng. [Các bước kiểm chứng F05](specs/005-cart-order-payment-loyalty/quickstart.md)

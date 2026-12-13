@@ -10,7 +10,7 @@ interface SalesOrder {
   status: string;
   payment_status: string;
   deadline: Date | null;
-  points: number;
+  points: string;
   promotion_id: string | null;
   merchandise_total: string;
   total: string;
@@ -40,7 +40,7 @@ export class OrderService {
     return this.auth.authorizedTransaction(token, 'CUSTOMER', async (manager, actor) => {
       const [order] = await manager.query(
         `SELECT ${summary}, recipient, subtotal::float8 AS subtotal, promotion_discount::float8 AS discount,
-          points, merchandise_total::float8 AS "merchandiseTotal", shipping_fee AS "deliveryFee"
+          points::float8 AS points, merchandise_total::float8 AS "merchandiseTotal", shipping_fee AS "deliveryFee"
          FROM sales_orders WHERE id = $1 AND account_id = $2`, [id, actor],
       );
       if (!order) throw new NotFoundException('Không tìm thấy đơn hàng.');
@@ -114,7 +114,7 @@ export class OrderService {
   ) {
     await this.changeInventory(manager, order.id, null);
     if (order.promotion_id) await this.promotions.transition(manager, order.id, 'RELEASED');
-    if (order.points) {
+    if (Number(order.points) > 0) {
       await manager.query('UPDATE loyalty_accounts SET held = held - $2 WHERE account_id = $1', [order.account_id, order.points]);
     }
     await manager.query(

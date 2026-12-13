@@ -15,11 +15,11 @@ export class LoyaltyService {
   get(token: string | undefined) {
     return this.auth.authorizedTransaction(token, 'CUSTOMER', async (manager, actor) => {
       const [account] = await manager.query(
-        'SELECT balance,held,balance-held AS available FROM loyalty_accounts WHERE account_id = $1',
+        'SELECT balance::float8 AS balance,held::float8 AS held,(balance-held)::float8 AS available FROM loyalty_accounts WHERE account_id = $1',
         [actor],
       );
       const entries = await manager.query(
-        `SELECT order_id AS "orderId",kind,points,occurred_at AS "occurredAt"
+        `SELECT order_id AS "orderId",kind,points::float8 AS points,occurred_at AS "occurredAt"
          FROM sales_point_ledger WHERE account_id = $1 ORDER BY occurred_at DESC,order_id,kind`, [actor],
       );
       const purchases = await manager.query(

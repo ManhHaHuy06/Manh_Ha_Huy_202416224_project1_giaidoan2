@@ -21,6 +21,7 @@ export class PaymentService {
         `INSERT INTO sales_attempts(order_id,amount,outcome,simulate_failure)
          VALUES ($1,$2,'PENDING',$3) RETURNING id`, [id, order.total, simulateFailure],
       );
+      await manager.query("UPDATE sales_orders SET payment_status = 'PENDING' WHERE id = $1", [id]);
       return { id: attempt.id };
     });
   }
@@ -52,7 +53,10 @@ export class PaymentService {
       if (order.status === 'PENDING_PAYMENT' && expired) {
         await this.orders.release(manager, order, 'CANCELLED', 'EXPIRE', null);
       } else if (order.status === 'PENDING_PAYMENT') {
-        await manager.query("UPDATE sales_orders SET payment_status = 'FAILED' WHERE id = $1", [orderId]);
+        await manager.query(
+          `UPDATE sales_orders SET payment_status = 'FAILED' WHERE id = $1
+           AND NOT EXISTS (SELECT id FROM sales_attempts WHERE order_id = $1 AND outcome = 'PENDING')`, [orderId],
+        );
       }
       if (success) {
         await manager.query(
