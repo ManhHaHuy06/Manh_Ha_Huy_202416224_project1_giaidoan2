@@ -242,7 +242,7 @@ export function OrderDetail() {
             ? 'Đang hoàn khoản thu dư' : 'Hoàn tiền: ' + labels(row.refundStatus)) + ' · ' + vnd(row.refundAmount ?? 0)}
         </p>)}
       </>}
-      {order.status === 'COMPLETED' && <ReviewPanel kind="orders" id={order.id} />}
+      {order.status === 'COMPLETED' && <ReviewPanel key={order.id} kind="orders" id={order.id} />}
       <h2>Lịch sử trạng thái</h2>
       {order.history.map((step, index) => <p key={index}>{timestamp(step.occurredAt)} · {labels(step.status)}</p>)}
     </>}

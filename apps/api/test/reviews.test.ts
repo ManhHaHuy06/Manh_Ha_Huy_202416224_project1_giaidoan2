@@ -105,6 +105,7 @@ it('E2E-14/33 admits one online review and enforces the server cutoff for both c
   });
   expect((await write(member.agent,own('orders',expired),{stars:5})).status).toBe(409);
   expect((await write(member.agent,own('orders',incomplete),{stars:5})).status).toBe(409);
+  expect((await member.agent.get(own('orders',pos)).expect(200)).body).toMatchObject({ eligible:true, review:null });
   expect((await write(member.agent,own('orders',pos),{stars:5})).status).toBe(201);
   await member.agent.get(own('orders',guest)).expect(404);
   await member.agent.patch(own('orders',allowed)).send({stars:1}).expect(404);
@@ -145,6 +146,7 @@ it('scopes list and direct reads to the exact linked order and assignee at ticke
   await member.agent.get(internal('orders')).expect(403);
   const listBefore=(await one.agent.get(internal('orders')).expect(200)).body;
   expect(listBefore.map((row:{id:string})=>row.id)).toEqual([assigned]);
+  await one.agent.get(internal('orders')+'?offset=1').expect(200,[]);
   await one.agent.get(internal('orders',unrelated)).expect(404);
   await one.agent.get(internal('tickets',closed)).expect(404);
   expect((await two.agent.get(internal('tickets',closed)).expect(200)).body.resolverId).toBe(one.id);

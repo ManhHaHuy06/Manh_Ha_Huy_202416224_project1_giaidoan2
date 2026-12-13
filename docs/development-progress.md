@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
-| Task đang thực hiện | Implement F09 trên codex/009-customer-reviews. T001–T004 đã kiểm chứng PostgreSQL và UI. |
-| Thay đổi chưa commit | Không còn sau commit UI và kiểm thử trình duyệt F09. |
-| Bước tiếp theo | Hoàn thiện UI và ca Playwright, rồi Converge và hồi quy. |
+| Task đang thực hiện | F09 T001–T006 hoàn tất, qua cổng kỹ thuật. |
+| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F09. |
+| Bước tiếp theo | Tích hợp F09 vào main cục bộ, hồi quy và mở F10. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07/F08 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07/F08/F09 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -126,3 +126,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Migration Reviews đã áp dụng PostgreSQL test và Compose. Bộ riêng F09 đạt 3/3, kiểm tra tránh đánh giá trùng, mốc 30 ngày, quyền xem trên cùng đơn, khách vãng lai, POS, ticket đã đóng và trước/sau chuyển giao.
 
 - Chrome ca F09 đạt 1/1 trên Compose, khách gửi đánh giá ticket CLOSED và quản lý tra cứu đúng loại. Các viewport 360/768/1280 px đạt. Tiếp theo Converge.
+
+- F09 qua Converge và Acceptance Verification. Build/lint, Jest 60/60, Vitest 2/2, Chrome và Edge Compose 19/19 mỗi trình duyệt. [Bằng chứng F09](../specs/009-customer-reviews/quickstart.md)

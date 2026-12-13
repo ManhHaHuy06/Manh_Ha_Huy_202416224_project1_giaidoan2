@@ -71,7 +71,7 @@ export function PosOrderReview() {
     <section className="workspace-content">
       <Link to="/diem">Về lịch sử mua hàng</Link>
       <h1>Đơn tại quầy</h1>
-      {id && <ReviewPanel kind="orders" id={id} />}
+      {id && <ReviewPanel key={id} kind="orders" id={id} />}
     </section>
   </main>;
 }
@@ -98,6 +98,7 @@ export function InternalReviews() {
       <Link to="/ho-tro">Về hỗ trợ khách hàng</Link>
       <h1>Phản hồi khách hàng</h1>
       <Radio.Group aria-label="Loại đánh giá" value={kind} onChange={event => {
+        setList(undefined);
         setKind(event.target.value);
         setOffset(0);
       }} options={[{ label: 'Đánh giá đơn hàng', value: 'orders' }, { label: 'Đánh giá hỗ trợ', value: 'tickets' }]} />

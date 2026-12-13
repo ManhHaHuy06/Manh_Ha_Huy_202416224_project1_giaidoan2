@@ -194,7 +194,7 @@ export function CustomerSupport() {
             }))} />
           <Button disabled={busy || !target} onClick={() => void submit('transfer',{recipientId:target})}>Chuyển giao</Button>
         </Space>}
-        {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel kind="tickets" id={detail.id} />}
+        {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel key={detail.id} kind="tickets" id={detail.id} />}
         <h2>Lịch sử xử lý</h2>
         {detail.history?.map(row => <p key={row.id}>
           {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
