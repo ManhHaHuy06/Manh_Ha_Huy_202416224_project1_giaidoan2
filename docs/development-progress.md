@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại 3899ef7, đã tích hợp F01, F02, F03. |
-| Task đang thực hiện | F04 T003/T006–T007; backend đã được cài và kiểm chứng. Plan/Analyze và F04-A tại 687dea6. |
-| Thay đổi chưa commit | Sau mốc backend, giữ giao diện và ca trình duyệt mới trong working tree để chạy Compose. |
-| Bước tiếp theo | Kiểm tra Compose, Converge, hoàn tất hồi quy và Quality Gate F04. |
+| Nhánh tích hợp | Main cục bộ tại 3899ef7 trước cổng tích hợp F04. |
+| Task đang thực hiện | F04 T001–T008 hoàn tất, đạt cổng kỹ thuật. |
+| Thay đổi chưa commit | Mốc cổng kỹ thuật bao gồm các sửa đổi Converge và bằng chứng. |
+| Bước tiếp theo | Fast-forward main cục bộ, chạy hồi quy và bắt đầu Specify F05. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -38,7 +38,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
-| F04 | F02, F03 | F04-A đã chốt; đang Implement. |
+| F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
@@ -53,3 +53,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Implement F04
 
 - Migration PostgreSQL 17 đã chạy. Build và typecheck đạt, Jest 23/23, Vitest 2/2. Các ca F04 kiểm tra giá server, quyền, ngoại lệ, snapshot và cập nhật giới hạn cạnh tranh với giữ lượt. Chưa ghi E2E-21/22 đầy đủ, các luồng checkout thật vẫn chờ F05/F07.
+
+- UI tại 6c4d12a. Converge T008 và Acceptance Verification đã qua build, lint, Jest 23/23, Vitest 2/2 và Edge Compose 14/14. Xem [F04](../specs/004-promotion/quickstart.md).

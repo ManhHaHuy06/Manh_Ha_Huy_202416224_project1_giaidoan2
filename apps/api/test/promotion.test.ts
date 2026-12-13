@@ -87,6 +87,10 @@ test('AT-PRO-02 preview trusts prices, filters channel, status, time and thresho
   expect((await write(member.client,'post',path,{lines,memberId:randomUUID()})).status).toBe(403);
   expect((await write(cashier.client,'post',path,{lines})).body.offers).toEqual([]);
   expect((await write(cashier.client,'post',path,{lines,memberId:member.id})).body.offers).toHaveLength(1);
+  await db.query('UPDATE inventory_products SET price=$2 WHERE id=$1',[lines[0].productId,1500000000]);
+  const large = await write(member.client,'post',path,{lines:[{...lines[0],quantity:2}]});
+  expect(large.body).toMatchObject({subtotal:3000000000,offers:[{campaignId:id,discount:2000}]});
+  await db.query('UPDATE inventory_products SET price=$2 WHERE id=$1',[lines[0].productId,10001]);
   const set = async (patch:object) =>
     expect((await write(client,'patch','/api/promotions/'+id,{...input,...patch})).status).toBe(200);
   await set({channel:'POS'});

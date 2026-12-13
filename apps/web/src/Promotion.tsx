@@ -139,7 +139,8 @@ export function PromotionPreview() {
         <Button onClick={() => void operation.run(async () =>
           setMembers(await getCrm('/members/search',{q:memberSearch})))}>Tìm hội viên</Button>
       </Space>}
-      <Form layout="vertical" initialValues={{lines:[{quantity:1}]}} onFinish={values => {
+      <Form layout="vertical" initialValues={{lines:[{quantity:1}]}}
+        onValuesChange={() => { setPreview(undefined);setSelected(undefined); }} onFinish={values => {
         setPreview(undefined); setSelected(undefined);
         return operation.run(async () => setPreview(await writeCrm<Preview>('POST','/promotions/preview',values)));
       }}>

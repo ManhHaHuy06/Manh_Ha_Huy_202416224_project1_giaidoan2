@@ -94,7 +94,7 @@ export class PromotionService {
        (SELECT count(*)::int FROM promotion_usage u WHERE u.campaign_id=p.id
         AND u.member_id=$1 AND u.state IN ('HELD','USED')) AS committed
        FROM promotions p WHERE active AND starts_at <= clock_timestamp() AND ends_at > clock_timestamp()
-       AND channel IN ($2,'BOTH') AND minimum <= $3 ORDER BY name,id`,[member,channel,subtotal],
+       AND channel IN ($2,'BOTH') AND minimum <= $3::bigint ORDER BY name,id`,[member,channel,subtotal],
     );
     return {subtotal,offers:rowsToCheck.filter(row => row.committed < row.memberLimit).map(row => benefit(row,subtotal))};
   }

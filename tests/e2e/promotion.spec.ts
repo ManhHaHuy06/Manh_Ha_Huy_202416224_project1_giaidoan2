@@ -49,4 +49,8 @@ test('F04 manager publishes a campaign and a member sees the real calculated dis
   await expect(page.getByText(/Tiền hàng: 10\.001/)).toBeVisible();
   await page.getByRole('radio',{name:new RegExp(promoName)}).check();
   await expect(page.getByRole('radio',{name:new RegExp(promoName)})).toBeChecked();
+  await page.getByLabel('Số lượng 1').fill('2');
+  await expect(page.getByText('Ưu đãi dự kiến')).toHaveCount(0);
+  await page.getByRole('button',{name:'Xem ưu đãi'}).click();
+  await expect(page.getByRole('radio',{name:new RegExp(promoName)})).not.toBeChecked();
 });
