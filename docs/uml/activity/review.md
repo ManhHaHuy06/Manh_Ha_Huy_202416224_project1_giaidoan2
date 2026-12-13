@@ -21,6 +21,11 @@ start
 if (Chủ sở hữu, trạng thái cuối hợp lệ, trong 30 ngày, chưa đánh giá?) then (Có)
 :Nhập 1–5 sao và nhận xét tùy chọn;
 :Ghi một đánh giá duy nhất;
+note right
+Quản lý tra cứu hai loại đánh giá.
+CSKH xem đánh giá hỗ trợ của ticket phụ trách khi đóng.
+Đánh giá đơn cần ticket liên kết đúng đơn và thuộc phạm vi phụ trách.
+end note
 else (Không)
 :Từ chối;
 endif

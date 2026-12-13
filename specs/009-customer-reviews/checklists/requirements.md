@@ -10,8 +10,8 @@
 
 ## Requirement Completeness
 
-- [ ] Material privacy decisions resolved.
-- [ ] Review visibility after a transfer is unambiguous.
+- [x] Material privacy decisions resolved.
+- [x] Review visibility after a transfer is unambiguous.
 - [x] Confirmed requirements have measurable criteria independent of implementation.
 - [x] Scope and cross-feature dependencies are identified.
 
@@ -19,6 +19,6 @@
 
 - [x] Stories cover feedback creation and internal review.
 - [x] Traceability links to FR, BR, UC, AT, NFR, E2E and UML.
-- [ ] Specification is ready for delegated verification and Plan.
+- [x] Specification is ready for delegated verification and Plan.
 
 Clarify record-level scope for support staff before Plan. C16/C17 and D13 already supply the time window, immutability and reporting attribution.

@@ -49,7 +49,7 @@ Mặc định từ chối; SYSTEM là tác vụ nội bộ, ALL là sáu vai tr�
 | UC-SUP-06 | Bàn giao ticket | SUPPORT_MANAGER |
 | UC-SUP-07 | Trạng thái nhận việc | SUPPORT_STAFF |
 | UC-REV-01 | Đánh giá đơn | CUSTOMER |
-| UC-REV-02 | Tra cứu phản hồi | SUPPORT_MANAGER; SUPPORT_STAFF chỉ xem đánh giá hỗ trợ của ticket phụ trách lúc đóng và đánh giá đơn trong phạm vi hỗ trợ |
+| UC-REV-02 | Tra cứu phản hồi | SUPPORT_MANAGER; SUPPORT_STAFF chỉ xem đánh giá hỗ trợ của ticket phụ trách lúc đóng và đánh giá của đúng đơn liên kết với ticket mình đang phụ trách hoặc phụ trách lúc đóng |
 | UC-REV-03 | Đánh giá hỗ trợ | CUSTOMER |
 | UC-STF-01 | Tạo và sửa nhân viên | SUPPORT_MANAGER |
 | UC-STF-02 | Khóa và mở khóa | SUPPORT_MANAGER |

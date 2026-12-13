@@ -411,7 +411,7 @@
 - Tác nhân: SUPPORT_STAFF,SUPPORT_MANAGER.
 - Yêu cầu: FR-REV-02; quy tắc BR-REV-01.
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
-- Luồng chính: Quản lý lọc đánh giá đơn và hỗ trợ riêng. CSKH chỉ đọc đánh giá hỗ trợ nếu phụ trách ticket tại thời điểm đóng. Đánh giá đơn được đọc trong phạm vi hỗ trợ.
+- Luồng chính: Quản lý lọc đánh giá đơn và hỗ trợ riêng. CSKH chỉ đọc đánh giá hỗ trợ nếu phụ trách ticket tại thời điểm đóng. CSKH chỉ đọc đánh giá của đúng đơn liên kết với ticket mình đang phụ trách hoặc phụ trách tại thời điểm đóng.
 - Luồng thay thế/ngoại lệ: Sai quyền hoặc bộ lọc không hợp lệ: từ chối.
 - Hậu điều kiện / nghiệm thu AT-REV-02: Tách hai loại đánh giá, không công khai cho khách khác.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.

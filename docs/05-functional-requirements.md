@@ -49,7 +49,7 @@ Must: bắt buộc; Should: nên có. Mã V1.0 được giữ nguyên; thêm b�
 | FR-SUP-06 | Bàn giao ticket | Quản lý chuyển ticket đã có người phụ trách ở IN_PROGRESS, WAITING_CUSTOMER hoặc RESOLVED sang nhân viên CSKH đang hoạt động và bật nhận việc; giữ trạng thái và lưu lịch sử | Must |
 | FR-SUP-07 | Trạng thái nhận việc | Nhân viên CSKH bật/tắt sẵn sàng nhận ticket mới; ticket cũ vẫn xử lý; sau mở khóa mặc định tắt nhận việc | Must |
 | FR-REV-01 | Đánh giá đơn | Chủ đơn hoàn thành gửi 1–5 sao trong 30 ngày, nhận xét tùy chọn, một lần không sửa | Must |
-| FR-REV-02 | Tra cứu phản hồi | Quản lý lọc hai loại riêng; CSKH xem đánh giá hỗ trợ của ticket mình phụ trách tại thời điểm đóng và đánh giá đơn trong phạm vi hỗ trợ | Must |
+| FR-REV-02 | Tra cứu phản hồi | Quản lý lọc hai loại riêng; CSKH xem đánh giá hỗ trợ của ticket mình phụ trách tại thời điểm đóng và đánh giá của đúng đơn liên kết với ticket mình đang phụ trách hoặc phụ trách lúc đóng | Must |
 | FR-REV-03 | Đánh giá hỗ trợ | Chủ ticket CLOSED gửi 1–5 sao trong 30 ngày, nhận xét tùy chọn; một lần không sửa | Must |
 | FR-STF-01 | Tạo và sửa nhân viên | Quản lý tạo/sửa tài khoản bốn nhóm nhân viên; không tạo quản lý khác | Must |
 | FR-STF-02 | Khóa và mở khóa | Kiểm tra công việc còn phụ trách, cập nhật trạng thái và phiên | Must |
