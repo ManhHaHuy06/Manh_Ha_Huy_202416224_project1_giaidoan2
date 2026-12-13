@@ -1,0 +1,7 @@
+# F07 Research
+
+- Reuse sales orders and lines for POS attempt snapshots with an explicit channel. Reserve by attempt UUID and record a unique completed invoice per stable POS sale. Maintain existing online contracts with channel filters. Guest account is nullable only for POS.
+- Shared release/settlement locks inventory by product ID, then promotion and loyalty. At checkout a cashier first locks the selected member when there is one. Online and POS therefore compete using the same stock, balance/held and campaign usage constraints.
+- Lock attempt before timeout, cash decision or simulated result. Use the database clock after the lock. A successful exact simulation result settles even after timeout while reconciliation remains open. A known no-collection outcome releases holdings and closes that attempt atomically.
+- Trusted simulated events are durable and carry an immutable identity and amount from the attempt snapshot. Record at most one captured simulated receipt per attempt. An exact successful simulation for a previously closed uncollected attempt creates a separate receipt and full refund, with no amendment to the retry or invoice. Duplicates are idempotent.
+- Cash uses creator authorization and an auditable statement of actual amount. A verified zero closes uncollected, an exact amount settles, and other amounts remain unresolved. Zero due on a sale settles internally without invoking cash or transfer.

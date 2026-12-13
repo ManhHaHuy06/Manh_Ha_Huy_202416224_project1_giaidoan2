@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 hoàn thành Clarify D11 trên codex/007-point-of-sale. Bắt đầu Plan. |
+| Task đang thực hiện | F07 hoàn thành Clarify D11 trên codex/007-point-of-sale. Đã lập Plan. |
 | Thay đổi chưa commit | Không còn sau commit Clarify khoản thu POS đến muộn. |
-| Bước tiếp theo | Hoàn thành Plan và Checklist thiết kế, sau đó lập Tasks và Analyze. |
+| Bước tiếp theo | Rà Checklist thiết kế, lập Tasks và chạy Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -41,7 +41,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
-| F07 | F05 | Đã chốt đủ D11. Bắt đầu Plan. |
+| F07 | F05 | Đã chốt đủ D11. Đã lập Plan. |
 | F08 | F02, F05 | Phụ thuộc F02 và F05 đã tích hợp, chờ lượt triển khai F08. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
