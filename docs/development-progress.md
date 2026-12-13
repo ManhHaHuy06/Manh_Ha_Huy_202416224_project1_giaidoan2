@@ -9,7 +9,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
 | Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Đã hoàn thành Clarify với F05-PAY-A và F05-CART-A. Đã lập Plan với hợp đồng, mô hình dữ liệu và kết quả nghiên cứu. |
 | Thay đổi chưa commit | Không còn sau commit mốc Specify/Clarify F05. |
-| Bước tiếp theo | Checklist thiết kế đạt 6/6. Lập Tasks và chạy Analyze. |
+| Bước tiếp theo | Checklist thiết kế đạt 6/6. T001–T008 đã lập, tiếp theo Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
