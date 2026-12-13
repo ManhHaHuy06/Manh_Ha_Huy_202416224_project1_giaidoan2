@@ -111,3 +111,89 @@ it('serializes checkout and leaves the cart intact on a failed points check', as
   expect(stock).toEqual({ held: 1, on_hand: 1 });
   await client.get(cartPath).expect(200, { id: line.body.id, lines: [], subtotal: 0 });
 });
+
+it.each(['stock', 'points', 'promotion'] as const)('limits concurrent checkouts by %s and preserves the accepted snapshot', async resource => {
+  const [category] = await db.query("INSERT INTO catalog_categories(code,name) VALUES('CRM-TEST','Kiểm thử') RETURNING id");
+  const [product] = await db.query(
+    `INSERT INTO inventory_products(category_id,sku,barcode,name,unit,price,threshold,on_hand)
+     VALUES ($1,'TEST','TEST','Sữa','Hộp',60000,0,$2) RETURNING id`,
+    [category.id, resource === 'stock' ? 1 : 3],
+  );
+  const secondIdentifier = '0340000013';
+  const registration = request.agent(app.getHttpServer());
+  if (resource === 'stock') {
+    const result = await write(registration, 'post', '/api/members/register', {
+      name: 'Hội viên thứ hai', mobile: secondIdentifier, password,
+    });
+    expect(result.status).toBe(201);
+  }
+  const [member] = await db.query("SELECT id FROM accounts WHERE identifier='+84300000001'");
+  const [other] = await db.query("SELECT id FROM accounts WHERE identifier='+84340000013'");
+  const memberAddress = async (id: string): Promise<string> => {
+    const [address] = await db.query(
+      `INSERT INTO member_addresses(account_id,recipient_name,recipient_phone,ward,detail)
+       VALUES ($1,'Khách thử','0300000001','Hoàng Mai','Địa chỉ cũ') RETURNING id`, [id],
+    );
+    return address.id;
+  };
+  const firstAddress = await memberAddress(member.id);
+  const secondAddress = other ? await memberAddress(other.id) : firstAddress;
+  const a = await login('0300000001', 'customer');
+  const b = await login(other ? secondIdentifier : '0300000001', 'customer');
+  const item = cartPath + '/items/' + product.id;
+  const orders = '/api/sales/orders';
+  const seedLoyalty = resource === 'points' ? 100 : 0;
+  await db.query('UPDATE loyalty_accounts SET balance=$2 WHERE account_id=$1', [member.id, seedLoyalty]);
+  let promotionId: string | undefined;
+  if (resource === 'promotion') {
+    const [campaign] = await db.query(
+      `INSERT INTO promotions(name,active,kind,value,minimum,channel,member_limit,starts_at,ends_at)
+       VALUES('Ưu đãi cũ',true,'FIXED',5000,0,'BOTH',1,clock_timestamp()-interval '1 minute',
+         clock_timestamp()+interval '1 hour') RETURNING id`,
+    );
+    promotionId = campaign.id;
+  }
+  const cartUpdate = await write(a, 'put', item, { quantity: 1 });
+  expect(cartUpdate.status).toBe(200);
+  const payload = { method: 'COD', promotionId, points: seedLoyalty };
+  let results;
+  if (other) {
+    const secondCart = await write(b, 'put', item, { quantity: 1 });
+    expect(secondCart.status).toBe(200);
+    const foreign = await write(b, 'post', orders, { ...payload, addressId: firstAddress });
+    expect(foreign.status).toBe(404);
+    results = await Promise.all([
+      write(a, 'post', orders, { ...payload, addressId: firstAddress }),
+      write(b, 'post', orders, { ...payload, addressId: secondAddress }),
+    ]);
+  } else {
+    const competing = async (client: Agent, addressId: string) => {
+      const initial = await write(client, 'put', item, { quantity: 1 });
+      expect(initial.status).toBe(200);
+      const response = await write(client, 'post', orders, { ...payload, addressId });
+      if (response.status !== 400) return response;
+      const retry = await write(client, 'put', item, { quantity: 1 });
+      expect(retry.status).toBe(200);
+      return write(client, 'post', orders, { ...payload, addressId });
+    };
+    results = await Promise.all([competing(a, firstAddress), competing(b, secondAddress)]);
+  }
+  expect(results.map(result => result.status).sort()).toEqual([201, 409]);
+  const accepted = results.find(result => result.status === 201)!.body;
+  expect(accepted).toMatchObject({ deadline: null, status: 'READY_FOR_DELIVERY', paymentStatus: 'UNPAID' });
+  await db.query("UPDATE inventory_products SET price=80000, name='Sữa mới' WHERE id=$1", [product.id]);
+  await db.query("UPDATE member_addresses SET detail='Địa chỉ mới'");
+  if (promotionId) await db.query("UPDATE promotions SET name='Ưu đãi mới',value=6000 WHERE id=$1", [promotionId]);
+  const [order] = await db.query(
+    `SELECT o.recipient, o.promotion_discount::int AS discount, l.name, l.price, p.held
+     FROM sales_orders o JOIN sales_order_lines l ON l.order_id=o.id
+     JOIN inventory_products p ON p.id=l.product_id WHERE o.id=$1`, [accepted.id],
+  );
+  expect(order).toMatchObject({
+    recipient: { detail: 'Địa chỉ cũ' }, discount: promotionId ? 5000 : 0, name: 'Sữa', price: 60000, held: 1,
+  });
+  const [{ held }] = await db.query('SELECT held FROM loyalty_accounts WHERE account_id=$1', [member.id]);
+  expect(held).toBe(seedLoyalty);
+  const [{ used }] = await db.query("SELECT count(*)::int AS used FROM promotion_usage WHERE state='HELD'");
+  expect(used).toBe(promotionId ? 1 : 0);
+});

@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001/T002 đã kiểm chứng. T003 có checkout trả trước/COD, snapshot và giữ trong giao dịch, còn ma trận race giữa hội viên/đơn. |
-| Thay đổi chưa commit | Không còn sau commit migration, API giỏ và checkout cơ bản. |
-| Bước tiếp theo | Hoàn tất các ca T003 theo E2E-05/06/11/21, sau đó triển khai T004/T005/T006. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001–T003 đã kiểm chứng. Tiếp theo T004/T005/T006 cho theo dõi đơn, hết hạn, thanh toán/hoàn và sổ điểm. |
+| Thay đổi chưa commit | Không còn sau commit ma trận cạnh tranh checkout. |
+| Bước tiếp theo | Triển khai quyền sở hữu chi tiết đơn, chuyển trạng thái hủy/hết hạn và xử lý hoàn theo khoản. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -65,3 +65,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Implement F05
 
 - Migration Sales đã được áp dụng, rollback và áp dụng lại trên PostgreSQL test. Build và lint đạt. Jest 26/26, Vitest 2/2. Kiểm tra giữ giỏ rỗng, giá tính từ catalog, CSRF, sai vai trò, hai checkout cùng giỏ và lỗi điểm. T003 còn bằng chứng cạnh tranh riêng cho từng tài nguyên và tính bất biến snapshot. Compose vẫn phục vụ F04. F05 chưa chạy trên Compose.
+
+- Bộ riêng F05 đạt 6/6 trên PostgreSQL. Bao gồm tồn cuối cạnh tranh giữa hai hội viên, điểm/lượt cuối theo hội viên, từ chối địa chỉ của người khác và snapshot tồn tại sau khi đổi dữ liệu nguồn.
