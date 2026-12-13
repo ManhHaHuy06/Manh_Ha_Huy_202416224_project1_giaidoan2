@@ -124,10 +124,15 @@ export class AuthService {
   async logout(token?: string): Promise<void> {
     if (!token) return;
     await this.db.transaction(async manager => {
-      const [session] = await manager.query('SELECT account_id FROM auth_sessions WHERE token_digest = $1', [digest(token)]);
-      if (!session) return;
-      await manager.query('DELETE FROM auth_sessions WHERE token_digest = $1', [digest(token)]);
-      await this.audit(manager, session.account_id, 'logout', true);
+      const [account] = await manager.query(
+        `SELECT a.id FROM auth_sessions s JOIN accounts a ON a.id = s.account_id
+         WHERE s.token_digest = $1 FOR UPDATE OF a`, [digest(token)],
+      );
+      if (!account) return;
+      const [, deleted] = await manager.query(
+        'DELETE FROM auth_sessions WHERE token_digest = $1', [digest(token)],
+      );
+      if (deleted) await this.audit(manager, account.id, 'logout', true);
     });
   }
 
