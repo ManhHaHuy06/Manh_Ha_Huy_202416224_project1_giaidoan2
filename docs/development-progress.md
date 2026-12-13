@@ -199,3 +199,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Trên main, run 49118580548 đạt lint, build, Jest/Vitest và 19/20 Chromium. Ca F08 hết hạn chờ trạng thái ở cửa sổ khách hàng. Đã tăng giới hạn chờ cập nhật qua polling sau khi xác nhận phản hồi thành công của thao tác lưu kết quả. Bước này giữ nguyên kiểm tra hiển thị trên hai vai trò và đóng ticket.
 
 - Sau sửa ca F08 tại 3e2aa82, hồi quy Chrome local đạt 20/20. GitHub Actions [run 49119756190](https://github.com/ManhHaHuy06/Manh_Ha_Huy_202416224_project1_giaidoan2/actions/runs/49119756190) thành công trên main với build, lint, Jest 64/64, Vitest 2/2, 12 migration và Chromium 20/20. Cả 10 nhánh feature đạt theo bảng. Mốc tích hợp và hồ sơ nghiệm thu ban đầu vẫn nằm trong lịch sử. Bài đo NFR-01 và nghiệm thu cuối thuộc bước sau.
+
+## Khảo sát UI/UX F01–F10
+
+- Mốc nguồn 7cba5b5. Nhánh codex/ui-ux-handoff chứa hồ sơ khảo sát, các bản sao nguồn và ảnh demo. Không sửa ứng dụng hay bắt đầu F11.
+- Chrome Docker Compose chạy đạt 20/20. Đã đối chiếu 54 FR, 54 UC, 81 endpoints, 27 biến thể màn hình và 104 ảnh, với phạm vi và điểm thiếu bằng chứng trong manifest.
+- Tiếp tục từ đặc tả UI/UX của chủ dự án sau bàn giao. Không tích hợp nhánh khảo sát vào main. [MANIFEST](ui-ux/handoff/MANIFEST.md)

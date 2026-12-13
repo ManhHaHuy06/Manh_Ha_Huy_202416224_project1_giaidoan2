@@ -1,0 +1,6570 @@
+[
+  {
+    "id": "SCR-AUTH-001",
+    "route": "/dang-nhap",
+    "role": "public-authentication",
+    "viewport": "1440×900",
+    "file": "14-screenshots/public-authentication/SCR-AUTH-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng nhập hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đăng nhập",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-AUTH-001",
+    "route": "/dang-nhap",
+    "role": "public-authentication",
+    "viewport": "390×844",
+    "file": "14-screenshots/public-authentication/SCR-AUTH-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng nhập hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đăng nhập",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-AUTH-002",
+    "route": "/noi-bo/dang-nhap",
+    "role": "public-authentication",
+    "viewport": "1440×900",
+    "file": "14-screenshots/public-authentication/SCR-AUTH-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng nhập nội bộ",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đăng nhập",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-AUTH-002",
+    "route": "/noi-bo/dang-nhap",
+    "role": "public-authentication",
+    "viewport": "390×844",
+    "file": "14-screenshots/public-authentication/SCR-AUTH-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng nhập nội bộ",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đăng nhập",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-PUBLIC-001",
+    "route": "/danh-muc",
+    "role": "public-authentication",
+    "viewport": "1440×900",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Danh mục mua sắm",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm kiếm",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        401
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-PUBLIC-001",
+    "route": "/danh-muc",
+    "role": "public-authentication",
+    "viewport": "390×844",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Danh mục mua sắm",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm kiếm",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        401
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-PUBLIC-002",
+    "route": "/dang-ky",
+    "role": "public-authentication",
+    "viewport": "1440×900",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng ký hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tạo tài khoản",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-PUBLIC-002",
+    "route": "/dang-ky",
+    "role": "public-authentication",
+    "viewport": "390×844",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Đăng ký hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tạo tài khoản",
+        "disabled": false
+      }
+    ],
+    "api": []
+  },
+  {
+    "id": "SCR-CUSTOMER-001",
+    "route": "/khu-vuc/CUSTOMER",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Mua sắm",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-001",
+    "route": "/khu-vuc/CUSTOMER",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Mua sắm",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-002",
+    "route": "/hoi-vien",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Hồ sơ hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Lưu hồ sơ",
+        "disabled": false
+      },
+      {
+        "label": "Thêm địa chỉ",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/members/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-002",
+    "route": "/hoi-vien",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Hồ sơ hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Lưu hồ sơ",
+        "disabled": false
+      },
+      {
+        "label": "Thêm địa chỉ",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/members/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Giỏ hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Giỏ hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-004",
+    "route": "/don-hang",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-004-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Đơn hàng của tôi",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-004",
+    "route": "/don-hang",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-004-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Đơn hàng của tôi",
+    "width": 390,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-005",
+    "route": "/diem",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-005-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Điểm hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-005",
+    "route": "/diem",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-005-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Điểm hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-001",
+    "route": "/uu-dai",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-SHARED-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Kiểm tra ưu đãi",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Xem ưu đãi",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-001",
+    "route": "/uu-dai",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-SHARED-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Kiểm tra ưu đãi",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Xem ưu đãi",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-SHARED-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Gửi yêu cầu",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-SHARED-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Gửi yêu cầu",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-001",
+    "route": "/khu-vuc/CASHIER",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-CASHIER-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Bán hàng tại quầy",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/CASHIER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-001",
+    "route": "/khu-vuc/CASHIER",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-CASHIER-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Bán hàng tại quầy",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/CASHIER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Bán hàng tại quầy",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Thêm vào giao dịch",
+        "disabled": true
+      },
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      },
+      {
+        "label": "Bắt đầu thanh toán",
+        "disabled": true
+      },
+      {
+        "label": "b6a2edef · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "0a85e18b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "5daeb6ed · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "a7074bd4 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2c7937cd · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "6528866c · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "81a2fdad · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "5f2f6f78 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "05ee2ea0 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "33176a99 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "d5a638e9 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "1fc5c733 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "722bd72b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "852874fa · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "fa7cdc8b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "ad009869 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "eb795f03 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "11b607f2 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "c3a2a635 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "82bd447a · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "0b4ed2cf · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "ff7b3efb · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2d9fd912 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "1585221c · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "53ba4ef5 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "a12ca4e8 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "7f7e9200 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "55bb70bb · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "81b658be · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "b2b7c2a7 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2bc26c1a · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "62bdd023 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn c02ff2a3 · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn 344bc1a9 · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn f6e54e4b · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn 72955d8c · 60.000 ₫",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Bán hàng tại quầy",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Thêm vào giao dịch",
+        "disabled": true
+      },
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      },
+      {
+        "label": "Bắt đầu thanh toán",
+        "disabled": true
+      },
+      {
+        "label": "b6a2edef · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "0a85e18b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "5daeb6ed · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "a7074bd4 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2c7937cd · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "6528866c · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "81a2fdad · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "5f2f6f78 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "05ee2ea0 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "33176a99 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "d5a638e9 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "1fc5c733 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "722bd72b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "852874fa · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "fa7cdc8b · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "ad009869 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "eb795f03 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "11b607f2 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "c3a2a635 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "82bd447a · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "0b4ed2cf · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "ff7b3efb · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2d9fd912 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "1585221c · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "53ba4ef5 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "a12ca4e8 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "7f7e9200 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "55bb70bb · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "81b658be · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "b2b7c2a7 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "2bc26c1a · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "62bdd023 · Đã thanh toán",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn c02ff2a3 · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn 344bc1a9 · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn f6e54e4b · 60.000 ₫",
+        "disabled": false
+      },
+      {
+        "label": "Hóa đơn 72955d8c · 60.000 ₫",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-SHARED-003-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-SHARED-003-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-001",
+    "route": "/uu-dai",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-SHARED-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Kiểm tra ưu đãi",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      },
+      {
+        "label": "Thêm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Xem ưu đãi",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-001",
+    "route": "/uu-dai",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-SHARED-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Kiểm tra ưu đãi",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      },
+      {
+        "label": "Thêm sản phẩm",
+        "disabled": false
+      },
+      {
+        "label": "Xem ưu đãi",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-001",
+    "route": "/khu-vuc/INVENTORY_STAFF",
+    "role": "inventory",
+    "viewport": "1440×900",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý hàng hóa",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/INVENTORY_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-001",
+    "route": "/khu-vuc/INVENTORY_STAFF",
+    "role": "inventory",
+    "viewport": "390×844",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý hàng hóa",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/INVENTORY_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-002",
+    "route": "/ton-kho",
+    "role": "inventory",
+    "viewport": "1440×900",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Danh mục và tồn kho",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/inventory/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-002",
+    "route": "/ton-kho",
+    "role": "inventory",
+    "viewport": "390×844",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Danh mục và tồn kho",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      },
+      {
+        "label": "Sửa danh mục",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/inventory/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/products",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-001",
+    "route": "/khu-vuc/DELIVERY_STAFF",
+    "role": "delivery",
+    "viewport": "1440×900",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Giao hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/DELIVERY_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-001",
+    "route": "/khu-vuc/DELIVERY_STAFF",
+    "role": "delivery",
+    "viewport": "390×844",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Giao hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/DELIVERY_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "1440×900",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Giao hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Làm mới",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "390×844",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Giao hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Làm mới",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      },
+      {
+        "label": "Nhận đơn",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SUPPORT-001",
+    "route": "/khu-vuc/SUPPORT_STAFF",
+    "role": "support",
+    "viewport": "1440×900",
+    "file": "14-screenshots/support/SCR-SUPPORT-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Chăm sóc khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/SUPPORT_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SUPPORT-001",
+    "route": "/khu-vuc/SUPPORT_STAFF",
+    "role": "support",
+    "viewport": "390×844",
+    "file": "14-screenshots/support/SCR-SUPPORT-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Chăm sóc khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/SUPPORT_STAFF",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "support",
+    "viewport": "1440×900",
+    "file": "14-screenshots/support/SCR-SHARED-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Sẵn sàng nhận việc",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bc7a64a8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8b67805d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-3e1fd94b",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8e0ba79c",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-ea1a0b2a",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-a568a220",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-8d951c04",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-ae0e9fe4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-02e549c8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-60fe23be",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-5b18ed3e",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-d9eb4836",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-be922d9d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-507579e2",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-b5966165",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-9c5a7f73",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-88e65c0f",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-a0e0e9e4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-00d81144",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-fbd267dd",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bd350156",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/availability",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "support",
+    "viewport": "390×844",
+    "file": "14-screenshots/support/SCR-SHARED-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Sẵn sàng nhận việc",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bc7a64a8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8b67805d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-3e1fd94b",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8e0ba79c",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-ea1a0b2a",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-a568a220",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-8d951c04",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-ae0e9fe4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-02e549c8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-60fe23be",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-5b18ed3e",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-d9eb4836",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-be922d9d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-507579e2",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-b5966165",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-9c5a7f73",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-88e65c0f",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-a0e0e9e4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-00d81144",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-fbd267dd",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bd350156",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/availability",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "support",
+    "viewport": "1440×900",
+    "file": "14-screenshots/support/SCR-SHARED-003-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "support",
+    "viewport": "390×844",
+    "file": "14-screenshots/support/SCR-SHARED-003-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-004",
+    "route": "/phan-hoi",
+    "role": "support",
+    "viewport": "1440×900",
+    "file": "14-screenshots/support/SCR-SHARED-004-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Phản hồi khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Trang trước",
+        "disabled": true
+      },
+      {
+        "label": "Trang sau",
+        "disabled": true
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reviews/internal/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-004",
+    "route": "/phan-hoi",
+    "role": "support",
+    "viewport": "390×844",
+    "file": "14-screenshots/support/SCR-SHARED-004-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Phản hồi khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Trang trước",
+        "disabled": true
+      },
+      {
+        "label": "Trang sau",
+        "disabled": true
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reviews/internal/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-001",
+    "route": "/khu-vuc/SUPPORT_MANAGER",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-MANAGER-001-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/SUPPORT_MANAGER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-001",
+    "route": "/khu-vuc/SUPPORT_MANAGER",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-MANAGER-001-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Đổi mật khẩu",
+        "disabled": false
+      },
+      {
+        "label": "Đăng xuất",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/landing/SUPPORT_MANAGER",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-002",
+    "route": "/bao-cao",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-MANAGER-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Báo cáo hoạt động",
+    "width": 1440,
+    "alerts": [
+      "77 hồ sơ cũ thiếu ngày đăng ký, ngoài số hội viên mới theo kỳ."
+    ],
+    "buttons": [
+      {
+        "label": "Xem báo cáo",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reports/operations",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-002",
+    "route": "/bao-cao",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-MANAGER-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Báo cáo hoạt động",
+    "width": 390,
+    "alerts": [
+      "77 hồ sơ cũ thiếu ngày đăng ký, ngoài số hội viên mới theo kỳ."
+    ],
+    "buttons": [
+      {
+        "label": "Xem báo cáo",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reports/operations",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-003",
+    "route": "/khuyen-mai",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-MANAGER-003-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý khuyến mãi",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/promotions",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-003",
+    "route": "/khuyen-mai",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-MANAGER-003-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Quản lý khuyến mãi",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Ngừng chương trình",
+        "disabled": false
+      },
+      {
+        "label": "Sửa chương trình",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/promotions",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-004",
+    "route": "/nhan-vien",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-MANAGER-004-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Danh sách nhân viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/staff",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-004",
+    "route": "/nhan-vien",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-MANAGER-004-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Danh sách nhân viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Thêm nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      },
+      {
+        "label": "Mở khóa tài khoản",
+        "disabled": false
+      },
+      {
+        "label": "Sửa nhân viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/staff",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-SHARED-002-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Xem yêu cầu F08-bc7a64a8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8b67805d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-3e1fd94b",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8e0ba79c",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-ea1a0b2a",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-a568a220",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-8d951c04",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-ae0e9fe4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-02e549c8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-60fe23be",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-5b18ed3e",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-d9eb4836",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-be922d9d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-507579e2",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-b5966165",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-9c5a7f73",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-88e65c0f",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-a0e0e9e4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-00d81144",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-fbd267dd",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bd350156",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/recipients",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-SHARED-002-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Xem yêu cầu F08-bc7a64a8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8b67805d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-3e1fd94b",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-8e0ba79c",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-ea1a0b2a",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-a568a220",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-8d951c04",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-ae0e9fe4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-02e549c8",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-60fe23be",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-5b18ed3e",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-d9eb4836",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-be922d9d",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-507579e2",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F09-b5966165",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-9c5a7f73",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-88e65c0f",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-a0e0e9e4",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-00d81144",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-fbd267dd",
+        "disabled": false
+      },
+      {
+        "label": "Xem yêu cầu F08-bd350156",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/recipients",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-SHARED-003-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-003",
+    "route": "/tra-cuu-hoi-vien",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-SHARED-003-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Tra cứu hội viên",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Tìm hội viên",
+        "disabled": false
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/search",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-004",
+    "route": "/phan-hoi",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-SHARED-004-initial-1440.png",
+    "commit": "7cba5b5",
+    "heading": "Phản hồi khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Trang trước",
+        "disabled": true
+      },
+      {
+        "label": "Trang sau",
+        "disabled": true
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reviews/internal/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-004",
+    "route": "/phan-hoi",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-SHARED-004-initial-390.png",
+    "commit": "7cba5b5",
+    "heading": "Phản hồi khách hàng",
+    "width": 390,
+    "alerts": [],
+    "buttons": [
+      {
+        "label": "Trang trước",
+        "disabled": true
+      },
+      {
+        "label": "Trang sau",
+        "disabled": true
+      }
+    ],
+    "api": [
+      [
+        "GET",
+        "/api/reviews/internal/orders",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-PUBLIC-003",
+    "route": "/danh-muc/:id",
+    "role": "public-authentication",
+    "viewport": "1440×900",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-003-catalog-detail-1440.png",
+    "commit": "7cba5b5",
+    "state": "catalog-detail",
+    "heading": "Chi tiết sản phẩm",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        401
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-PUBLIC-003",
+    "route": "/danh-muc/:id",
+    "role": "public-authentication",
+    "viewport": "390×844",
+    "file": "14-screenshots/public-authentication/SCR-PUBLIC-003-catalog-detail-390.png",
+    "commit": "7cba5b5",
+    "state": "catalog-detail",
+    "heading": "Chi tiết sản phẩm",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        401
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-001",
+    "route": "/khu-vuc/CUSTOMER",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-001-password-form-1440.png",
+    "commit": "7cba5b5",
+    "state": "password-form",
+    "heading": "Mua sắm",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-001",
+    "route": "/khu-vuc/CUSTOMER",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-001-password-form-390.png",
+    "commit": "7cba5b5",
+    "state": "password-form",
+    "heading": "Mua sắm",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-cart-with-items-1440.png",
+    "commit": "7cba5b5",
+    "state": "cart-with-items",
+    "heading": "Giỏ hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-cart-with-items-390.png",
+    "commit": "7cba5b5",
+    "state": "cart-with-items",
+    "heading": "Giỏ hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/landing/CUSTOMER",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-004",
+    "route": "/nhan-vien",
+    "role": "manager",
+    "viewport": "1440×900",
+    "file": "14-screenshots/manager/SCR-MANAGER-004-employee-form-1440.png",
+    "commit": "7cba5b5",
+    "state": "employee-form",
+    "heading": "Danh sách nhân viên",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/staff",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-MANAGER-004",
+    "route": "/nhan-vien",
+    "role": "manager",
+    "viewport": "390×844",
+    "file": "14-screenshots/manager/SCR-MANAGER-004-employee-form-390.png",
+    "commit": "7cba5b5",
+    "state": "employee-form",
+    "heading": "Danh sách nhân viên",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/staff",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-002",
+    "route": "/ton-kho",
+    "role": "inventory",
+    "viewport": "1440×900",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-002-category-form-1440.png",
+    "commit": "7cba5b5",
+    "state": "category-form",
+    "heading": "Danh mục và tồn kho",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-INVENTORY-002",
+    "route": "/ton-kho",
+    "role": "inventory",
+    "viewport": "390×844",
+    "file": "14-screenshots/inventory/SCR-INVENTORY-002-category-form-390.png",
+    "commit": "7cba5b5",
+    "state": "category-form",
+    "heading": "Danh mục và tồn kho",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/login",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/categories",
+        200
+      ],
+      [
+        "GET",
+        "/api/inventory/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-checkout-prepaid-1440.png",
+    "commit": "7cba5b5",
+    "state": "checkout-prepaid",
+    "heading": "Giỏ hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-003",
+    "route": "/gio-hang",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-003-checkout-prepaid-390.png",
+    "commit": "7cba5b5",
+    "state": "checkout-prepaid",
+    "heading": "Giỏ hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-pending-payment-1440.png",
+    "commit": "7cba5b5",
+    "state": "pending-payment",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-pending-payment-390.png",
+    "commit": "7cba5b5",
+    "state": "pending-payment",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-payment-failed-1440.png",
+    "commit": "7cba5b5",
+    "state": "payment-failed",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-payment-failed-390.png",
+    "commit": "7cba5b5",
+    "state": "payment-failed",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-paid-1440.png",
+    "commit": "7cba5b5",
+    "state": "paid",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-paid-390.png",
+    "commit": "7cba5b5",
+    "state": "paid",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-cancel-confirm-1440.png",
+    "commit": "7cba5b5",
+    "state": "cancel-confirm",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-cancel-confirm-390.png",
+    "commit": "7cba5b5",
+    "state": "cancel-confirm",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-refunded-1440.png",
+    "commit": "7cba5b5",
+    "state": "refunded",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-refunded-390.png",
+    "commit": "7cba5b5",
+    "state": "refunded",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "1440×900",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-assigned-1440.png",
+    "commit": "7cba5b5",
+    "state": "assigned",
+    "heading": "Giao hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "390×844",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-assigned-390.png",
+    "commit": "7cba5b5",
+    "state": "assigned",
+    "heading": "Giao hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "1440×900",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-shipping-1440.png",
+    "commit": "7cba5b5",
+    "state": "shipping",
+    "heading": "Giao hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "390×844",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-shipping-390.png",
+    "commit": "7cba5b5",
+    "state": "shipping",
+    "heading": "Giao hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "1440×900",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-delivered-1440.png",
+    "commit": "7cba5b5",
+    "state": "delivered",
+    "heading": "Giao hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-DELIVERY-002",
+    "route": "/giao-hang",
+    "role": "delivery",
+    "viewport": "390×844",
+    "file": "14-screenshots/delivery/SCR-DELIVERY-002-delivered-390.png",
+    "commit": "7cba5b5",
+    "state": "delivered",
+    "heading": "Giao hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/queue",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/assigned",
+        200
+      ],
+      [
+        "GET",
+        "/api/delivery/history",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-completed-order-review-1440.png",
+    "commit": "7cba5b5",
+    "state": "completed-order-review",
+    "heading": "Chi tiết đơn hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-006",
+    "route": "/don-hang/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-006-completed-order-review-390.png",
+    "commit": "7cba5b5",
+    "state": "completed-order-review",
+    "heading": "Chi tiết đơn hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-cash-confirmation-1440.png",
+    "commit": "7cba5b5",
+    "state": "cash-confirmation",
+    "heading": "Bán hàng tại quầy",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-cash-confirmation-390.png",
+    "commit": "7cba5b5",
+    "state": "cash-confirmation",
+    "heading": "Bán hàng tại quầy",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "1440×900",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-paid-invoice-1440.png",
+    "commit": "7cba5b5",
+    "state": "paid-invoice",
+    "heading": "Bán hàng tại quầy",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CASHIER-002",
+    "route": "/ban-tai-quay",
+    "role": "cashier",
+    "viewport": "390×844",
+    "file": "14-screenshots/cashier/SCR-CASHIER-002-paid-invoice-390.png",
+    "commit": "7cba5b5",
+    "state": "paid-invoice",
+    "heading": "Bán hàng tại quầy",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/pos/invoices",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts",
+        200
+      ],
+      [
+        "GET",
+        "/api/catalog/products",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/pos/attempts/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-007",
+    "route": "/danh-gia/tai-quay/:id",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-007-eligible-1440.png",
+    "commit": "7cba5b5",
+    "state": "eligible",
+    "heading": "Đơn tại quầy",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-CUSTOMER-007",
+    "route": "/danh-gia/tai-quay/:id",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-CUSTOMER-007-eligible-390.png",
+    "commit": "7cba5b5",
+    "state": "eligible",
+    "heading": "Đơn tại quầy",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "support",
+    "viewport": "1440×900",
+    "file": "14-screenshots/support/SCR-SHARED-002-assigned-ticket-1440.png",
+    "commit": "7cba5b5",
+    "state": "assigned-ticket",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/availability",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "support",
+    "viewport": "390×844",
+    "file": "14-screenshots/support/SCR-SHARED-002-assigned-ticket-390.png",
+    "commit": "7cba5b5",
+    "state": "assigned-ticket",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/availability",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-SHARED-002-resolved-ticket-1440.png",
+    "commit": "7cba5b5",
+    "state": "resolved-ticket",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-SHARED-002-resolved-ticket-390.png",
+    "commit": "7cba5b5",
+    "state": "resolved-ticket",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-SHARED-002-close-confirm-1440.png",
+    "commit": "7cba5b5",
+    "state": "close-confirm",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-SHARED-002-close-confirm-390.png",
+    "commit": "7cba5b5",
+    "state": "close-confirm",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "1440×900",
+    "file": "14-screenshots/customer/SCR-SHARED-002-closed-review-1440.png",
+    "commit": "7cba5b5",
+    "state": "closed-review",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 1440,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/support/tickets/:id/close",
+        201
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/tickets/:id",
+        200
+      ]
+    ]
+  },
+  {
+    "id": "SCR-SHARED-002",
+    "route": "/ho-tro",
+    "role": "customer",
+    "viewport": "390×844",
+    "file": "14-screenshots/customer/SCR-SHARED-002-closed-review-390.png",
+    "commit": "7cba5b5",
+    "state": "closed-review",
+    "heading": "Hỗ trợ khách hàng",
+    "width": 390,
+    "alerts": [],
+    "api": [
+      [
+        "GET",
+        "/api/sales/cart",
+        200
+      ],
+      [
+        "GET",
+        "/api/members/me/addresses",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/payment-attempts",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "POST",
+        "/api/sales/orders/:id/cancel",
+        201
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/orders/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/me",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/orders",
+        200
+      ],
+      [
+        "GET",
+        "/api/sales/loyalty",
+        200
+      ],
+      [
+        "GET",
+        "/api/auth/csrf",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/auth/activity",
+        204
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "POST",
+        "/api/support/tickets/:id/close",
+        201
+      ],
+      [
+        "GET",
+        "/api/support/tickets",
+        200
+      ],
+      [
+        "GET",
+        "/api/support/tickets/:id",
+        200
+      ],
+      [
+        "GET",
+        "/api/reviews/own/tickets/:id",
+        200
+      ]
+    ]
+  }
+]
