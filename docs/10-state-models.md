@@ -33,4 +33,4 @@ Order COMPLETED/CANCELLED/DELIVERY_FAILED là cuối. Thanh toán tổng hợp U
 
 Ticket CLOSED cuối, không tự đóng. RESOLVED vẫn tính tải. Chuyển giao do quản lý không tự thay trạng thái; lưu lịch sử. OPEN không có người phụ trách; hàng chờ FIFO được thử lại khi nhân viên đủ điều kiện. AVAILABLE chỉ ảnh hưởng nhận mới, không ảnh hưởng xử lý ticket cũ. Không giới hạn tải. Khách khóa không đóng được ticket cho đến mở khóa; không thay đổi C14.
 
-Giữ tài nguyên: HELD → CONSUMED khi hoàn thành hoặc RELEASED khi hủy/thất bại cuối. Không chuyển lần hai. POS thất bại/hủy giải phóng sau đối soát; timeout POS còn Clarify D11.
+Giữ tài nguyên: HELD → CONSUMED khi hoàn thành hoặc RELEASED khi hủy/thất bại cuối. Không chuyển lần hai. POS thất bại/hủy giải phóng sau đối soát; tại mốc 15 phút từ khi bắt đầu thanh toán và giữ thành công, POS còn chưa rõ kết quả chuyển Chờ đối soát, tiếp tục giữ và chặn thu lại (D11).

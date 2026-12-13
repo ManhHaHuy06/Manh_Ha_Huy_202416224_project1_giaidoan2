@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Chờ chốt mốc chuyển giao dịch chưa rõ kết quả sang đối soát. |
-| Thay đổi chưa commit | Không còn sau commit bản nháp F07 và nhật ký Clarify D11. |
-| Bước tiếp theo | Ghi lựa chọn về timeout POS, tiếp tục Clarify D11 trước Plan. |
+| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Đã chốt 15 phút. Chờ quyết định về căn cứ đối soát tiền mặt và chuyển khoản mô phỏng. |
+| Thay đổi chưa commit | Không còn sau commit Clarify timeout POS. |
+| Bước tiếp theo | Xác nhận căn cứ đối soát rồi tiếp tục các quyết định D11 trước Plan. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -41,7 +41,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
-| F07 | F05 | Đã Specify. Chờ quyết định D11 tại Clarify. |
+| F07 | F05 | Đã Specify và chốt mốc 15 phút. Đang tiếp tục Clarify D11. |
 | F08 | F02, F05 | Phụ thuộc F02 và F05 đã tích hợp, chờ lượt triển khai F08. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
@@ -92,4 +92,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F07
 
-- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Việc kế tiếp là chốt timeout POS theo D11. Chưa có mã, migration hay thay đổi Compose F07.
+- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút. Câu hỏi tiếp theo là căn cứ xác nhận đã thu hoặc chưa thu. Chưa có mã, migration hay thay đổi Compose F07.

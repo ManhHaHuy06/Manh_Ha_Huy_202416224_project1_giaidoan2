@@ -38,10 +38,14 @@ else (Không)
 endif
 :Kiểm tra và giữ tài nguyên nguyên tử;
 if (Giữ thành công?) then (Có)
+:Bắt đầu tính 15 phút từ khi giữ thành công;
 :Thanh toán tiền mặt/chuyển khoản mô phỏng;
 if (Thành công?) then (Có)
 :COMPLETED, quyết toán, lưu hóa đơn;
 else (Không)
+if (Chưa rõ kết quả tại mốc 15 phút?) then (Có)
+:Chờ đối soát, giữ tài nguyên và chặn thu lại;
+endif
 :Đối soát kết quả trước giải phóng;
 endif
 else (Không)

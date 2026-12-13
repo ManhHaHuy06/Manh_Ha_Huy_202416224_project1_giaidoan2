@@ -5,6 +5,12 @@
 **Status**: Draft — Clarify D11
 **Input**: Business Baseline V1.1, [lộ trình F07](../../docs/15-feature-roadmap.md), POS và nền tảng giữ nguồn lực F03–F06.
 
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: Từ khi bắt đầu thanh toán POS, bao lâu thì giao dịch chưa rõ kết quả phải chờ đối soát? → A: Chủ dự án chọn 15 phút từ lúc bắt đầu thanh toán và giữ tài nguyên thành công. Đến mốc này, giao dịch còn chưa rõ kết quả chuyển sang Chờ đối soát, tiếp tục giữ tài nguyên và chặn thu lại.
+
 ## User Scenarios & Testing
 
 ### US1 — Thu ngân lập giao dịch (P1)
@@ -16,7 +22,7 @@
 
 1. Khi bắt đầu thanh toán, hệ thống kiểm tra lại giá, tồn, ưu đãi và điểm, giữ cả ba tài nguyên nguyên tử và đóng băng snapshot cho lần thu. Phí giao bằng 0.
 2. Hỗ trợ tiền mặt và chuyển khoản mô phỏng. Khi thành công, ghi hóa đơn và quyết toán tồn, điểm, lượt đúng một lần. Khi tiền phải trả bằng 0, ghi nhận thanh toán nội bộ và không mô phỏng thu hoặc hoàn.
-3. Nếu kết quả thu chưa rõ sau gián đoạn hoặc quá hạn, giữ tài nguyên và chặn thu lặp cho tới đối soát. Mốc timeout, căn cứ và người thực hiện đối soát, kết quả đến muộn và lúc cho phép thử lại hoặc nhả giữ đang chờ D11.
+3. Tại mốc 15 phút tính từ lúc bắt đầu thanh toán và giữ tài nguyên thành công, giao dịch còn chưa rõ kết quả chuyển sang Chờ đối soát. Tiếp tục giữ tồn/điểm/lượt và chặn thu lại tới khi có kết quả đối soát. Căn cứ, người xử lý, kết quả đến muộn và thời điểm cho phép thử lại hoặc nhả giữ còn chờ Clarify D11.
 
 ### US3 — Tra cứu hóa đơn và lịch sử hội viên (P2)
 
@@ -37,7 +43,7 @@
 | Yêu cầu | Hành vi và truy vết |
 | --- | --- |
 | FR-POS-01 | Chọn sản phẩm, hội viên tùy chọn, kiểm tra vai trò, ghi lời đồng ý khi dùng điểm. BR-POS-01, D04/D15, UC/AT-POS-01, E2E-03/04/22/31. |
-| FR-POS-02 | Giữ nguyên tử ở bước bắt đầu, thanh toán mô phỏng hoặc tiền mặt, quyết toán một lần, phí 0, D03 và D11. BR-POS-01, BR-LOY-01, UC/AT-POS-02, E2E-03/04/22/31. |
+| FR-POS-02 | Giữ nguyên tử ở bước bắt đầu, thanh toán mô phỏng hoặc tiền mặt, quyết toán một lần, phí 0. Tại mốc 15 phút, giao dịch chưa rõ kết quả chuyển Chờ đối soát và tiếp tục giữ nguồn lực theo D11. BR-POS-01, BR-LOY-01, UC/AT-POS-02, E2E-03/04/22/31. |
 | FR-POS-03 | Hóa đơn và tra cứu chỉ bởi thu ngân đã lập. UC/AT-POS-03, NFR-03/07/09. |
 | FR-LOY-01–04 | Kế thừa tính điểm và sổ F05. Cập nhật lịch sử hai kênh cho đúng hội viên. UC/AT-LOY-01–04. |
 
@@ -52,6 +58,7 @@
 
 - E2E-03 hội viên dùng điểm và được quyết toán đúng trong lịch sử chung. E2E-04 khách vãng lai có hóa đơn và không dùng ưu đãi/điểm.
 - E2E-22 từ chối ưu đãi/điểm cho khách vãng lai và vẫn cho mua giá thường. E2E-31 ghi nhận sự đồng ý, thu ngân và số điểm. Kiểm tra riêng cạnh tranh tồn, điểm và lượt qua hai kênh.
+- Trước mốc 15 phút, giao dịch đang xử lý chưa chuyển Chờ đối soát chỉ vì thời gian. Tại mốc 15 phút, giao dịch chưa rõ kết quả chuyển Chờ đối soát, không tạo hóa đơn, không nhả giữ, không cho thu lại. AT-POS-02.
 - Một giao dịch có đúng một hóa đơn và một lần quyết toán khi chạy lại hoặc sau khởi động lại. D11 phải có ca quá hạn và kết quả đến muộn.
 - Quyền sai vai trò, sai chủ hóa đơn và truy cập lịch sử hội viên khác bị từ chối. Thử UI trên 360/768/1280 px, Chrome/Edge.
 

@@ -233,7 +233,7 @@
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
 - Luồng chính: Tiền mặt hoặc chuyển khoản mô phỏng; kiểm tra và giữ tài nguyên khi bắt đầu thanh toán, quyết toán khi thành công; phí giao 0.
 - Luồng thay thế/ngoại lệ: Thiếu tài nguyên hoặc thanh toán lỗi: không hoàn thành; giải phóng sau đối soát.
-- Hậu điều kiện / nghiệm thu AT-POS-02: Tiền mặt/chuyển khoản mô phỏng, phí 0; đúng một quyết toán và hóa đơn.
+- Hậu điều kiện / nghiệm thu AT-POS-02: Tiền mặt/chuyển khoản mô phỏng, phí 0; đúng một quyết toán và hóa đơn. Tại mốc 15 phút từ khi bắt đầu thanh toán và giữ thành công, kết quả chưa rõ chuyển Chờ đối soát, giữ tài nguyên và chặn thu lại.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 
 ## UC-POS-03 — Tra cứu hóa đơn
