@@ -54,9 +54,11 @@ export class SupportService {
          WHERE m.ticket_id=$1 ORDER BY m.id`, [id,ticket.customerId],
       );
       const history = await manager.query(
-        `SELECT id,action,status,actor_id AS "actorId",from_assignee AS "fromAssignee",
-          to_assignee AS "toAssignee",note,created_at AS "createdAt"
-         FROM support_history WHERE ticket_id=$1 ORDER BY id`, [id],
+        `SELECT h.id,h.action,h.status,h.actor_id AS "actorId",h.from_assignee AS "fromAssignee",
+          h.to_assignee AS "toAssignee",h.note,h.created_at AS "createdAt",
+          previous.name AS "fromName", next.name AS "toName"
+         FROM support_history h LEFT JOIN accounts previous ON previous.id=h.from_assignee
+         LEFT JOIN accounts next ON next.id=h.to_assignee WHERE h.ticket_id=$1 ORDER BY h.id`, [id],
       );
       return { ...ticket, messages, history };
     });

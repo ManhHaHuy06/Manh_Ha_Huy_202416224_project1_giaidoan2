@@ -9,7 +9,7 @@ type Ticket = {
   id: string; subject: string; category: string; status: string; assigneeId: string | null; orderId: string | null;
   createdAt: string; resolution?: string;
   messages?: { id: string; sender: string; senderRole: string; body: string; createdAt: string }[];
-  history?: { id: string; action: string; status: string; createdAt: string; toAssignee?: string }[];
+  history?: { id: string; action: string; status: string; createdAt: string; toAssignee?: string; fromName?: string; toName?: string }[];
 };
 type Recipient = { id: string; name: string; code: string };
 type Order = { id: string };
@@ -60,7 +60,6 @@ export function CustomerSupport() {
       const user = await auth.me();
       const rows = await getCrm<Ticket[]>(endpoint);
       if (user.role !== 'CUSTOMER' && user.role !== 'SUPPORT_STAFF' && user.role !== 'SUPPORT_MANAGER') return;
-      setRole(user.role);
       setList(rows);
       if (user.role === 'SUPPORT_STAFF') setAvailable((await getCrm<{available: boolean}>('/support/availability')).available);
       if (user.role === 'SUPPORT_MANAGER') setRecipients(await getCrm('/support/recipients'));
@@ -70,6 +69,7 @@ export function CustomerSupport() {
         ]);
         setOrders([...new Map([...online, ...points.purchases].map(order => [order.id,order])).values()]);
       }
+      setRole(user.role);
     });
   }, []);
 
@@ -194,6 +194,7 @@ export function CustomerSupport() {
         <h2>Lịch sử xử lý</h2>
         {detail.history?.map(row => <p key={row.id}>
           {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
+          {role === 'SUPPORT_MANAGER' && row.fromName && row.toName && ' · '+row.fromName+' → '+row.toName}
         </p>)}
       </Card>}
     </section>

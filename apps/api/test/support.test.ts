@@ -169,3 +169,26 @@ it('resets readiness transactionally after lock and assigns queued tickets only 
   await dispatch();
   expect((await owner.agent.get(tickets+'/'+queued.body.id).expect(200)).body.assigneeId).toBe(one.id);
 });
+
+it('E2E-30 revokes earlier staff after two transfers and preserves the full assignment trail', async () => {
+  const owner=await login('0300000001','customer');
+  const one=await login('support.demo');
+  const two=await secondStaff();
+  const manager=await login('manager.demo');
+  await setReady(one.agent,true);
+  await setReady(two.agent,true);
+  const id=(await newTicket(owner.agent,'Hai lần bàn giao')).body.id;
+  await Promise.all([dispatch(),dispatch()]);
+  expect((await owner.agent.get(tickets+'/'+id).expect(200)).body.assigneeId).toBe(one.id);
+  expect((await command(manager.agent,id,'transfer',{recipientId:two.id})).status).toBe(201);
+  expect((await command(manager.agent,id,'transfer',{recipientId:one.id})).status).toBe(201);
+  await two.agent.get(tickets+'/'+id).expect(404);
+  expect((await command(two.agent,id,'messages',{text:'Người phụ trách trước'})).status).toBe(404);
+  expect((await command(manager.agent,id,'messages',{text:'Quản lý'})).status).toBe(403);
+  expect((await command(owner.agent,id,'messages',{text:'Tệp',attachment:'ảnh.png'})).status).toBe(400);
+  const { body }=await manager.agent.get(tickets+'/'+id).expect(200);
+  expect(body.history.filter((row: {action:string})=>row.action==='TRANSFERRED')).toMatchObject([
+    { fromAssignee:one.id,toAssignee:two.id,fromName:'Nhân viên CSKH demo',toName:'Nhân viên thử' },
+    { fromAssignee:two.id,toAssignee:one.id,fromName:'Nhân viên thử',toName:'Nhân viên CSKH demo' },
+  ]);
+});

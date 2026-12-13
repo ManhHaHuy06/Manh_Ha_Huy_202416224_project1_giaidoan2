@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
-| Task đang thực hiện | Implement F08 trên codex/008-customer-support. T001–T005 đã kiểm chứng API, PostgreSQL và UI trên Compose. |
-| Thay đổi chưa commit | Không còn sau commit UI và ca trình duyệt F08. |
-| Bước tiếp theo | Kiểm chứng T005 trên Compose, rồi Converge và Acceptance Verification. |
+| Task đang thực hiện | F08 T001–T009 hoàn thành, qua cổng kỹ thuật. |
+| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F08. |
+| Bước tiếp theo | Tích hợp F08 vào main cục bộ, chạy hồi quy và mở F09. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07/F08 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -112,3 +112,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Migration Support đã áp dụng trên PostgreSQL test. Build/lint, hồi quy trước bổ sung ca F08 đạt 52/52 Jest và 2/2 Vitest. Bộ riêng F08 đạt 4/4 với FIFO/Least Workload, quyền chủ ticket/đơn, chuyển giao, khóa/mở khóa, chỉ văn bản và chủ ticket đóng. UI đang triển khai.
 
 - Chrome ca F08 trên Compose đạt 1/1. Worker tự phân công, hội viên/nhân viên trao đổi, nhân viên giải quyết và chủ ticket đóng. Kiểm tra viewport 360/768/1280 px.
+
+- F08 đã qua Converge và Acceptance Verification. Build/lint, Jest 57/57, Vitest 2/2, Chrome và Edge Compose 18/18. Ca PostgreSQL đối chiếu hai lần chuyển giao, khóa/mở khóa, FIFO/Least Workload và thời gian RESOLVED. [Bằng chứng F08](../specs/008-customer-support/quickstart.md)

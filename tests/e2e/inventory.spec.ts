@@ -31,7 +31,7 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await saveProduct.click();
   await expect(saveProduct).toHaveCount(0);
   const product = page.getByRole('row').filter({ hasText:itemName });
-  const next = page.getByRole('button', { name:'Trang Kế' });
+  const next = page.getByRole('button', { name:'Trang Kế', exact:true });
   while (!(await product.isVisible()) && await next.isVisible() && await next.isEnabled()) {
     await next.click();
   }
