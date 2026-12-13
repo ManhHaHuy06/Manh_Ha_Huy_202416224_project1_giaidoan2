@@ -13,6 +13,7 @@ const Membership = lazy(() => import('./Membership').then(module => ({ default: 
 const Directory = lazy(() => import('./Membership').then(module => ({ default: module.Directory })));
 
 const Campaigns = lazy(() => import('./Promotion').then(module => ({ default: module.Campaigns })));
+const PointOfSale = lazy(() => import('./PointOfSale').then(module => ({ default: module.PointOfSale })));
 const Delivery = lazy(() => import('./Delivery').then(module => ({ default: module.Delivery })));
 const ShoppingCart = lazy(() => import('./Sales').then(module => ({ default: module.ShoppingCart })));
 const OrderList = lazy(() => import('./Sales').then(module => ({ default: module.OrderList })));
@@ -134,6 +135,7 @@ function Landing() {
           {account.role === 'CUSTOMER' && <Link to="/hoi-vien">Hồ sơ và địa chỉ</Link>}
           {['SUPPORT_MANAGER','SUPPORT_STAFF','CASHIER'].includes(account.role) && <Link to="/tra-cuu-hoi-vien">Tra cứu hội viên</Link>}
           {account.role === 'SUPPORT_MANAGER' && <Link to="/nhan-vien">Danh sách nhân viên</Link>}
+          {account.role === 'CASHIER' && <Link to="/ban-tai-quay">Bán hàng tại quầy</Link>}
           {account.role === 'DELIVERY_STAFF' && <Link to="/giao-hang">Đơn giao hàng</Link>}
           {account.role === 'INVENTORY_STAFF' && <Link to="/ton-kho">Danh mục và tồn kho</Link>}
           {['CUSTOMER', 'CASHIER'].includes(account.role) && <Link to="/danh-muc">Xem danh mục</Link>}
@@ -172,6 +174,7 @@ export function App() {
     <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
     <Route path="/nhan-vien" element={<Directory staff />} />
     <Route path="/khuyen-mai" element={<Campaigns />} />
+    <Route path="/ban-tai-quay" element={<PointOfSale />} />
     <Route path="/giao-hang" element={<Delivery />} />
     <Route path="/gio-hang" element={<ShoppingCart />} />
     <Route path="/don-hang" element={<OrderList />} />

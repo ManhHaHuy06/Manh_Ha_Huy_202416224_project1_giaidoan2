@@ -16,8 +16,8 @@ type Detail = Summary & {
 };
 type Loyalty = {
   available: number; balance: number; held: number;
-  entries: { orderId: string; kind: string; points: number }[];
-  purchases: Summary[];
+  entries: { orderId: string; kind: string; points: number; channel: string }[];
+  purchases: (Summary & { channel: string })[];
 };
 
 const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
@@ -258,12 +258,12 @@ export function LoyaltyPage() {
       <h2>Lịch sử điểm</h2>
       {loyalty.entries.length === 0 && <p>Chưa có giao dịch điểm.</p>}
       {loyalty.entries.map(entry => <p key={entry.orderId + entry.kind}>
-        <Link to={'/don-hang/' + entry.orderId}>{entry.orderId.slice(0, 8)}</Link> · {entry.kind === 'EARN' ? '+' : '−'}{entry.points} điểm
+        {entry.channel === 'POS' ? 'Tại quầy ' + entry.orderId.slice(0, 8) : <Link to={'/don-hang/' + entry.orderId}>{entry.orderId.slice(0, 8)}</Link>} · {entry.kind === 'EARN' ? '+' : '−'}{entry.points} điểm
       </p>)}
       <h2>Đơn đã hoàn thành</h2>
       {loyalty.purchases.length === 0 && <p>Chưa có đơn hoàn thành.</p>}
       {loyalty.purchases.map(order => <p key={order.id}>
-        <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link> · {vnd(order.total)}
+        {order.channel === 'POS' ? 'Tại quầy ' + order.id.slice(0, 8) : <Link to={'/don-hang/' + order.id}>{order.id.slice(0, 8)}</Link>} · {vnd(order.total)}
       </p>)}
     </>}
   </SalesPage>;

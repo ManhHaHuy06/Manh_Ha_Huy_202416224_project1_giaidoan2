@@ -7,8 +7,8 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | Implement F07 trên codex/007-point-of-sale. T001–T004 đã kiểm chứng PostgreSQL. |
-| Thay đổi chưa commit | Không còn sau commit migration, checkout, đối soát và hóa đơn POS ở API. |
+| Task đang thực hiện | Implement F07 trên codex/007-point-of-sale. T001–T006 có bằng chứng API, PostgreSQL và trình duyệt. |
+| Thay đổi chưa commit | Không còn sau commit giao diện và ca trình duyệt POS. |
 | Bước tiếp theo | Hoàn thiện UI POS, kiểm chứng worker sau khởi động lại trên Compose và chạy Converge. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
@@ -97,3 +97,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Implement F07
 
 - Migration POS và API đã chạy PostgreSQL test. Build đạt, hồi quy trước ca POS 44/44 Jest và 2/2 Vitest. Suite riêng POS đạt 7/7 với khách vãng lai, quyền chủ hóa đơn, đồng ý dùng điểm, quyết toán 0 VNĐ, D11, hoàn khoản cũ và cạnh tranh tồn/điểm/lượt với online. T005 còn bằng chứng worker sau restart, T006 còn UI.
+- Compose chạy migration POS. Chrome ca POS 1/1 đạt với worker stop/start, thanh toán tiền mặt và chuyển khoản mô phỏng, hóa đơn và kiểm tra 360/768/1280 px. Tiếp theo Converge.
