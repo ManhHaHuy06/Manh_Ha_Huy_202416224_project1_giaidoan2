@@ -11,7 +11,7 @@
 - [x] T004 Implement COD exact settlement and D05-A failure transitions using F05 transactions. Cover E2E-01/02/08/10/29.
 
 ## UI and Acceptance
-- [ ] T005 Deliver employee UI and browser workflows for queue, own detail, COD and history.
+- [x] T005 Deliver employee UI and browser workflows for queue, own detail, COD and history.
 - [ ] T006 Run Converge, build, lint, PostgreSQL and browser regression, and record Acceptance Verification.
 
 T001 → T002 → T003/T004 → T005 → T006.
