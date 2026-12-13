@@ -83,7 +83,7 @@ Chỉ phường Hoàng Mai, Hai Bà Trưng, Đống Đa thuộc Hà Nội; phí 
 | D09 | Khách bị khóa không thực hiện thao tác xác thực mới; đơn cũ và hoàn tiền vẫn xử lý. Ticket RESOLVED không tự đóng kể cả khách bị khóa; hiển thị tồn đọng. |
 | D10 | Mô phỏng thanh toán có thành công/thất bại/thử lại; hoàn tiền có trạng thái lỗi và thử lại an toàn; chưa thu thì không hoàn. |
 | D11 | POS giữ hàng/điểm/lượt khi bắt đầu thanh toán; đề xuất timeout 15 phút cho lần thanh toán chưa xong, cần Clarify trước POS; không giải phóng nếu kết quả chưa được đối soát. |
-| D12 | Điều kiện khuyến mãi chốt tại tạo đơn/checkout POS; giữ lượt, hoàn lượt khi kết thúc không thành công; không hồi tố khi hết hạn. |
+| D12 | Điều kiện khuyến mãi chốt tại tạo đơn/checkout POS; giữ lượt, hoàn lượt khi kết thúc không thành công; không hồi tố khi hết hạn. F04-A (2026-12-13): từ chối hạ giới hạn xuống dưới lượt đã dùng + đang giữ của bất kỳ hội viên nào. |
 | D13 | Đánh giá hỗ trợ gắn toàn ticket; nếu thống kê theo người thì ghi nhận người giải quyết cuối cùng; không suy diễn hiệu suất cá nhân. |
 | D14 | Nhân viên trả đơn chỉ trước bắt đầu giao; ghi lịch sử nhận/trả; chỉ tính lần giao khi bắt đầu. Không hỗ trợ sửa đơn đã xác nhận. |
 | D15 | Không OTP và xác nhận điểm POS bằng lời nói là giới hạn bảo mật demo; chỉ dữ liệu giả lập. Không tự bổ sung cơ chế xác minh. |

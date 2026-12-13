@@ -1,0 +1,2 @@
+# F04 Quickstart
+Apply migrations and sign in as manager to create a current promotion. Use member preview with an active product and verify VND, cap, expiry, channel and minimum. Cashier preview with no member must show no offer. Run Jest for real PostgreSQL races, replay and limit-reduction rejection, and Playwright for administration and preview. Real order/POS acceptance E2E-21/22 waits F05/F07.

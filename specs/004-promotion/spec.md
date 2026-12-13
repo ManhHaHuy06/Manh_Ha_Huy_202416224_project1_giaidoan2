@@ -2,15 +2,21 @@
 
 **Feature Branch**: codex/004-promotion
 **Created**: 2026-12-13
-**Status**: Draft — chờ Clarify việc giảm giới hạn đã cam kết
+**Status**: Clarified — chính sách giảm giới hạn đã được chủ dự án duyệt
 **Input**: Baseline V1.1, Constitution 2.0.0, F02 và F03 làm nền.
+
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: Khi giảm giới hạn xuống dưới tổng đã dùng + đang giữ của bất kỳ hội viên nào, xử lý ra sao? → A: Từ chối lưu, giữ nguyên cấu hình hiện tại và mọi cam kết cũ. Cho lưu nếu mức mới bằng hoặc cao hơn tổng của từng hội viên và các điều kiện khác hợp lệ.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 — Quản lý chương trình khuyến mãi (P1)
 
 - **Given** quản lý CSKH, **When** tạo, cập nhật, kích hoạt hoặc ngừng chương trình với loại giảm, giá trị, mức trần nếu áp dụng, giá trị tiền hàng tối thiểu, thời gian, kênh và giới hạn lượt mỗi hội viên hợp lệ, **Then** lưu cấu hình; thay đổi áp dụng cho đánh giá ưu đãi mới. Chỉ quản lý có quyền ghi. (AT-PRO-01)
-- **Given** dữ liệu về điều kiện, giá trị, thời gian hoặc lượt không hợp lệ, **When** lưu, **Then** từ chối và không thay đổi chương trình. Cách xử lý đề nghị giảm giới hạn khi có lượt đã dùng hoặc đang giữ vượt mức mới thuộc Clarify. (UC-PRO-01)
+- **Given** dữ liệu về điều kiện, giá trị, thời gian hoặc lượt không hợp lệ, **When** lưu, **Then** từ chối và không thay đổi chương trình. Từ chối toàn bộ chỉnh sửa khi mức mới thấp hơn số lượt đã dùng cộng đang giữ của bất kỳ hội viên nào. Cấu hình, số lượt và snapshot cũ giữ nguyên. (UC-PRO-01)
 - **Given** đơn đã chốt ưu đãi, **When** chương trình thay đổi, ngừng hoặc hết hiệu lực, **Then** snapshot đơn đã chốt giữ nguyên. Kiểm chứng đầy đủ khi F05/F07 có luồng đặt đơn. (AT-PRO-01, D12)
 
 ### User Story 2 — Xem và chọn ưu đãi đủ điều kiện (P1)
@@ -40,15 +46,11 @@ Chương trình và cấu hình hiệu lực; hội viên; lượt ưu đãi đa
 
 - **SC-01** — Quản lý hoàn tất bốn thao tác hợp lệ, phản hồi lỗi rõ cho cấu hình sai và các vai trò khác bị từ chối khi gọi trực tiếp.
 - **SC-02** — Các ca đủ/không đủ điều kiện bao phủ ngưỡng tiền hàng, kênh, thời gian, khách vãng lai, lượt và mức giảm đã làm tròn.
-- **SC-03** — Kiểm tra cạnh tranh lượt trên PostgreSQL thật. Ghi rõ trạng thái chờ checkout thật E2E-21/F05 và vãng lai POS E2E-22/F07.
+- **SC-03** — Kiểm tra cạnh tranh lượt và cạnh tranh giữa giảm giới hạn với giữ lượt trên PostgreSQL thật. Ghi rõ trạng thái chờ checkout thật E2E-21/F05 và vãng lai POS E2E-22/F07.
 - **SC-04** — Nghiệm thu F04 có kết quả build, test quyền, UI quản lý và hồi quy. Giá trị snapshot đơn cũ được kiểm chứng khi đủ dependency.
 
 ## Assumptions
 
 F02 cung cấp hội viên và vai trò, F03 cung cấp danh mục/giá. Giỏ hàng, đơn, checkout POS và các trạng thái giao dịch đầy đủ thuộc các feature sau. F04 không tạo giao dịch bán hàng giả để biểu diễn chức năng chưa triển khai.
-
-## Clarify đang chờ
-
-Khi quản lý hạ giới hạn một chương trình xuống thấp hơn số lượt đã dùng + đang giữ của bất kỳ hội viên nào, baseline xác định bất biến và việc không hồi tố snapshot, nhưng chưa xác định hành vi chỉnh cấu hình trong tình huống này. Cần chốt với chủ dự án trước khi lập Plan cho chỉnh sửa giới hạn và xử lý cạnh tranh với giữ lượt. [Phát hiện F04](../../docs/agent-baseline-review.md)
 
 [Quyết định C03/C04, Q39, D03/D12](../../docs/12-business-decisions.md) · [BR](../../docs/04-business-rules.md) · [UC và AT](../../docs/08-use-case-specifications.md) · [Quyền](../../docs/11-permission-matrix.md) · [E2E](../../docs/16-review-and-acceptance.md) · [Truy vết UML](../../docs/uml/traceability.md) · [Khuyến mãi và điểm](../../docs/uml/activity/loyalty-promotion.md)

@@ -133,7 +133,7 @@
 - Yêu cầu: FR-PRO-01; quy tắc BR-PRO-01.
 - Tiền điều kiện: đúng quyền, đối tượng và trạng thái; PUBLIC/SYSTEM theo ma trận.
 - Luồng chính: Tạo/sửa/kích hoạt/ngừng; giảm cố định hoặc %, giới hạn giảm, đơn tối thiểu, kênh, thời gian, lượt mỗi hội viên.
-- Luồng thay thế/ngoại lệ: Điều kiện/giá trị/thời gian/lượt sai: từ chối.
+- Luồng thay thế/ngoại lệ: Điều kiện/giá trị/thời gian/lượt sai hoặc mức mới dưới lượt đã dùng + đang giữ của một hội viên: từ chối và giữ nguyên cấu hình.
 - Hậu điều kiện / nghiệm thu AT-PRO-01: Chương trình hợp lệ; đơn cũ giữ snapshot; không ưu đãi khách vãng lai.
 - Khi thất bại: không ghi hiệu ứng thành công; đối soát khoản thu nếu phát sinh.
 

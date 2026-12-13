@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 3899ef7, đã tích hợp F01, F02, F03. |
-| Task đang chờ | Clarify F04 trên codex/004-promotion: xử lý giảm giới hạn dưới số lượt đã dùng + đang giữ. |
-| Thay đổi chưa commit | Không có sau commit Specify F04. Chưa tạo mã nguồn F04. |
-| Bước tiếp theo | Ghi quyết định của chủ dự án vào Clarify F04 rồi tiếp tục Plan. F05–F10 chưa đủ dependency. |
+| Task đang thực hiện | F04 T001–T002. F04-A được chủ dự án xác nhận; Clarify, Plan, Checklist, Tasks và Analyze đã hoàn thành. |
+| Thay đổi chưa commit | Đang chốt hồ sơ kỹ thuật F04; chưa có mã nguồn F04. |
+| Bước tiếp theo | Implement F04, kiểm tra cạnh tranh cùng PostgreSQL, chạy Converge và Quality Gate. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -33,12 +33,12 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 
 ## Quyết định và dependency
 
-F04 còn câu hỏi giảm giới hạn khi có cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
+F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi trong [spec F04](../specs/004-promotion/spec.md). F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md). D07-A đã được chủ dự án xác nhận tại F02, D11 tại F07. Giữ nguyên Baseline V1.1 và [kiến trúc đã duyệt](architecture-decisions.md).
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
-| F04 | F02, F03 | Specify xong; Clarify chờ chính sách giảm giới hạn. |
+| F04 | F02, F03 | F04-A đã chốt; đang Implement. |
 | F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
