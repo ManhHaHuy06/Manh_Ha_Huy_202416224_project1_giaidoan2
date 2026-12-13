@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ đã tích hợp F01 tại `9d100a4` và F03 tại `0b8714c`. |
-| Task đang thực hiện | F02 Implement T004–T008; bản thiết kế và D07-A đã chốt tại e815c7c. |
-| Thay đổi chưa commit | Sau mốc API, còn giao diện F02 và Playwright đang kiểm chứng. |
-| Bước tiếp theo | Hoàn tất Compose/Playwright, Converge và Quality Gate F02 rồi mới tích hợp main. |
+| Task đang thực hiện | F02 đạt Acceptance Verification kỹ thuật, đang tích hợp cục bộ; sau đó tiếp tục F04. |
+| Thay đổi chưa commit | Không có sau commit nghiệm thu F02. |
+| Bước tiếp theo | Hồi quy main sau tích hợp F02, sau đó Specify/Clarify F04. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -17,7 +17,7 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Feature | Task và commit đã hoàn thành | Kết quả |
 | --- | --- | --- |
 | F01 Foundation & Authentication | T001–T003 workspace/migration `ba5d20e`; T004–T009 AUTH `d1ef2b6`; T010–T013 Compose và Converge `d3cb715`; Acceptance Verification `9d100a4`. | Build/typecheck, PostgreSQL 17 migration/seed, Jest 10/10, Vitest 2/2, Edge local 10/10, Chrome Compose 10/10. Xác minh bootstrap lặp, khởi động lại API/DB, test corpus và hồi quy sau tích hợp. |
-| F02 Membership & Staff | Specify tại `19a2ba3`, chủ dự án đã chốt D07-A. | 8 FR/UC/AT được truy vết. Khóa khẩn cấp xử lý ngoài ứng dụng. Migration PostgreSQL đã áp dụng, build và 19 ca Jest đã chạy đạt. |
+| F02 Membership & Staff | Specify tại `19a2ba3`, chủ dự án đã chốt D07-A. | T001–T008 hoàn tất. D07-A và Plan e815c7c, API 62cb16a, UI 491c095. Migration, build/typecheck, Jest 19/19, Vitest 2/2, Edge Compose 13/13. E2E-18 đạt; E2E-28 phần phiên đạt. |
 | F03 Inventory & Catalog | Spec/Plan/Analyze `34aab4c`; T001–T003 và API/PG `294e67d`; UI/E2E `d436c2a`; Converge T010 và Acceptance Verification `0b8714c`. | Build/typecheck, Jest 14/14 gồm F01 và F03, Vitest 2/2, Chrome và Edge Compose 11/11. Đã xác minh quyền, tra cứu, tồn và hai cập nhật cạnh tranh trên PostgreSQL. Hồi quy sau fast-forward main: build, Jest 14/14, Vitest 2/2 và Chrome Compose 11/11 đều đạt. |
 
 Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-auth/quickstart.md) và [F03](../specs/003-inventory-catalog/quickstart.md). Cấu hình demo ở `.env` bị Git ignore. Compose dùng volume riêng theo project, PostgreSQL dev bind loopback. Node 24.24.0 dùng bản phân phối chính thức, trong phiên này giải nén vào thư mục TEMP `supermarket-node-24.24.0`. Lệnh vận hành và định danh demo xem [README](../README.md#chạy-f01).
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F03 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -37,8 +37,8 @@ F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md)
 
 | Feature còn lại | Phụ thuộc | Việc tiếp tục |
 | --- | --- | --- |
-| F02 | F01 | D07-A đã ghi trong spec; tiếp tục workflow. |
-| F04 | F02, F03 | Chờ hoàn thành F02. |
+| F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đầy đủ chờ F05. |
+| F04 | F02, F03 | Tiếp tục Specify và Clarify F04. |
 | F05 | F02, F03, F04 | Chờ các nguồn dữ liệu bán hàng. |
 | F06 | F05 | Chờ đơn và thanh toán. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
@@ -46,6 +46,6 @@ F01-C01–C10 đã chốt trong [spec F01](../specs/001-foundation-auth/spec.md)
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright, E2E-15 đạt qua HTTP với fixture giữ hàng và E2E-27 đạt qua HTTP và UI. 31 ca còn lại chưa chạy. E2E-18 chờ quản trị nhân viên F02. E2E-28 cần khóa hội viên F02 và đơn/hoàn tiền ở F05 để chạy đầy đủ. Snapshot giá và tự động xuất bán sẽ được kiểm chứng ở feature bán hàng tương ứng. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright, E2E-15 đạt qua HTTP với fixture giữ hàng và E2E-27 đạt qua HTTP và UI. E2E-18 đạt trên API. 30 ca còn lại chưa được xác nhận đầy đủ. E2E-28 cần khóa hội viên F02 và đơn/hoàn tiền ở F05 để chạy đầy đủ. Snapshot giá và tự động xuất bán sẽ được kiểm chứng ở feature bán hàng tương ứng. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
