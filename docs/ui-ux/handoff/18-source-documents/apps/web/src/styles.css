@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #182b22; background: #f4f7f4; }
+.entry { display: grid; grid-template-columns: minmax(19rem, 1fr) 1.35fr; min-height: 100dvh; }
+.entry-brand { background: #153c2e; color: white; padding: clamp(2rem, 8vw, 7rem); display: grid; align-content: center; justify-content: start; }
+.brand-mark { display: inline-grid; place-content: center; width: 52px; height: 52px; border-radius: 14px; color: #153c2e; background: #b9e6a5; font-size: 18px; font-weight: 750; }
+.entry-brand p { max-width: 9em; font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.04; font-weight: 670; letter-spacing: -.045em; margin: 24px 0 0; }
+.entry-content { display: grid; place-items: center; padding: clamp(1.25rem, 6vw, 5rem); }
+.entry-form { width: min(100%, 400px); }
+h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 1.5rem; }
+.entry-form form { margin: 1.25rem 0 1rem; }
+.entry-form a { color: #206b4b; font-weight: 600; }
+.workspace { min-height: 100dvh; }
+.workspace-header { display: flex; align-items: center; gap: 12px; padding: 14px max(20px, calc((100% - 1000px) / 2)); background: #153c2e; color: white; font-weight: 650; }
+.workspace-header .brand-mark { width: 36px; height: 36px; border-radius: 8px; font-size: 14px; }
+.workspace-content { max-width: 1000px; margin: clamp(2rem, 7vw, 5rem) auto; padding: 0 20px; }
+.identity, .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0; }
+.password-form { max-width: 440px; background: white; padding: 1.25rem; border: 1px solid #dce9de; border-radius: 12px; }
+@media (max-width: 700px) {
+  .entry { display: block; }
+  .entry-brand { display: flex; gap: 12px; align-items: center; padding: 1.25rem; }
+  .entry-brand p { font-size: 1.25rem; margin: 0; max-width: none; }
+  .entry-content { padding-top: 2.5rem; }
+}
+
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin-top: 16px; }

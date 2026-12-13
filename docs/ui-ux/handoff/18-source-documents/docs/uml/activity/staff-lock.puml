@@ -1,0 +1,18 @@
+@startuml
+title Khóa tài khoản nhân viên
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Quản lý yêu cầu khóa tài khoản;
+if (Còn công việc?) then (Có)
+:Bàn giao hoặc hoàn tất trước khóa thông thường;
+else (Không)
+:Kiểm tra quyền và vai trò;
+endif
+if (Đủ điều kiện khóa thông thường?) then (Có)
+:Khóa và thu hồi phiên;
+else (Không)
+:Từ chối;
+endif
+stop
+@enduml

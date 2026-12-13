@@ -1,0 +1,44 @@
+@startuml
+title Use Case — sales
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+left to right direction
+actor "Khách hàng" as CUSTOMER
+actor "Quản lý CSKH" as SUPPORT_MANAGER
+actor "Nhân viên vận chuyển" as DELIVERY_STAFF
+actor "Thu ngân" as CASHIER
+rectangle "Supermarket CRM" {
+usecase "UC-PRO-01\nQuản lý chương trình" as UC_PRO_01
+usecase "UC-PRO-02\nTra cứu và chọn ưu đãi" as UC_PRO_02
+usecase "UC-CART-01\nQuản lý giỏ" as UC_CART_01
+usecase "UC-ORD-01\nĐặt hàng" as UC_ORD_01
+usecase "UC-ORD-02\nTheo dõi đơn" as UC_ORD_02
+usecase "UC-ORD-03\nHủy đơn" as UC_ORD_03
+usecase "UC-ORD-04\nHết hạn thanh toán" as UC_ORD_04
+note right of UC_ORD_04 : Tác vụ nội bộ hệ thống
+usecase "UC-PAY-01\nThanh toán online" as UC_PAY_01
+note right of UC_PAY_01 : Tác vụ nội bộ hệ thống
+usecase "UC-PAY-02\nGhi nhận COD" as UC_PAY_02
+usecase "UC-PAY-03\nHoàn tiền" as UC_PAY_03
+note right of UC_PAY_03 : Tác vụ nội bộ hệ thống
+usecase "UC-LOY-01\nTính và sử dụng điểm" as UC_LOY_01
+note right of UC_LOY_01 : Tác vụ nội bộ hệ thống
+usecase "UC-LOY-02\nQuyết toán điểm" as UC_LOY_02
+note right of UC_LOY_02 : Tác vụ nội bộ hệ thống
+usecase "UC-LOY-03\nGiải phóng điểm" as UC_LOY_03
+note right of UC_LOY_03 : Tác vụ nội bộ hệ thống
+usecase "UC-LOY-04\nXem điểm và lịch sử mua" as UC_LOY_04
+}
+SUPPORT_MANAGER -- UC_PRO_01
+CUSTOMER -- UC_PRO_02
+CASHIER -- UC_PRO_02
+CUSTOMER -- UC_CART_01
+CUSTOMER -- UC_ORD_01
+CUSTOMER -- UC_ORD_02
+CUSTOMER -- UC_ORD_03
+CUSTOMER -- UC_PAY_01
+DELIVERY_STAFF -- UC_PAY_02
+CUSTOMER -- UC_LOY_01
+CASHIER -- UC_LOY_01
+CUSTOMER -- UC_LOY_04
+@enduml

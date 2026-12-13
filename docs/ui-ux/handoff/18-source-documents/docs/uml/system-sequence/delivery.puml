@@ -1,0 +1,18 @@
+@startuml
+title System Sequence — delivery
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+actor "Nhân viên vận chuyển" as A
+participant "Hệ thống" as S
+A -> S : Nhận đơn chờ
+S --> A : Thành công độc quyền hoặc từ chối
+A -> S : Bắt đầu giao nếu không trả đơn
+S --> A : SHIPPING
+alt Xác nhận giao thành công
+A -> S : Xác nhận kết quả, nhập số tiền nếu COD
+S --> A : Hoàn thành hoặc từ chối nếu điều kiện thanh toán chưa đủ
+else Xác nhận giao thất bại
+A -> S : Gửi lý do và xác nhận hàng đã về kho
+S --> A : Nếu hàng đã về, chờ giao lại hoặc kết thúc; nếu chưa, từ chối
+end
+@enduml

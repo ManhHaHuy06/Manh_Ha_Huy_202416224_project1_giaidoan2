@@ -1,0 +1,51 @@
+@startuml
+title Mô hình miền — sales
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+class Cart
+class CartItem
+class Category
+class Customer
+class Delivery
+class Employee
+class Inventory
+class InventoryMovement
+class LoyaltyAccount
+class Order
+class OrderItem
+class OrderPromotion
+class PaymentAttempt
+class PointReservation
+class PointTransaction
+class Product
+class Promotion
+class PromotionUsage
+class Refund
+class StatusHistory
+class StockReservation
+Category "1" -- "0..*" Product
+Product "1" -- "1" Inventory
+Inventory "1" -- "0..*" InventoryMovement
+Customer "1" -- "0..1" Cart
+Cart "1" -- "0..*" CartItem
+CartItem "*" -- "1" Product
+Customer "0..1" -- "0..*" Order
+Order "1" -- "1..*" OrderItem
+OrderItem "*" -- "1" Product
+OrderItem "1" -- "0..1" StockReservation
+Inventory "1" -- "0..*" StockReservation
+Order "1" -- "0..*" PaymentAttempt
+PaymentAttempt "1" -- "0..1" Refund
+Order "1" -- "0..2" Delivery
+Delivery "*" -- "0..1" Employee
+Order "1" -- "0..1" OrderPromotion
+Promotion "1" -- "0..*" OrderPromotion
+OrderPromotion "1" -- "1" PromotionUsage
+Customer "1" -- "0..*" PromotionUsage
+Customer "1" -- "1" LoyaltyAccount
+LoyaltyAccount "1" -- "0..*" PointTransaction
+LoyaltyAccount "1" -- "0..*" PointReservation
+Order "1" -- "0..1" PointReservation
+Order "1" -- "0..*" PointTransaction
+Order "1" -- "0..*" StatusHistory
+@enduml

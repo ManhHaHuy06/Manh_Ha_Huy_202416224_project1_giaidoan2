@@ -1,0 +1,15 @@
+@startuml
+title Biến động tồn kho
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Nhân viên chọn sản phẩm và loại biến động;
+:Nhập lượng thay đổi và lý do;
+if (Hợp lệ và tồn mới >= tồn giữ?) then (Có)
+:Ghi biến động và cập nhật tồn nguyên tử;
+else (Không)
+:Từ chối;
+endif
+:Hiển thị khả dụng và cảnh báo theo ngưỡng;
+stop
+@enduml

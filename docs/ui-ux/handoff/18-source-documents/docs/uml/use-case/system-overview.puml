@@ -1,0 +1,63 @@
+@startuml
+title Use Case tổng thể (nhóm mục tiêu)
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+left to right direction
+actor "Khách hàng" as CUSTOMER
+actor "Nhân viên CSKH" as SUPPORT_STAFF
+actor "Quản lý CSKH" as SUPPORT_MANAGER
+actor "Nhân viên vận chuyển" as DELIVERY_STAFF
+actor "Thu ngân" as CASHIER
+actor "Nhân viên hàng hóa" as INVENTORY_STAFF
+actor "Khách chưa xác thực" as PUBLIC
+rectangle "Supermarket CRM" {
+usecase "Xác thực" as G_AUTH
+usecase "Hội viên" as G_MEM
+usecase "Nhân viên" as G_STF
+usecase "Hàng hóa" as G_INV
+usecase "Tra cứu sản phẩm" as G_PRD
+usecase "Khuyến mãi" as G_PRO
+usecase "Giỏ hàng" as G_CART
+usecase "Đơn online" as G_ORD
+usecase "Thanh toán" as G_PAY
+usecase "Bán tại quầy" as G_POS
+usecase "Vận chuyển" as G_DLV
+usecase "Điểm" as G_LOY
+usecase "CSKH" as G_SUP
+usecase "Đánh giá" as G_REV
+usecase "Thống kê" as G_RPT
+}
+CASHIER -- G_AUTH
+CASHIER -- G_LOY
+CASHIER -- G_MEM
+CASHIER -- G_POS
+CASHIER -- G_PRD
+CASHIER -- G_PRO
+CUSTOMER -- G_AUTH
+CUSTOMER -- G_CART
+CUSTOMER -- G_LOY
+CUSTOMER -- G_MEM
+CUSTOMER -- G_ORD
+CUSTOMER -- G_PAY
+CUSTOMER -- G_PRO
+CUSTOMER -- G_REV
+CUSTOMER -- G_SUP
+DELIVERY_STAFF -- G_AUTH
+DELIVERY_STAFF -- G_DLV
+DELIVERY_STAFF -- G_PAY
+INVENTORY_STAFF -- G_AUTH
+INVENTORY_STAFF -- G_INV
+PUBLIC -- G_MEM
+PUBLIC -- G_PRD
+SUPPORT_MANAGER -- G_AUTH
+SUPPORT_MANAGER -- G_MEM
+SUPPORT_MANAGER -- G_PRO
+SUPPORT_MANAGER -- G_REV
+SUPPORT_MANAGER -- G_RPT
+SUPPORT_MANAGER -- G_STF
+SUPPORT_MANAGER -- G_SUP
+SUPPORT_STAFF -- G_AUTH
+SUPPORT_STAFF -- G_MEM
+SUPPORT_STAFF -- G_REV
+SUPPORT_STAFF -- G_SUP
+@enduml

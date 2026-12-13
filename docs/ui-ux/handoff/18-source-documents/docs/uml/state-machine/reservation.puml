@@ -1,0 +1,10 @@
+@startuml
+title Trạng thái — reservation
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> HELD
+HELD --> CONSUMED : đơn hoàn thành
+HELD --> RELEASED : hủy / thất bại cuối
+CONSUMED --> [*]
+RELEASED --> [*]
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title Hủy đơn và hoàn tiền
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Chủ đơn yêu cầu hủy hoặc hệ thống hết hạn;
+if (Điều kiện hủy hợp lệ?) then (Có)
+:Chuyển CANCELLED nguyên tử;
+:Giải phóng hàng, điểm, lượt đúng một lần;
+if (Có khoản thu cần hoàn?) then (Có)
+:Tạo nghĩa vụ hoàn toàn bộ gồm phí;
+:Thử hoàn mô phỏng; lưu kết quả;
+else (Không)
+:Không tạo hoàn tiền;
+endif
+else (Không)
+:Từ chối hủy;
+endif
+stop
+@enduml

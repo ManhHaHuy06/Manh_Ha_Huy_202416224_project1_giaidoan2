@@ -1,0 +1,13 @@
+@startuml
+title Trạng thái — ticket
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+[*] --> OPEN
+OPEN --> IN_PROGRESS : tự phân công
+IN_PROGRESS --> WAITING_CUSTOMER
+WAITING_CUSTOMER --> IN_PROGRESS : khách phản hồi
+IN_PROGRESS --> RESOLVED : ghi kết quả
+RESOLVED --> IN_PROGRESS : khách yêu cầu xử lý lại
+RESOLVED --> CLOSED : khách xác nhận
+CLOSED --> [*]
+@enduml

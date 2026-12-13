@@ -1,0 +1,45 @@
+@startuml
+title Bán hàng tại quầy
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+start
+:Thu ngân chọn hàng theo mã/mã vạch;
+if (Có hội viên?) then (Có)
+:Tra cứu định danh tối thiểu;
+:Chọn ưu đãi và điểm nếu đủ điều kiện;
+:Ghi nhận đồng ý bằng lời nếu dùng điểm;
+else (Không)
+:Không ưu đãi, không điểm;
+endif
+:Kiểm tra và giữ tài nguyên nguyên tử;
+if (Giữ thành công?) then (Có)
+:Bắt đầu tính 15 phút từ khi giữ thành công;
+:Thanh toán tiền mặt/chuyển khoản mô phỏng;
+if (Thành công?) then (Có)
+:COMPLETED, quyết toán, lưu hóa đơn;
+else (Không)
+if (Chưa rõ kết quả tại mốc 15 phút?) then (Có)
+:Chờ đối soát, giữ tài nguyên và chặn thu lại;
+endif
+:Chỉ thu ngân lập giao dịch đang hoạt động ghi số tiền mặt thực nhận;
+:Đối soát chuyển khoản theo kết quả cuối của đúng lần thu;
+if (Có đủ căn cứ?) then (Có)
+if (Xác nhận chưa thu?) then (Có)
+:Đóng lần thu và giải phóng cả ba tài nguyên;
+:Nếu thử lại, kiểm tra dữ liệu hiện hành rồi giữ và tạo lần thu mới;
+if (Lần thu đã đóng có khoản chuyển khoản đến muộn?) then (Có)
+:Ghi khoản ngoại lệ và tự hoàn đủ đúng một lần;
+:Giữ nguyên lần thu mới, không tạo hóa đơn;
+endif
+else (Đã thu đủ)
+:Quyết toán và ghi một hóa đơn;
+endif
+else (Chưa)
+:Tiếp tục Chờ đối soát và giữ tài nguyên;
+endif
+endif
+else (Không)
+:Từ chối, không giữ một phần;
+endif
+stop
+@enduml

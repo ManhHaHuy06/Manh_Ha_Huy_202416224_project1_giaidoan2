@@ -1,0 +1,18 @@
+@startuml
+title Mô hình miền — identity
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+class Account
+class Address
+class Customer
+class DeliveryZone
+class Employee
+class LoyaltyAccount
+class Role
+Account "*" -- "1" Role
+Account "1" -- "0..1" Customer
+Account "1" -- "0..1" Employee
+Customer "1" -- "0..*" Address
+Address "*" -- "1" DeliveryZone
+Customer "1" -- "1" LoyaltyAccount
+@enduml

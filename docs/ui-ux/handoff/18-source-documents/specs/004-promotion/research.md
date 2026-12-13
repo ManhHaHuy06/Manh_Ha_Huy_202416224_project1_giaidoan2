@@ -1,0 +1,5 @@
+# F04 Research
+- PostgreSQL campaign row lock is the shared serialization anchor for admin configuration, holds, consume and release. Read/check totals after acquiring the lock. A policy based only on an unlocked count could accept both a reduction and an incompatible hold. [PostgreSQL row locks](https://www.postgresql.org/docs/17/explicit-locking.html)
+- Each hold stores order reference, member, channel, time, subtotal, discount and pinned campaign details. Unique order reference prevents two programs for an order. Released rows stay for replay safety. Completed or refunded rows are never silently overwritten.
+- C03 and the one membership tier govern audience. F04 preview uses real sellable SKU IDs and positive integer quantities, derives subtotal from DB prices and never writes order or usage. Checkout will call the module in the same transaction as stock/point reservation.
+- Times are a half-open interval [start,end). VND math uses integer basis points and a cap with floor rounding. Clamp discount to the merchandise subtotal; loyalty and delivery pricing remain with order features.
