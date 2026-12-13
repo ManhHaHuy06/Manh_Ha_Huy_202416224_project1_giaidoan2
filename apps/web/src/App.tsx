@@ -8,6 +8,10 @@ import { useSessionActivity } from './useSessionActivity';
 const Inventory = lazy(() => import('./Inventory').then(module => ({ default: module.Inventory })));
 const Catalog = lazy(() => import('./Catalog').then(module => ({ default: module.Catalog })));
 
+const RegisterMember = lazy(() => import('./Membership').then(module => ({ default: module.RegisterMember })));
+const Membership = lazy(() => import('./Membership').then(module => ({ default: module.Membership })));
+const Directory = lazy(() => import('./Membership').then(module => ({ default: module.Directory })));
+
 const destinations: Record<string, string> = {
   CUSTOMER: 'Mua sắm',
   SUPPORT_STAFF: 'Chăm sóc khách hàng',
@@ -62,7 +66,7 @@ function Login({ portal }: { portal: Portal }) {
         <Link to={loginPath(customer ? 'staff' : 'customer')}>
           {customer ? 'Dành cho nhân viên và quản lý' : 'Dành cho hội viên'}
         </Link>
-        {customer && <p style={{ marginTop: 12 }}><Link to="/danh-muc">Xem danh mục mua sắm</Link></p>}
+        {customer && <p style={{ marginTop: 12 }}><Link to="/danh-muc">Xem danh mục mua sắm</Link> · <Link to="/dang-ky">Đăng ký hội viên</Link></p>}
       </div>
     </section>
   </main>;
@@ -116,6 +120,9 @@ function Landing() {
       {account && <>
         <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
         <div className="actions">
+          {account.role === 'CUSTOMER' && <Link to="/hoi-vien">Hồ sơ và địa chỉ</Link>}
+          {['SUPPORT_MANAGER','SUPPORT_STAFF','CASHIER'].includes(account.role) && <Link to="/tra-cuu-hoi-vien">Tra cứu hội viên</Link>}
+          {account.role === 'SUPPORT_MANAGER' && <Link to="/nhan-vien">Danh sách nhân viên</Link>}
           {account.role === 'INVENTORY_STAFF' && <Link to="/ton-kho">Danh mục và tồn kho</Link>}
           {['CUSTOMER', 'CASHIER'].includes(account.role) && <Link to="/danh-muc">Xem danh mục</Link>}
           <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
@@ -145,6 +152,10 @@ export function App() {
     <Route path="/ton-kho" element={<Inventory />} />
     <Route path="/danh-muc" element={<Catalog />} />
     <Route path="/danh-muc/:id" element={<Catalog />} />
+    <Route path="/dang-ky" element={<RegisterMember />} />
+    <Route path="/hoi-vien" element={<Membership />} />
+    <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
+    <Route path="/nhan-vien" element={<Directory staff />} />
     <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
   </Routes></Suspense>;
 }

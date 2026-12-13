@@ -439,7 +439,7 @@
 - Yêu cầu: FR-STF-02; quy tắc BR-STF-01.
 - Kích hoạt: tác nhân yêu cầu thực hiện khóa và mở khóa hoặc sự kiện nghiệp vụ tương ứng.
 - Luồng chính: Kiểm tra công việc còn phụ trách, cập nhật trạng thái và phiên.
-- Luồng thay thế/ngoại lệ: Còn đơn/ticket: từ chối khóa cho đến xử lý.
+- Luồng thay thế/ngoại lệ: Còn đơn/ticket: từ chối khóa cho đến khi bàn giao hoặc hoàn tất. D07-A đưa tình huống khẩn cấp ra ngoài ứng dụng.
 - Hậu điều kiện / nghiệm thu AT-STF-02: Không mất lịch sử, phiên khóa không còn truy cập.
 - Khi thất bại: không ghi nhận hiệu ứng nghiệp vụ thành công; lưu lỗi có thể truy vết nếu cần.
 
