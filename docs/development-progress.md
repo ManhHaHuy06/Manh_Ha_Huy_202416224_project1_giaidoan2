@@ -212,3 +212,10 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Code và test tại 2f74fd9. 81/81 operation OpenAPI khớp handoff, 226 điều khiển nguồn đã đối chiếu, 160 liên hệ FR trong ledger và 37/37 biến thể route-vai trò có ảnh. Hồi quy lint/build, Jest 67/67, Vitest 2/2, Chrome và Edge 21/21.
 - Sau khi xem ảnh thực, đã chuyển hàng chờ/lịch sử giao sang bảng, thao tác giao và hóa đơn sang drawer, gom điều hướng tài khoản và thêm phân bố M09 từ số liệu server. Đã xử lý tràn topbar ở viewport 360px và đồng bộ thao tác test khuyến mãi với lúc form đóng.
 - Ảnh local tại D:/UI_UX_Redesign_V2_Preview/index.html. [Converge](../specs/ui-ux-redesign/convergence.md) · [34 tình huống](ui-ux/redesign/traceability/baseline-E2E.csv). Chưa đo NFR-01 và chưa xác minh trực quan mọi tổ hợp trạng thái hiếm. Chờ nghiệm thu trực tiếp trước tích hợp; F11 chưa bắt đầu.
+
+## Desktop V3 — checkpoint Phase 0
+
+- Nhánh `codex/ui-ux-redesign`. Nguồn V3 và handoff đã push tại `5522ac3`. [Danh mục loại trừ](ui-ux/handoff/MANIFEST.md) dẫn tới ảnh và mã snapshot từ mốc handoff.
+- [Artifact Phase 0–2](../specs/ui-ux-redesign-v3/spec.md) ghi phạm vi, Clarify của chủ dự án, plan, checklist, task và đối chiếu ban đầu. Task đang xử lý là T002/T003. Còn phải đối chiếu các dòng action và kiểm chứng runtime trước khi đánh dấu Phase 0 hoàn tất.
+- CI #33 lỗi heading hóa đơn sau xác nhận tiền mặt, CI #34 thành công ở commit chỉ thay tài liệu. Ca POS trên Compose local pass 3/3 baseline. Sau khi bổ sung assertion, local pass 1/1 với POST cash trả 201 và invoiceId, GET cùng lần thu trả COMPLETED/PAID cùng invoiceId, heading hóa đơn và trạng thái hiển thị đúng. Trace ngoài Git tại `%TEMP%/crm-v3-pos-verification`. Nguyên nhân lần #33 chưa tái hiện. Không coi phép thử thành công là bản sửa.
+- Tiếp tục hoàn tất T002/T003 và giữ thứ tự Phase 1 shell, Phase 2 Helpdesk. Cổng chủ dự án nghiệm thu trực tiếp vẫn áp dụng. Backend, main và F11 ngoài phạm vi.

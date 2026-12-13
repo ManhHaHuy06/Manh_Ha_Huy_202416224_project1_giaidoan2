@@ -39,9 +39,20 @@ test('F07 cashier issues guest invoices for cash and simulated transfer', async 
   await add();
   await page.getByRole('button', { name: 'Bắt đầu thanh toán' }).click();
   await page.getByLabel('Tiền mặt thực nhận').fill('60000');
+  const cashResult = page.waitForResponse(response =>
+    new URL(response.url()).pathname.endsWith('/cash') && response.request().method() === 'POST',
+  );
   await page.getByRole('button', { name: 'Ghi nhận tiền mặt' }).click();
+  const cash = await cashResult;
+  expect(cash.status(), 'Kết quả ghi nhận tiền mặt').toBe(201);
+  const { invoiceId } = await cash.json();
+  expect(invoiceId).toEqual(expect.any(String));
   await expect(page.getByRole('heading', { name: 'Chi tiết hóa đơn' })).toBeVisible();
   await expect(page.getByText('Thanh toán · Đã thanh toán')).toBeVisible();
+  const attemptUrl = cash.url().replace(/\/cash$/, '');
+  const attempt = await page.request.get(attemptUrl);
+  expect(attempt.ok()).toBeTruthy();
+  expect(await attempt.json()).toMatchObject({ invoiceId, status: 'COMPLETED', paymentStatus: 'PAID' });
 
   await add();
   await page.getByLabel('Phương thức thu').click();
