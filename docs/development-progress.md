@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 177cc68, tích hợp F01–F05. |
-| Task đang thực hiện | Implement F06 trên codex/006-delivery-cod. T001–T005 đã kiểm chứng API, PostgreSQL và UI trên Compose. |
-| Thay đổi chưa commit | Không còn sau commit UI và ca trình duyệt F06. |
-| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Converge, chạy toàn bộ hồi quy và Acceptance Verification. |
+| Task đang thực hiện | F06 T001–T007 hoàn thành và đạt cổng kỹ thuật. |
+| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F06. |
+| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Tích hợp main cục bộ và hồi quy trước khi bắt đầu Specify F07. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -40,7 +40,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F02 | F01 | Đã qua cổng kỹ thuật. E2E-28 đã kiểm chứng trên API/PostgreSQL tại F05. |
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
-| F06 | F05 | Đã Clarify D05-A, checklist đặc tả đạt 9/9. |
+| F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
 | F07 | F05 | Chờ nền tảng bán hàng và quyết định D11. |
 | F08 | F02, F05 | Chờ hội viên, nhân viên và đơn. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
@@ -85,3 +85,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Migration Delivery đã áp dụng và kiểm tra down/up trong giao dịch PostgreSQL test. Build, lint, Jest 43/43 và Vitest 2/2 đạt. Đã kiểm tra nhận độc quyền, quyền sai vai trò/chủ thể, D07 khi còn việc, trả đơn, COD thiếu và đủ, quyết toán lặp, D05-A trước/sau khi hàng về, khách hủy sau lỗi lần đầu và hoàn sau lỗi cuối. Compose vẫn chạy mã F05 tại mốc API.
 
 - Compose đã áp dụng migration và browser Chrome F06 đạt 1/1. Ca kiểm tra hàng chờ, thông tin sau nhận, COD thiếu/đủ, xác nhận hàng về kho và kích thước 360/768/1280 px.
+
+- F06 qua Converge và Acceptance Verification. Build/lint, Jest 44/44, Vitest 2/2, Chrome/Edge Compose 16/16 mỗi trình duyệt. Đã kiểm chứng E2E-01/02/08/09/10/23/29 ở HTTP/PostgreSQL. PlantUML render activity, trạng thái đơn và trình tự giao. [Bằng chứng F06](../specs/006-delivery-cod/quickstart.md)

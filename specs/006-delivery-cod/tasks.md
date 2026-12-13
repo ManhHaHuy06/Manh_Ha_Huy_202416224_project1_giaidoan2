@@ -12,6 +12,10 @@
 
 ## UI and Acceptance
 - [x] T005 Deliver employee UI and browser workflows for queue, own detail, COD and history.
-- [ ] T006 Run Converge, build, lint, PostgreSQL and browser regression, and record Acceptance Verification.
+- [x] T006 Run Converge, build, lint, PostgreSQL and browser regression, and record Acceptance Verification.
 
 T001 → T002 → T003/T004 → T005 → T006.
+
+## Phase 5: Convergence
+
+- [x] T007 Check actual concurrent D07-A lock/claim and reject a mismatched COD amount on an already completed assignment while preserving idempotent matching replay. [D07-A, FR-DLV-03, FR-PAY-02, NFR-05]

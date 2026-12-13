@@ -166,6 +166,9 @@ it.each(['COD','PREPAID'])('E2E-01/02/10: verifies %s settlement under replay', 
     action(courier, assigned, 'complete', payload), action(courier, assigned, 'complete', payload),
   ]);
   expect(completed.map(res => res.status)).toEqual([201, 201]);
+  if (method === 'COD') {
+    expect((await action(courier, assigned, 'complete', { codReceived: total - 1 })).status).toBe(409);
+  }
   expect((await customer.get(path).expect(200)).body).toMatchObject({ status: 'COMPLETED', paymentStatus: 'PAID' });
   const [stock] = await db.query('SELECT held,on_hand FROM inventory_products WHERE id=$1', [productId]);
   expect(stock).toEqual({ held: 0, on_hand: 3 });
@@ -216,4 +219,27 @@ it.each(['cancel after first','final failure'])('D05-A, E2E-08/29: checks pendin
   expect(promo.state).toBe('RELEASED');
   const [ledger] = await db.query('SELECT count(*)::int AS count FROM sales_point_ledger WHERE order_id=$1', [id]);
   expect(ledger.count).toBe(0);
+});
+
+it('D07-A serializes claim against a manager locking the same employee', async () => {
+  const { id } = await checkout();
+  const { agent: courier, id: courierId } = await signIn('delivery.demo');
+  const { agent: manager } = await signIn('manager.demo');
+  const [claimResult, lockResult] = await Promise.all([
+    claim(courier, id),
+    write(manager, '/api/staff/' + courierId + '/status', { status: 'LOCKED', reason: 'Kiểm thử cạnh tranh' }, 'patch'),
+  ]);
+  const [row] = await db.query(
+    `SELECT a.status AS employee, o.status AS "order",
+      EXISTS(SELECT 1 FROM staff_open_work WHERE work_id=o.id AND account_id=a.id) AS assigned
+     FROM accounts a CROSS JOIN sales_orders o WHERE a.id=$1 AND o.id=$2`, [courierId, id],
+  );
+  if (claimResult.status === 201) {
+    expect(lockResult.status).toBe(409);
+    expect(row).toEqual({ employee: 'ACTIVE', order: 'ASSIGNED', assigned: true });
+  } else {
+    expect(claimResult.status).toBe(401);
+    expect(lockResult.status).toBe(204);
+    expect(row).toEqual({ employee: 'LOCKED', order: 'READY_FOR_DELIVERY', assigned: false });
+  }
 });

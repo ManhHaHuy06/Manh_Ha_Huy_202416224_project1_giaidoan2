@@ -124,7 +124,12 @@ export class DeliveryService {
 
   complete(token: string | undefined, id: string, codReceived?: number) {
     return this.withAssignment(token, id, async (manager, actor, assignment, order) => {
-      if (assignment.outcome === 'DELIVERED') return { status: 'COMPLETED' };
+      if (assignment.outcome === 'DELIVERED') {
+        if (order.method === 'COD' && codReceived !== Number(order.total)) {
+          throw new ConflictException('Số tiền COD chưa đủ hoặc không khớp.');
+        }
+        return { status: 'COMPLETED' };
+      }
       if (assignment.outcome || order.status !== 'SHIPPING') throw new ConflictException('Đơn chưa ở trạng thái đang giao.');
       await this.loyalty.completeDelivery(manager, order.id, actor, codReceived);
       await this.close(manager, assignment, 'DELIVERED');

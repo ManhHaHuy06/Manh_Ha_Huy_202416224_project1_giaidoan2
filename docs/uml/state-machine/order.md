@@ -35,8 +35,8 @@ READY_FOR_DELIVERY --> CANCELLED : chủ đơn [không phụ trách]
 READY_FOR_DELIVERY --> ASSIGNED : nhận độc quyền
 ASSIGNED --> READY_FOR_DELIVERY : trả trước bắt đầu
 ASSIGNED --> SHIPPING : bắt đầu / tăng lần
-SHIPPING --> READY_FOR_DELIVERY : lỗi lần 1
-SHIPPING --> DELIVERY_FAILED : lỗi lần 2
+SHIPPING --> READY_FOR_DELIVERY : lỗi lần 1 [hàng đã về kho]
+SHIPPING --> DELIVERY_FAILED : lỗi lần 2 [hàng đã về kho]
 SHIPPING --> COMPLETED : giao và trả đủ
 COMPLETED --> [*]
 CANCELLED --> [*]
