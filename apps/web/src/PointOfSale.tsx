@@ -1,5 +1,5 @@
 import { Alert, Button, Card, Checkbox, Form, Input, InputNumber, Select, Space } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { getCrm, isUnauthenticated, messageFor, writeCrm } from './api';
 import { useSessionActivity } from './useSessionActivity';
@@ -25,6 +25,7 @@ const captions: Record<string, string> = {
 };
 
 export function PointOfSale() {
+  const createKey = useRef<string | undefined>(undefined);
   const [form] = Form.useForm<SaleForm>();
   const memberId = Form.useWatch('memberId', form);
   const promotionId = Form.useWatch('promotionId', form);
@@ -110,11 +111,13 @@ export function PointOfSale() {
 
   async function start(values: SaleForm) {
     await run(async () => {
+      createKey.current ??= crypto.randomUUID();
       const created = await writeCrm<{ id: string }>('POST', base, {
-        ...values, saleId: retry, simulation: values.method === 'TRANSFER' ? 'WAIT' : undefined,
+        ...values, requestId: createKey.current, saleId: retry, simulation: values.method === 'TRANSFER' ? 'WAIT' : undefined,
         lines: lines.map(({ productId, quantity }) => ({ productId, quantity })),
       });
       setAttempt(await getCrm(base + '/' + created.id));
+      createKey.current = undefined;
       setRetry(undefined);
       setLines([]);
       invalidateOffers();

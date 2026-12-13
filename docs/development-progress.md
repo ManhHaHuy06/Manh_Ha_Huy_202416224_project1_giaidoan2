@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | Implement F07 trên codex/007-point-of-sale. T001–T006 có bằng chứng API, PostgreSQL và trình duyệt. |
-| Thay đổi chưa commit | Không còn sau commit giao diện và ca trình duyệt POS. |
-| Bước tiếp theo | Hoàn thiện UI POS, kiểm chứng worker sau khởi động lại trên Compose và chạy Converge. |
+| Task đang thực hiện | F07 T001–T008 hoàn thành, đã qua cổng kỹ thuật. |
+| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F07. |
+| Bước tiếp theo | Tích hợp F07 vào main cục bộ, hồi quy rồi mở F08. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -28,7 +28,7 @@ Bằng chứng chi tiết và giới hạn xem [F01](../specs/001-foundation-aut
 - Approval Mechanism: Delegated Approval
 - Technical Verification: Codex Agent
 - Approval Basis: Constitution 2.0.0 và Quality Gate
-- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06 local integration.
+- Approval Status: Approved under delegated authority for F01/F02/F03/F04/F05/F06/F07 local integration.
 - Nghiệm thu cuối thuộc chủ dự án. Các ca phụ thuộc chưa chạy và CI từ xa vẫn chờ.
 
 ## Quyết định và dependency
@@ -98,3 +98,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 - Migration POS và API đã chạy PostgreSQL test. Build đạt, hồi quy trước ca POS 44/44 Jest và 2/2 Vitest. Suite riêng POS đạt 7/7 với khách vãng lai, quyền chủ hóa đơn, đồng ý dùng điểm, quyết toán 0 VNĐ, D11, hoàn khoản cũ và cạnh tranh tồn/điểm/lượt với online. T005 còn bằng chứng worker sau restart, T006 còn UI.
 - Compose chạy migration POS. Chrome ca POS 1/1 đạt với worker stop/start, thanh toán tiền mặt và chuyển khoản mô phỏng, hóa đơn và kiểm tra 360/768/1280 px. Tiếp theo Converge.
+
+- F07 qua Converge và Acceptance Verification. Build/lint, Jest 52/52, Vitest 2/2, Chrome/Edge Compose 17/17 mỗi trình duyệt. Worker xử lý sự kiện chuyển khoản chờ sau stop/start. Hoàn đủ khoản thu muộn và không tác động lần thu mới. [Bằng chứng F07](../specs/007-point-of-sale/quickstart.md)

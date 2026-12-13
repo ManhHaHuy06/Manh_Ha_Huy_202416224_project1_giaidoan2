@@ -11,6 +11,10 @@
 
 ## US3 — History and Acceptance
 - [x] T006 Add invoice, combined member history and cashier UI with browser paths. FR-POS-03, FR-LOY-04, E2E-03/04.
-- [ ] T007 Converge, run regression and record Acceptance Verification.
+- [x] T007 Converge, run regression and record Acceptance Verification.
 
 T001 → T002 → T003/T004 → T005/T006 → T007.
+
+## Phase 6: Convergence
+
+- [x] T008 Deduplicate repeated start requests by cashier and request key. Serialize the transfer worker with cashier writes using the same actor/order lock order. Verify pending hold, one invoice and simultaneous transfer settlement and cashier start. [FR-POS-02, NFR-04/05]

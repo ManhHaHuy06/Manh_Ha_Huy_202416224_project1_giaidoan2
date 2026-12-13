@@ -112,6 +112,11 @@ export class PosPayments {
 
   async processEvent(id: string, eventId: string) {
     await this.db.transaction(async manager => {
+      // Match the cashier -> order lock order used by the POS HTTP commands.
+      await manager.query(
+        `SELECT a.id FROM accounts a JOIN pos_sales s ON s.cashier_id=a.id
+         JOIN sales_orders o ON o.pos_sale_id=s.id WHERE o.id=$1 FOR UPDATE OF a`, [id],
+      );
       const attempt = await this.lock(manager, id);
       const [event] = await manager.query(
         `SELECT success FROM pos_transfer_events

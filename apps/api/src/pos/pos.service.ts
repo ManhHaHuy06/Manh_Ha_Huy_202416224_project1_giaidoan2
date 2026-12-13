@@ -6,6 +6,7 @@ import { OrderService } from '../sales/order.service';
 import { PosPayments } from './pos-payments';
 
 export interface PosInput {
+  requestId?: string;
   saleId?: string;
   memberId?: string;
   promotionId?: string;
@@ -43,6 +44,14 @@ export class PosService {
 
   create(token: string | undefined, input: PosInput) {
     return this.auth.authorizedTransaction(token, 'CASHIER', async (manager, actor) => {
+      if (input.requestId) {
+        const [existing] = await manager.query(
+          `SELECT o.id,o.pos_sale_id AS "saleId",o.total::float8 AS total
+           FROM pos_attempt_requests r JOIN sales_orders o ON o.id=r.order_id
+           WHERE r.cashier_id=$1 AND r.request_id=$2`, [actor,input.requestId],
+        );
+        if (existing) return existing;
+      }
       if (!input.memberId && (input.points || input.promotionId || input.consent)) {
         throw new BadRequestException('Khách vãng lai không dùng ưu đãi hoặc điểm.');
       }
@@ -119,6 +128,10 @@ export class PosService {
         await this.payments.settle(manager, attempt, false);
       } else if (input.method === 'TRANSFER' && input.simulation && input.simulation !== 'WAIT') {
         await this.payments.queueTransfer(manager, id, input.simulation === 'SUCCESS');
+      }
+      if (input.requestId) {
+        await manager.query('INSERT INTO pos_attempt_requests(cashier_id,request_id,order_id) VALUES($1,$2,$3)',
+          [actor,input.requestId,id]);
       }
       return { id, saleId, total };
     });

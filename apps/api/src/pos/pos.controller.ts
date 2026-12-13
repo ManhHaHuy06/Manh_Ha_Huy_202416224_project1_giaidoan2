@@ -20,6 +20,10 @@ class PosLine {
 class PosRequest implements PosInput {
   @IsOptional()
   @IsUUID()
+  requestId?: string;
+
+  @IsOptional()
+  @IsUUID()
   saleId?: string;
 
   @IsOptional()

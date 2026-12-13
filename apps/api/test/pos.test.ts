@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
@@ -178,4 +178,23 @@ it.each(['stock','points','promotion'])('shares limited %s between online and PO
   expect(outcomes.map(result=>result.status).sort()).toEqual([201,409]);
   const [stock] = await db.query('SELECT held FROM inventory_products WHERE id=$1',[productId]);
   expect(stock.held).toBe(1);
+});
+
+it('replays a POS start once and serializes worker settlement and the same cashier starting new work', async () => {
+  const productId = await product();
+  const { agent: cashier } = await signIn('cashier.demo');
+  const payload = { requestId: randomUUID(), method:'TRANSFER', simulation:'SUCCESS', lines:item(productId) };
+  const [a,b] = await Promise.all([write(cashier,base,payload),write(cashier,base,payload)]);
+  expect(a.status).toBe(201);
+  expect(b.body).toEqual(a.body);
+  const [before] = await db.query('SELECT held FROM inventory_products WHERE id=$1',[productId]);
+  expect(before.held).toBe(1);
+  const [, next] = await Promise.all([
+    app.get(PosPayments).tick(),
+    write(cashier,base,{ ...payload, method:'CASH', requestId:randomUUID() }),
+  ]);
+  expect(next.status).toBe(201);
+  expect((await cashier.get('/api/pos/invoices').expect(200)).body).toHaveLength(1);
+  const [after] = await db.query('SELECT held,on_hand FROM inventory_products WHERE id=$1',[productId]);
+  expect(after).toEqual({ held:1,on_hand:3 });
 });
