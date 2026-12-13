@@ -8,6 +8,8 @@ import { InventoryModule } from './inventory/inventory.module';
 
 import { SalesModule } from './sales/sales.module';
 
+import { DeliveryModule } from './delivery/delivery.module';
+
 @Controller('health')
 class HealthController {
   constructor(private readonly db: DataSource) {}
@@ -20,7 +22,7 @@ class HealthController {
 }
 
 @Module({
-  imports: [DatabaseModule, AuthModule, InventoryModule, MembershipModule, PromotionModule, SalesModule],
+  imports: [DatabaseModule, AuthModule, InventoryModule, MembershipModule, PromotionModule, SalesModule, DeliveryModule],
   controllers: [HealthController],
 })
 export class AppModule {}

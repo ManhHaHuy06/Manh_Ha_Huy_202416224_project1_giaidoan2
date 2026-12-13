@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 177cc68, tích hợp F01–F05. |
-| Task đang thực hiện | F06 đã Clarify D05-A và lập Plan trên codex/006-delivery-cod. |
-| Thay đổi chưa commit | Không còn sau commit mốc Clarify D05-A. |
-| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Analyze đã qua cổng kỹ thuật. Bắt đầu Implement T001–T003. |
+| Task đang thực hiện | Implement F06 trên codex/006-delivery-cod. T001–T004 đã kiểm chứng API và PostgreSQL. |
+| Thay đổi chưa commit | UI giao hàng đang triển khai trong working tree tại mốc commit backend. |
+| Bước tiếp theo | Checklist thiết kế F06 đạt 6/6. Hoàn thiện và kiểm chứng UI T005 trên Compose, sau đó qua Converge và Acceptance Verification. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -79,3 +79,7 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 ## Mốc Specify và Clarify F06
 
 - [Bản nháp F06](../specs/006-delivery-cod/spec.md) và [checklist](../specs/006-delivery-cod/checklists/requirements.md) có truy vết DLV-01–06, PAY-02, quyền và kịch bản giao/COD liên quan. Đã kiểm tra liên kết. Chủ dự án chốt D05-A. Chỉ xác nhận sự cố sau khi hàng đã về kho. Chưa có mã hoặc migration F06. D11 chờ F07.
+
+## Mốc Implement F06
+
+- Migration Delivery đã áp dụng và kiểm tra down/up trong giao dịch PostgreSQL test. Build, lint, Jest 43/43 và Vitest 2/2 đạt. Đã kiểm tra nhận độc quyền, quyền sai vai trò/chủ thể, D07 khi còn việc, trả đơn, COD thiếu và đủ, quyết toán lặp, D05-A trước/sau khi hàng về, khách hủy sau lỗi lần đầu và hoàn sau lỗi cuối. Compose vẫn chạy mã F05 tại mốc API.

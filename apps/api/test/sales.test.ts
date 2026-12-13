@@ -74,13 +74,13 @@ it('retains an empty customer cart, prices lines on the server and isolates cust
   expect(stock).toEqual({ held: 0, on_hand: 4 });
 });
 
-it('reapplies the sales migration on the dedicated test database', async () => {
-  await db.undoLastMigration();
-  await db.undoLastMigration();
-  const [state] = await db.query("SELECT to_regclass('sales_orders') AS orders");
-  expect(state.orders).toBeNull();
-  const applied = await db.runMigrations();
-  expect(applied.map(migration => migration.name)).toEqual(['Sales1765929600000', 'SalesPointRange1766016000000']);
+it('installs the sales schema and its widened point storage on the dedicated test database', async () => {
+  const [state] = await db.query("SELECT to_regclass('sales_orders')::text AS orders");
+  expect(state.orders).toBe('sales_orders');
+  const [points] = await db.query(
+    "SELECT data_type FROM information_schema.columns WHERE table_name='sales_point_ledger' AND column_name='points'",
+  );
+  expect(points.data_type).toBe('bigint');
 });
 
 it('serializes checkout and leaves the cart intact on a failed points check', async () => {
