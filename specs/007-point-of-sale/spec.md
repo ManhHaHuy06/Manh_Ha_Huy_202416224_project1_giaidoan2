@@ -11,6 +11,7 @@
 
 - Q: Từ khi bắt đầu thanh toán POS, bao lâu thì giao dịch chưa rõ kết quả phải chờ đối soát? → A: Chủ dự án chọn 15 phút từ lúc bắt đầu thanh toán và giữ tài nguyên thành công. Đến mốc này, giao dịch còn chưa rõ kết quả chuyển sang Chờ đối soát, tiếp tục giữ tài nguyên và chặn thu lại.
 - Q: Cần căn cứ nào để xác định giao dịch POS chờ đối soát đã thu đủ hoặc chưa thu? → A: Chủ dự án chọn kiểm tra số tiền mặt thực nhận theo đúng giao dịch và dùng kết quả cuối do hệ thống ghi theo đúng lần chuyển khoản mô phỏng. Thiếu căn cứ thì tiếp tục chờ đối soát.
+- Q: Nếu thu ngân lập giao dịch vắng mặt hoặc bị khóa, ai được ghi nhận đối soát tiền mặt? → A: Chủ dự án chọn chỉ thu ngân đã lập giao dịch và đang hoạt động được ghi nhận. Khi người này chưa thể xử lý, tiếp tục Chờ đối soát và giữ tài nguyên.
 
 ## User Scenarios & Testing
 
@@ -23,8 +24,8 @@
 
 1. Khi bắt đầu thanh toán, hệ thống kiểm tra lại giá, tồn, ưu đãi và điểm, giữ cả ba tài nguyên nguyên tử và đóng băng snapshot cho lần thu. Phí giao bằng 0.
 2. Hỗ trợ tiền mặt và chuyển khoản mô phỏng. Khi thành công, ghi hóa đơn và quyết toán tồn, điểm, lượt đúng một lần. Khi tiền phải trả bằng 0, ghi nhận thanh toán nội bộ và không mô phỏng thu hoặc hoàn.
-3. Tại mốc 15 phút tính từ lúc bắt đầu thanh toán và giữ tài nguyên thành công, giao dịch còn chưa rõ kết quả chuyển sang Chờ đối soát. Tiếp tục giữ tồn/điểm/lượt và chặn thu lại tới khi có kết quả đối soát. Người được phép xử lý, kết quả đến muộn và thời điểm cho phép thử lại hoặc nhả giữ còn chờ Clarify D11.
-4. Khi đối soát tiền mặt, thu ngân kiểm tra và ghi số tiền thực nhận cho đúng giao dịch. Khi đối soát chuyển khoản mô phỏng, dùng kết quả cuối do hệ thống ghi cho đúng lần thu. Thiếu căn cứ thì giữ giao dịch ở trạng thái Chờ đối soát.
+3. Tại mốc 15 phút tính từ lúc bắt đầu thanh toán và giữ tài nguyên thành công, giao dịch còn chưa rõ kết quả chuyển sang Chờ đối soát. Tiếp tục giữ tồn/điểm/lượt và chặn thu lại tới khi có kết quả đối soát. Kết quả đến muộn và thời điểm cho phép thử lại hoặc nhả giữ còn chờ Clarify D11.
+4. Khi đối soát tiền mặt, chỉ thu ngân đã lập giao dịch và đang hoạt động được kiểm tra và ghi số tiền thực nhận cho giao dịch đó. Nếu thu ngân này vắng mặt hoặc bị khóa, giao dịch và tài nguyên tiếp tục chờ. Không bàn giao quyền đối soát tiền mặt trong F07. Khi đối soát chuyển khoản mô phỏng, dùng kết quả cuối do hệ thống ghi cho đúng lần thu. Thiếu căn cứ thì giữ giao dịch ở trạng thái Chờ đối soát.
 
 ### US3 — Tra cứu hóa đơn và lịch sử hội viên (P2)
 
@@ -45,7 +46,7 @@
 | Yêu cầu | Hành vi và truy vết |
 | --- | --- |
 | FR-POS-01 | Chọn sản phẩm, hội viên tùy chọn, kiểm tra vai trò, ghi lời đồng ý khi dùng điểm. BR-POS-01, D04/D15, UC/AT-POS-01, E2E-03/04/22/31. |
-| FR-POS-02 | Giữ nguyên tử ở bước bắt đầu, thanh toán mô phỏng hoặc tiền mặt, quyết toán một lần, phí 0. Tại mốc 15 phút, giao dịch chưa rõ kết quả chuyển Chờ đối soát và tiếp tục giữ nguồn lực theo D11. Đối soát tiền mặt theo số tiền thực nhận của giao dịch và đối soát chuyển khoản mô phỏng theo kết quả cuối của đúng lần thu. BR-POS-01, BR-LOY-01, UC/AT-POS-02, E2E-03/04/22/31. |
+| FR-POS-02 | Giữ nguyên tử ở bước bắt đầu, thanh toán mô phỏng hoặc tiền mặt, quyết toán một lần, phí 0. Tại mốc 15 phút, giao dịch chưa rõ kết quả chuyển Chờ đối soát và tiếp tục giữ nguồn lực theo D11. Chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt theo số tiền thực nhận của giao dịch và đối soát chuyển khoản mô phỏng theo kết quả cuối của đúng lần thu. BR-POS-01, BR-LOY-01, UC/AT-POS-02, E2E-03/04/22/31. |
 | FR-POS-03 | Hóa đơn và tra cứu chỉ bởi thu ngân đã lập. UC/AT-POS-03, NFR-03/07/09. |
 | FR-LOY-01–04 | Kế thừa tính điểm và sổ F05. Cập nhật lịch sử hai kênh cho đúng hội viên. UC/AT-LOY-01–04. |
 
@@ -62,6 +63,7 @@
 - E2E-22 từ chối ưu đãi/điểm cho khách vãng lai và vẫn cho mua giá thường. E2E-31 ghi nhận sự đồng ý, thu ngân và số điểm. Kiểm tra riêng cạnh tranh tồn, điểm và lượt qua hai kênh.
 - Trước mốc 15 phút, giao dịch đang xử lý chưa chuyển Chờ đối soát chỉ vì thời gian. Tại mốc 15 phút, giao dịch chưa rõ kết quả chuyển Chờ đối soát, không tạo hóa đơn, không nhả giữ, không cho thu lại. AT-POS-02.
 - Đối soát tiền mặt chỉ ghi nhận đã thu đủ khi số thực nhận có căn cứ và khớp số phải trả, hoặc chưa thu khi xác nhận thực nhận bằng 0. Kết quả chuyển khoản mô phỏng phải khớp đúng lần thu và đã có kết quả cuối của hệ thống. Thiếu hoặc lệch căn cứ vẫn Chờ đối soát và giữ tài nguyên. AT-POS-02.
+- Từ chối yêu cầu ghi đối soát tiền mặt của thu ngân khác, quản lý và tài khoản đã bị khóa, giữ nguyên giao dịch và tài nguyên. Thu ngân lập giao dịch có thể tiếp tục khi tài khoản hoạt động trở lại. NFR-03, AT-POS-02.
 - Một giao dịch có đúng một hóa đơn và một lần quyết toán khi chạy lại hoặc sau khởi động lại. D11 phải có ca quá hạn và kết quả đến muộn.
 - Quyền sai vai trò, sai chủ hóa đơn và truy cập lịch sử hội viên khác bị từ chối. Thử UI trên 360/768/1280 px, Chrome/Edge.
 

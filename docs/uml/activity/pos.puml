@@ -21,7 +21,7 @@ else (Không)
 if (Chưa rõ kết quả tại mốc 15 phút?) then (Có)
 :Chờ đối soát, giữ tài nguyên và chặn thu lại;
 endif
-:Đối soát tiền mặt theo số thực nhận của giao dịch;
+:Chỉ thu ngân lập giao dịch đang hoạt động ghi số tiền mặt thực nhận;
 :Đối soát chuyển khoản theo kết quả cuối của đúng lần thu;
 if (Có đủ căn cứ?) then (Có)
 :Xử lý kết quả đối soát;

@@ -29,7 +29,7 @@ Mặc định từ chối; SYSTEM là tác vụ nội bộ, ALL là sáu vai tr�
 | UC-PAY-02 | Ghi nhận COD | DELIVERY_STAFF |
 | UC-PAY-03 | Hoàn tiền | SYSTEM |
 | UC-POS-01 | Lập đơn tại quầy | CASHIER |
-| UC-POS-02 | Thanh toán tại quầy | CASHIER |
+| UC-POS-02 | Thanh toán tại quầy | CASHIER. Chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt của giao dịch đó. |
 | UC-POS-03 | Tra cứu hóa đơn | CASHIER |
 | UC-DLV-01 | Nhận đơn giao | DELIVERY_STAFF |
 | UC-DLV-02 | Bắt đầu giao | DELIVERY_STAFF |
