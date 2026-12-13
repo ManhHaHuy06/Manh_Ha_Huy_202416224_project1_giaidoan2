@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại 3899ef7, đã tích hợp F01, F02, F03. |
-| Task đang thực hiện | F04 T001–T002. F04-A được chủ dự án xác nhận; Clarify, Plan, Checklist, Tasks và Analyze đã hoàn thành. |
-| Thay đổi chưa commit | Đang chốt hồ sơ kỹ thuật F04; chưa có mã nguồn F04. |
-| Bước tiếp theo | Implement F04, kiểm tra cạnh tranh cùng PostgreSQL, chạy Converge và Quality Gate. |
+| Task đang thực hiện | F04 T003/T006–T007; backend đã được cài và kiểm chứng. Plan/Analyze và F04-A tại 687dea6. |
+| Thay đổi chưa commit | Sau mốc backend, giữ giao diện và ca trình duyệt mới trong working tree để chạy Compose. |
+| Bước tiếp theo | Kiểm tra Compose, Converge, hoàn tất hồi quy và Quality Gate F04. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -49,3 +49,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 **Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright, E2E-15 đạt qua HTTP với fixture giữ hàng và E2E-27 đạt qua HTTP và UI. E2E-18 đạt trên API. 30 ca còn lại chưa được xác nhận đầy đủ. E2E-28 cần khóa hội viên F02 và đơn/hoàn tiền ở F05 để chạy đầy đủ. Snapshot giá và tự động xuất bán sẽ được kiểm chứng ở feature bán hàng tương ứng. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
+
+## Mốc Implement F04
+
+- Migration PostgreSQL 17 đã chạy. Build và typecheck đạt, Jest 23/23, Vitest 2/2. Các ca F04 kiểm tra giá server, quyền, ngoại lệ, snapshot và cập nhật giới hạn cạnh tranh với giữ lượt. Chưa ghi E2E-21/22 đầy đủ, các luồng checkout thật vẫn chờ F05/F07.

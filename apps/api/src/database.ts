@@ -7,11 +7,13 @@ import { Inventory1765670400000 } from './migrations/inventory';
 
 import { Membership1765756800000 } from './migrations/membership';
 
+import { Promotion1765843200000 } from './migrations/promotion';
+
 export function createDatabase(url: string): DataSource {
   return new DataSource({
     type: 'postgres',
     url,
-    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000],
+    migrations: [Foundation1765584000000, Inventory1765670400000, Membership1765756800000, Promotion1765843200000],
     synchronize: false,
   });
 }
