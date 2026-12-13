@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại a06e4d0, tích hợp F01–F09. |
-| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Đã chốt M05 với ngưỡng 90 ngày. Đã chốt M24/M25 bắt buộc cho Quality Gate. Bắt đầu Plan. |
+| Task đang thực hiện | F10 đã Specify, đang Clarify trên codex/010-operational-reports. Đã chốt M05 với ngưỡng 90 ngày. Đã chốt M24/M25 bắt buộc cho Quality Gate. Implement F10. |
 | Thay đổi chưa commit | Không còn sau commit Clarify M05. |
-| Bước tiếp theo | Hoàn thành Plan, Checklist, Tasks và Analyze. |
+| Bước tiếp theo | T001/T002: migration ngày đăng ký, API và kiểm thử báo cáo. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
