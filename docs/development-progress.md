@@ -6,10 +6,10 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Nhánh tích hợp | Main cục bộ tại 93d9c85, tích hợp F01–F07. |
-| Task đang thực hiện | F08 T001–T009 hoàn thành, qua cổng kỹ thuật. |
-| Thay đổi chưa commit | Không còn sau commit cổng tích hợp F08. |
-| Bước tiếp theo | Tích hợp F08 vào main cục bộ, chạy hồi quy và mở F09. |
+| Nhánh tích hợp | Main cục bộ tại 005f3ef, tích hợp F01–F08. |
+| Task đang thực hiện | F09 đã Specify, đang Clarify trên codex/009-customer-reviews. Chờ quyền đọc đánh giá hỗ trợ của nhân viên sau chuyển giao. |
+| Thay đổi chưa commit | Không còn sau commit bản nháp F09 và nhật ký Clarify. |
+| Bước tiếp theo | Xác nhận phạm vi quyền đọc phản hồi rồi tiếp tục Clarify F09. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -42,11 +42,11 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
 | F07 | F05 | Đã chốt đủ D11, hoàn thành F07 và tích hợp. |
-| F08 | F02, F05 | Đã chốt phạm vi và điều kiện nhận bàn giao. Đã chốt trạng thái sau mở khóa. Checklist đặc tả 9/9. |
-| F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
+| F08 | F02, F05 | Đã qua cổng kỹ thuật và tích hợp trên main cục bộ. |
+| F09 | F06, F07, F08 | Đã Specify; chờ quyết định quyền đọc trong Clarify. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
 
-**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/15/17/18/21/22/23/27/28/29/31 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
+**Bằng chứng 34 kịch bản:** E2E-34 chạy trên Playwright. E2E-01/02/03/04/05/06/07/08/09/10/11/12/13/15/17/18/21/22/23/24/25/27/28/29/30/31 được kiểm chứng qua HTTP/PostgreSQL hoặc luồng trình duyệt phù hợp. E2E-15 gồm fixture giữ hàng. Các kịch bản còn lại tiếp tục theo feature sở hữu luồng đầy đủ. [Danh sách E2E](16-review-and-acceptance.md) · [Roadmap](15-feature-roadmap.md)
 
 Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với task đang làm, thay đổi chưa commit, lần kiểm tra gần nhất và bước kế tiếp. Commit cục bộ theo nhóm nhất quán, kiểm tra Git trước khi tiếp tục từ bất kỳ mốc nào.
 
@@ -114,3 +114,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Chrome ca F08 trên Compose đạt 1/1. Worker tự phân công, hội viên/nhân viên trao đổi, nhân viên giải quyết và chủ ticket đóng. Kiểm tra viewport 360/768/1280 px.
 
 - F08 đã qua Converge và Acceptance Verification. Build/lint, Jest 57/57, Vitest 2/2, Chrome và Edge Compose 18/18. Ca PostgreSQL đối chiếu hai lần chuyển giao, khóa/mở khóa, FIFO/Least Workload và thời gian RESOLVED. [Bằng chứng F08](../specs/008-customer-support/quickstart.md)
+
+- Hồi quy sau fast-forward main tại 005f3ef đạt build, Jest 57/57, Vitest 2/2 và Chrome Compose 18/18. Edge Compose đạt 18/18 trên cùng mã trước tích hợp.
+
+## Mốc Specify và Clarify F09
+
+- [Đặc tả F09](../specs/009-customer-reviews/spec.md) và [checklist](../specs/009-customer-reviews/checklists/requirements.md) đã đối chiếu REV-01–03, C16/C17, D13 và UML. Liên kết hợp lệ. Chờ quyết định phạm vi quyền đọc đánh giá hỗ trợ của CSKH sau chuyển giao. Chưa có mã hoặc migration F09.
