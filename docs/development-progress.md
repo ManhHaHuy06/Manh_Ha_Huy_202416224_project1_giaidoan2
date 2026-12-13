@@ -7,9 +7,9 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c31ba9f, tích hợp F01–F06. |
-| Task đang thực hiện | F07 đã Specify, đang Clarify D11 trên codex/007-point-of-sale. Đã chốt mốc 15 phút, căn cứ và quyền đối soát tiền mặt. Đã chốt giải phóng ngay khi xác nhận chưa thu. Chờ xử lý kết quả đến muộn sau khi đóng lần thu. |
-| Thay đổi chưa commit | Không còn sau commit Clarify giải phóng giữ POS. |
-| Bước tiếp theo | Xác nhận cách xử lý kết quả thành công đến muộn sau khi đã kết luận chưa thu. |
+| Task đang thực hiện | F07 hoàn thành Clarify D11 trên codex/007-point-of-sale. Bắt đầu Plan. |
+| Thay đổi chưa commit | Không còn sau commit Clarify khoản thu POS đến muộn. |
+| Bước tiếp theo | Hoàn thành Plan và Checklist thiết kế, sau đó lập Tasks và Analyze. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
 ## Mốc thực hiện và bằng chứng
@@ -41,7 +41,7 @@ F04-A từ chối hạ giới hạn dưới lượt đã cam kết, được ghi
 | F04 | F02, F03 | F04-A đã chốt, đạt cổng kỹ thuật. |
 | F05 | F02, F03, F04 | F02–F04 đã tích hợp. Đạt cổng kỹ thuật. F05-PAY-A và F05-CART-A đã chốt. Checklist đặc tả 9/9 và thiết kế 6/6. |
 | F06 | F05 | D05-A đã chốt. Đạt cổng kỹ thuật, checklist đặc tả 9/9 và thiết kế 6/6. |
-| F07 | F05 | Đã Specify và chốt mốc 15 phút. Đang tiếp tục Clarify D11. |
+| F07 | F05 | Đã chốt đủ D11. Bắt đầu Plan. |
 | F08 | F02, F05 | Phụ thuộc F02 và F05 đã tích hợp, chờ lượt triển khai F08. |
 | F09 | F06, F07, F08 | Chờ các nguồn đánh giá. |
 | F10 | F06, F07, F08, F09 | Chờ nguồn báo cáo. |
@@ -92,4 +92,4 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 
 ## Mốc Specify và Clarify F07
 
-- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút và căn cứ xác nhận đã thu hoặc chưa thu. Chủ dự án xác nhận chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt. Chủ dự án chọn nhả giữ ngay khi xác nhận chưa thu. Câu hỏi hiện tại là khoản thu thành công đến muộn sau khi đã đóng lần thu. Chưa có mã, migration hay thay đổi Compose F07.
+- [Bản nháp F07](../specs/007-point-of-sale/spec.md) và [checklist](../specs/007-point-of-sale/checklists/requirements.md) có truy vết POS-01–03, LOY-01–04, D11 và quyền thu ngân. Đã kiểm tra liên kết. Chủ dự án đã chốt timeout 15 phút và căn cứ xác nhận đã thu hoặc chưa thu. Chủ dự án xác nhận chỉ thu ngân lập giao dịch đang hoạt động được ghi đối soát tiền mặt. Chủ dự án chọn nhả giữ ngay khi xác nhận chưa thu. Chủ dự án chốt tự động hoàn đủ khoản chuyển khoản mô phỏng thành công đến muộn theo lần thu đã đóng. Checklist đặc tả 9/9. Chưa có mã, migration hay thay đổi Compose F07.

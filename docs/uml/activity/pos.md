@@ -52,6 +52,10 @@ if (Có đủ căn cứ?) then (Có)
 if (Xác nhận chưa thu?) then (Có)
 :Đóng lần thu và giải phóng cả ba tài nguyên;
 :Nếu thử lại, kiểm tra dữ liệu hiện hành rồi giữ và tạo lần thu mới;
+if (Lần thu đã đóng có khoản chuyển khoản đến muộn?) then (Có)
+:Ghi khoản ngoại lệ và tự hoàn đủ đúng một lần;
+:Giữ nguyên lần thu mới, không tạo hóa đơn;
+endif
 else (Đã thu đủ)
 :Quyết toán và ghi một hóa đơn;
 endif
