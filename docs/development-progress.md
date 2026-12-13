@@ -7,11 +7,11 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tích hợp F01–F10 tại 591ac6e. |
-| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Không có task đang triển khai. |
+| Task đang thực hiện | F10 T001–T004 đã hoàn tất, đạt Quality Gate và đã tích hợp vào main. Đang đồng bộ F01–F10 lên GitHub theo quyền push lâu dài. |
 | Thay đổi chưa commit | Không còn sau commit bàn giao F01–F10. |
 | Kết quả kiểm thử gần nhất | Sau tích hợp main, build, Jest 64/64, Vitest 2/2 và Chrome Compose 20/20 đạt. Lint, migration Compose và Edge 20/20 đạt trên cùng mã trước tích hợp. |
-| Bước tiếp theo | Dừng trước F11. Nghiệm thu cuối thuộc chủ dự án. |
-| GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
+| Bước tiếp theo | Kiểm tra lịch sử, push main và 10 nhánh feature, đối chiếu SHA và CI. Dừng trước F11. |
+| GitHub | Quyền push thường lệ có hiệu lực theo Constitution 3.0.0. CI từ xa chờ đồng bộ. |
 
 ## Mốc thực hiện và bằng chứng
 

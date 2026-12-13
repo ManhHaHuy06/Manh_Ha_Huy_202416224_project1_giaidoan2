@@ -22,7 +22,7 @@ Ngày 13/12/2026. Giai đoạn 0.1 đã ghi nhận kiến trúc Full-stack TypeS
 | Analyze | `$speckit-analyze` rà liên tài liệu ở chế độ đọc, đối chiếu Constitution, coverage và mâu thuẫn. Xử lý vấn đề chặn và xác nhận quyền chuyển sang Implement. |
 | Implement | `$speckit-implement` thực hiện task đã duyệt theo thứ tự phụ thuộc. Chạy test của từng đơn vị trước khi đánh dấu hoàn tất. |
 | Converge | `$speckit-converge` so code với spec/plan/tasks, đề xuất hoặc bổ sung task cho phần còn thiếu trong phạm vi đã duyệt. Chạy lại Implement với task được duyệt rồi rà lại nếu cần. |
-| Acceptance | Chạy các AT, test âm theo vai trò/chủ sở hữu, E2E liên quan và NFR đã chốt. Ghi kết quả thực tế, lỗi và commit cục bộ. Push/merge khi chủ dự án cho phép và feature đã nghiệm thu. |
+| Acceptance | Chạy các AT, test âm theo vai trò/chủ sở hữu, E2E liên quan và NFR đã chốt. Ghi kết quả thực tế, lỗi và commit. Tự động push nhánh feature theo AGENTS.md §7. Tích hợp khi có quyền và đạt Quality Gate, push main sau hồi quy và kiểm tra CI theo commit. |
 
 ## Áp dụng cho 11 feature
 

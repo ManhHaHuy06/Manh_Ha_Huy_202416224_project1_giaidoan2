@@ -101,8 +101,12 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
 ### X. Quản trị Git và nghiệm thu
 
 - **MUST** dùng nhánh riêng cho từng feature, bảo vệ thay đổi của người dùng và lịch sử Git.
-  Commit cục bộ theo Conventional Commits, có mục đích rõ ràng và loại trừ dữ liệu nhạy cảm.
-  Tích hợp main cục bộ theo ủy quyền chỉ sau Quality Gate. Push và merge GitHub cần quyền riêng.
+  Dùng Conventional Commits sau mỗi giai đoạn Spec Kit hoặc nhóm task nhất quán.
+- **MUST** rà soát lịch sử chuẩn bị push để loại bí mật, dữ liệu thật và artifact dư thừa.
+  Tự động push commit hợp lệ lên nhánh feature và thiết lập upstream khi cần.
+  Chỉ tích hợp main cục bộ khi đạt Quality Gate và có quyền tích hợp. Tự động push main
+  sau hồi quy thành công. Kiểm tra GitHub Actions nếu có workflow và ghi commit, push, CI.
+  Merge trực tiếp trên GitHub và thao tác phá hủy lịch sử cần quyền riêng.
 - **MUST** nghiệm thu theo tiêu chí đã duyệt và kết quả test thực tế. Kiểm tra hồi quy,
   truy vết, tài liệu, vấn đề còn mở và commit trước khi đóng feature.
 - **Lý do.** Lịch sử rõ ràng và bằng chứng nghiệm thu giúp kiểm soát thay đổi trên nhánh tích hợp.
@@ -140,8 +144,12 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
 - Chủ dự án phê duyệt cơ chế ủy quyền tại commit 14347b5 ngày 2026-12-13. Trong F01–F10,
   Codex Agent xác nhận các cổng kỹ thuật khi có đủ bằng chứng, giữ đủ các bước Spec Kit
   và chỉ tích hợp main cục bộ sau Quality Gate, rồi chạy hồi quy. F11 nằm ngoài đợt ủy quyền.
+- Ngày 2026-12-13, chủ dự án phê duyệt quyền commit và push thường lệ lâu dài cho
+  phát triển, kiểm thử, sửa lỗi và bảo trì được giao. Quyền có hiệu lực qua các phiên
+  đến khi chủ dự án thay đổi hoặc thu hồi. Quyền tích hợp và phạm vi feature tiếp tục
+  theo phê duyệt tương ứng.
 - Hồ sơ mỗi cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval,
-  Technical Verification: Codex Agent, Approval Basis: Constitution 2.0.0 và Quality Gate.
+  Technical Verification: Codex Agent, Approval Basis: phiên bản Constitution có hiệu lực lúc đánh giá và Quality Gate.
   Chỉ ghi Approval Status: Approved under delegated authority khi đủ tiêu chí.
 - Chủ dự án giữ quyền quyết định nghiệp vụ, quyền truy cập, phạm vi, kiến trúc, stack,
   tiêu chí nghiệm thu, Constitution và nghiệm thu cuối. Chuyển chủ dự án các quyết định
@@ -159,4 +167,4 @@ ghi lý do và cách kiểm chứng trong Plan. Chi tiết được giao cho Pla
   làm rõ không đổi nghĩa. Giữ ngày phê chuẩn ban đầu, cập nhật ngày sửa đổi khi thay đổi nội dung.
 - Mỗi feature lưu kết quả Constitution Check, bằng chứng nghiệm thu và điểm chưa xử lý.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 3.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13

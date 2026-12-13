@@ -1,6 +1,6 @@
 # Dự thảo ủy quyền phát triển F01–F10
 
-**Trạng thái** — Chủ dự án phê duyệt ngày 2026-12-13. Tài liệu lưu đề xuất tại commit 14347b5. Quy tắc hiện hành xem Constitution 2.0.0 và AGENTS.md.
+**Trạng thái** — Chủ dự án phê duyệt ngày 2026-12-13. Tài liệu lưu đề xuất tại commit 14347b5. Nội dung đề xuất bên dưới lưu bối cảnh Constitution 2.0.0. Quy tắc hiện hành theo Constitution 3.0.0 và AGENTS.md.
 
 ## Căn cứ và phạm vi
 
@@ -13,13 +13,13 @@ Bắt đầu từ F01 sau Clarify, kết thúc khi F01–F10 đạt Quality Gate
 | Vị trí | Nội dung đề xuất |
 | --- | --- |
 | IX và mục **Trước Implement** | Sau khi chủ dự án ủy quyền bằng văn bản, agent được xác nhận tính đầy đủ và nhất quán của Spec, Plan, Checklist, Tasks và Analyze cho phần kỹ thuật thuộc F01–F10. Chỉ chuyển sang Implement sau khi các tài liệu đã được rà soát, kết quả được ghi và mọi điểm chặn của phần thực hiện đã được xử lý. Nội dung nghiệp vụ phải truy về Baseline hoặc quyết định chủ dự án đã xác nhận. |
-| X và mục **Trước nghiệm thu** | Nghiệm thu kỹ thuật theo Quality Gate là điều kiện để tích hợp cục bộ trong phạm vi được ủy quyền. Agent ghi kết quả, commit và chạy hồi quy sau tích hợp. Chủ dự án giữ quyền nghiệm thu cuối. Push và merge lên GitHub cần phê duyệt riêng. |
+| X và mục **Trước nghiệm thu** | Nghiệm thu kỹ thuật theo Quality Gate là điều kiện để tích hợp cục bộ trong phạm vi được ủy quyền. Agent ghi kết quả, commit và chạy hồi quy sau tích hợp. Chủ dự án giữ quyền nghiệm thu cuối. Đề xuất ban đầu giữ quyền phê duyệt riêng cho push và merge. Quyền push hiện áp dụng theo mục sửa đổi bên dưới. |
 | **Governance** | Chủ dự án phê duyệt một lần cơ chế kỹ thuật và quyền tích hợp cục bộ nêu trong đề xuất này. Ủy quyền có hiệu lực với F01–F10 và kết thúc khi bàn giao đợt này hoặc khi chủ dự án thu hồi. Quyết định về nghiệp vụ, quyền truy cập, phạm vi, tiêu chí nghiệm thu, kiến trúc, stack, Constitution và thao tác phá hủy thuộc chủ dự án. Các điều khoản bắt buộc còn lại của Constitution tiếp tục áp dụng. |
 
 ## Nội dung dự thảo AGENTS.md
 
 - **§6, cổng Spec Kit** — Thực hiện đủ Specify → Clarify → Plan → Checklist → Tasks → Analyze → Implement → Converge → Testing và Acceptance Verification. Agent tự xác nhận cổng kỹ thuật theo cơ chế đã được duyệt và ghi bằng chứng. Clarify dùng các quyết định đã xác nhận. Mâu thuẫn hoặc quyết định nghiệp vụ còn mở chuyển chủ dự án, tạm dừng phần bị ảnh hưởng. F01 tiếp tục từ đặc tả đã Clarify tại `2f98b71`.
-- **§§7–8, quyền và tích hợp** — Trong phạm vi ủy quyền, agent được thiết kế, cài dependency đã duyệt, triển khai, kiểm thử, commit và tích hợp vào `main` cục bộ sau Quality Gate. Trước khi tích hợp, xác nhận nhánh và working tree, bảo toàn thay đổi người dùng. Sau tích hợp, chạy hồi quy rồi mới lấy `main` làm nền cho feature kế tiếp. Push/merge từ xa, thay đổi quy tắc nghiệp vụ, quyền, kiến trúc, phạm vi, tiêu chí nghiệm thu hoặc Constitution cần quyết định riêng.
+- **§§7–8, quyền và tích hợp** — Trong phạm vi ủy quyền, agent được thiết kế, cài dependency đã duyệt, triển khai, kiểm thử, commit và tích hợp vào `main` cục bộ sau Quality Gate. Trước khi tích hợp, xác nhận nhánh và working tree, bảo toàn thay đổi người dùng. Sau tích hợp, chạy hồi quy rồi mới lấy `main` làm nền cho feature kế tiếp. Theo đề xuất ban đầu, push/merge từ xa và thay đổi quy tắc nghiệp vụ, quyền, kiến trúc, phạm vi, tiêu chí nghiệm thu hoặc Constitution cần quyết định riêng.
 - **§§10–12, bằng chứng và tiến độ** — Áp dụng Quality Gate bên dưới mỗi feature. Ghi ca chưa chạy, ca chờ dependency và trách nhiệm đóng trong `docs/development-progress.md`. Nghiệm thu kỹ thuật của agent là căn cứ tiếp tục tích hợp. Chủ dự án quyết định nghiệm thu cuối.
 
 ## Điều phối sau phê duyệt
@@ -40,9 +40,15 @@ Bắt đầu F01 bằng Plan trên nhánh hiện tại. Giữ các quyết đị
 ## Quality Gate và tích hợp cục bộ
 
 1. Đối chiếu FR/BR/UC/AT/NFR/UML/E2E thuộc phạm vi, quyền và các quyết định Clarify. Analyze và Converge phải xử lý các sai khác. Các bổ sung sau Converge chỉ thuộc spec đã duyệt.
-2. Ghi bằng chứng build, migration, unit, integration, phân quyền, giao dịch trên PostgreSQL thật, kiểm thử đồng thời và E2E khi áp dụng. Xác nhận hồi quy các feature phụ thuộc. CI từ xa chờ quyền push nếu chưa được chạy, báo riêng với kết quả local.
+2. Ghi bằng chứng build, migration, unit, integration, phân quyền, giao dịch trên PostgreSQL thật, kiểm thử đồng thời và E2E khi áp dụng. Xác nhận hồi quy các feature phụ thuộc. Đối chiếu CI từ xa theo SHA và ghi riêng với kết quả local.
 3. Ghi ca E2E chưa đủ dependency kèm lý do, feature sở hữu và mốc chạy. Ca chưa chạy giữ trạng thái chờ. Ca thuộc phạm vi đã đủ dependency mà vẫn thất bại, lỗi nghiêm trọng, sai phân quyền, vi phạm transaction hoặc vi phạm Constitution đều chặn tích hợp.
 4. Rà soát tính đơn giản, tài liệu và phạm vi thay đổi. Commit đơn vị nhất quán rồi tích hợp cục bộ khi có quyền. Chạy lại hồi quy sau tích hợp. Nếu hồi quy thất bại, dừng feature phụ thuộc và sửa trên nhánh phù hợp, bảo toàn lịch sử Git.
 5. Ghi kết quả vào nhật ký tiến độ và báo cáo nghiệm thu kỹ thuật. Sau F10, tổng hợp trạng thái 34 ca E2E, môi trường chạy, migration/seed, commit và vấn đề còn mở để chủ dự án nghiệm thu.
 
 **Phê duyệt cần thiết** — Xác nhận một lần bản sửa đổi Constitution 2.0.0, các điều chỉnh AGENTS.md và quyền xác nhận cổng kỹ thuật, tích hợp cục bộ `main` trong F01–F10 theo các điều kiện trên. Sau phê duyệt, áp dụng bản sửa đổi, ghi mốc hiệu lực và tiếp tục từ Plan của F01.
+
+## Sửa đổi đã phê duyệt về Git
+
+Ngày 2026-12-13, chủ dự án cấp quyền commit và push thường lệ lâu dài cho công việc được giao. Constitution tăng từ 2.0.0 lên 3.0.0 vì nguyên tắc X chuyển từ yêu cầu duyệt riêng từng lần push sang ủy quyền thường trực. Phần Governance ghi thẩm quyền, hiệu lực qua các phiên và phạm vi. Ngày Ratified giữ nguyên.
+
+Chuyển tiếp bằng cách áp dụng quy tắc mới trong AGENTS.md §§7–8, tài liệu readiness và nhật ký tiến độ. Push nhánh feature sau commit hợp lệ, thiết lập upstream khi cần, tích hợp cục bộ theo quyền hiện có và Quality Gate, rồi push main sau hồi quy đạt. Kiểm tra CI theo SHA và ghi kết quả thực tế. Giữ bằng chứng phê duyệt kỹ thuật F01–F10 theo phiên bản có hiệu lực tại từng mốc. Quản trị nghiệp vụ, quyền tích hợp và nghiệm thu cuối tiếp tục theo phê duyệt tương ứng. [Constitution](../.specify/memory/constitution.md) · [AGENTS](../AGENTS.md)

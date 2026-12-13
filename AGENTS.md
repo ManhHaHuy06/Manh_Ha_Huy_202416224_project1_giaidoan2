@@ -130,16 +130,16 @@ Quy định:
 - Sử dụng Conventional Commits: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `style`.
 - Mỗi commit phải có mục đích rõ ràng và phản ánh đúng nội dung thay đổi.
 - Tách commit tài liệu, chức năng, kiểm thử và sửa lỗi khi phù hợp.
-- Commit sau khi hoàn thành một đơn vị công việc nhất quán.
+- Commit sau mỗi giai đoạn Spec Kit hoặc nhóm task nhất quán, theo trình tự thực tế.
 - Không tạo commit giả hoặc chia nhỏ commit chỉ để tăng số lượng.
 - Không tự ý sửa lịch sử commit.
 
 ### Remote Repository
 
-- Được phép tạo commit cục bộ trong phạm vi công việc đã được phê duyệt.
-- Chỉ push, merge hoặc thực hiện thay đổi trên repository từ xa khi chủ dự án cho phép.
+- Chủ dự án cấp quyền lâu dài tự động commit và push trong phạm vi phát triển, kiểm thử, sửa lỗi và bảo trì được giao. Quyền có hiệu lực qua các phiên đến khi được thay đổi hoặc thu hồi.
+- Rà soát lịch sử chuẩn bị push để phát hiện bí mật, dữ liệu thật và artifact dư thừa. Sau mỗi commit hợp lệ trên nhánh feature, tự động push và thiết lập upstream khi cần.
 - Không force push, reset hard, xóa nhánh hoặc thực hiện thao tác phá hủy lịch sử khi chưa được phép.
-- Chỉ tích hợp feature vào `main` cục bộ khi đạt Quality Gate và có quyền tương ứng. Chạy hồi quy sau tích hợp.
+- Chỉ tích hợp feature vào `main` cục bộ khi đạt Quality Gate và có quyền tương ứng. Chạy hồi quy sau tích hợp. Tự động push main khi hồi quy đạt, kiểm tra GitHub Actions nếu có workflow và ghi commit, push cùng kết quả CI thực tế.
 
 ## 8. Agent Autonomy and Approval Gates
 
@@ -152,7 +152,7 @@ Agent được phép:
 - Triển khai các nhiệm vụ đã được phê duyệt.
 - Viết và chạy kiểm thử.
 - Sửa lỗi và tái cấu trúc trong phạm vi feature.
-- Tạo commit cục bộ phù hợp.
+- Tự động commit và push thường lệ theo §7 trong phạm vi công việc được giao.
 
 Agent phải xin xác nhận trước khi:
 
@@ -162,7 +162,7 @@ Agent phải xin xác nhận trước khi:
 - Thay đổi kiến trúc kỹ thuật đã thống nhất.
 - Thực hiện thay đổi phá vỡ tính tương thích dữ liệu hoặc API.
 - Chuyển từ thiết kế sang triển khai khi chưa được duyệt.
-- Push hoặc merge lên repository từ xa.
+- Merge trực tiếp trên GitHub hoặc thay đổi từ xa ngoài quyền push tại §7.
 - Thực hiện thao tác có nguy cơ gây mất dữ liệu hoặc lịch sử Git.
 
 Không cần xin xác nhận cho từng chi tiết lập trình nhỏ nếu đã nằm trong thiết kế và nhiệm vụ được phê duyệt.
@@ -171,9 +171,9 @@ Không cần xin xác nhận cho từng chi tiết lập trình nhỏ nếu đã
 
 - Chủ dự án phê duyệt đề xuất tại commit 14347b5 theo Constitution 2.0.0. Agent tự điều phối đủ các giai đoạn Spec Kit và xác nhận cổng kỹ thuật khi có bằng chứng. Các cổng phê duyệt kỹ thuật ở các mục trên áp dụng cơ chế ủy quyền này trong F01–F10.
 - Agent xác nhận Quality Gate trước tích hợp main cục bộ và chạy hồi quy sau tích hợp. Quality Gate gồm truy vết, build, migration, unit, integration, phân quyền, cạnh tranh và E2E khi áp dụng, Converge, tài liệu và commit. Ca còn thiếu dependency phải có trạng thái chờ, feature sở hữu và mốc chạy.
-- Hồ sơ từng cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval, Technical Verification: Codex Agent, Approval Basis: Constitution 2.0.0 và Quality Gate. Chỉ ghi Approval Status: Approved under delegated authority khi đủ bằng chứng.
-- Chủ dự án giữ quyết định nghiệp vụ, quyền, phạm vi, kiến trúc, stack, tiêu chí nghiệm thu, Constitution, nghiệm thu cuối và quyền push/merge GitHub. D07/D11 phải do chủ dự án quyết định. Dừng sau F10, trước F11.
-- Cập nhật docs/development-progress.md sau mỗi nhóm task Implement quan trọng và mỗi giai đoạn. Ghi task đang làm, thay đổi chưa commit, kết quả kiểm thử gần nhất và bước tiếp theo. Commit cục bộ tại các mốc nhất quán để khôi phục chính xác từ nhật ký và Git nếu phiên bị gián đoạn. Tiếp tục F01 từ Clarify hiện có.
+- Hồ sơ từng cổng ghi Approval Authority: Project Owner, Approval Mechanism: Delegated Approval, Technical Verification: Codex Agent, Approval Basis: phiên bản Constitution có hiệu lực lúc đánh giá và Quality Gate. Chỉ ghi Approval Status: Approved under delegated authority khi đủ bằng chứng.
+- Chủ dự án giữ quyết định nghiệp vụ, quyền, phạm vi, kiến trúc, stack, tiêu chí nghiệm thu, Constitution, nghiệm thu cuối và quyền merge trực tiếp trên GitHub. D07/D11 phải do chủ dự án quyết định. Dừng sau F10, trước F11.
+- Cập nhật docs/development-progress.md sau mỗi nhóm task Implement quan trọng và mỗi giai đoạn. Ghi task đang làm, thay đổi chưa commit, kết quả kiểm thử gần nhất và bước tiếp theo. Ghi commit, upstream, lần push, trạng thái CI theo SHA và bước tiếp tục để khôi phục từ nhật ký và Git nếu phiên bị gián đoạn.
 
 ## 9. Security and Data Protection
 
