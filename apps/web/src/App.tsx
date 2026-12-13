@@ -12,6 +12,9 @@ const RegisterMember = lazy(() => import('./Membership').then(module => ({ defau
 const Membership = lazy(() => import('./Membership').then(module => ({ default: module.Membership })));
 const Directory = lazy(() => import('./Membership').then(module => ({ default: module.Directory })));
 
+const Campaigns = lazy(() => import('./Promotion').then(module => ({ default: module.Campaigns })));
+const PromotionPreview = lazy(() => import('./Promotion').then(module => ({ default: module.PromotionPreview })));
+
 const destinations: Record<string, string> = {
   CUSTOMER: 'Mua sắm',
   SUPPORT_STAFF: 'Chăm sóc khách hàng',
@@ -120,6 +123,8 @@ function Landing() {
       {account && <>
         <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
         <div className="actions">
+          {account.role === 'SUPPORT_MANAGER' && <Link to="/khuyen-mai">Quản lý khuyến mãi</Link>}
+          {['CUSTOMER','CASHIER'].includes(account.role) && <Link to="/uu-dai">Kiểm tra ưu đãi</Link>}
           {account.role === 'CUSTOMER' && <Link to="/hoi-vien">Hồ sơ và địa chỉ</Link>}
           {['SUPPORT_MANAGER','SUPPORT_STAFF','CASHIER'].includes(account.role) && <Link to="/tra-cuu-hoi-vien">Tra cứu hội viên</Link>}
           {account.role === 'SUPPORT_MANAGER' && <Link to="/nhan-vien">Danh sách nhân viên</Link>}
@@ -156,6 +161,8 @@ export function App() {
     <Route path="/hoi-vien" element={<Membership />} />
     <Route path="/tra-cuu-hoi-vien" element={<Directory />} />
     <Route path="/nhan-vien" element={<Directory staff />} />
+    <Route path="/khuyen-mai" element={<Campaigns />} />
+    <Route path="/uu-dai" element={<PromotionPreview />} />
     <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
   </Routes></Suspense>;
 }
