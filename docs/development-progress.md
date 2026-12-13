@@ -206,3 +206,9 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Baseline build, lint, Jest 64/64 và Vitest 2/2. Bản triển khai có shell vai trò và route UX gate từ phiên server, storefront, checkout hai vùng, POS và các tab kho/giao, helpdesk ba vùng, bảng nhân viên và báo cáo.
 - Đã quan sát mẫu HTML bằng Chrome, chụp 114 ảnh ứng dụng trên desktop và fallback. Đã chỉnh khả năng tìm kiếm danh sách nhân viên, mục trống giao hàng và nhãn trường POS từ kết quả chạy thử. Ảnh local tại D:/UI_UX_Redesign_V2_Preview.
 - Đang chạy Chrome/Edge cho bản chỉnh sửa. Việc tiếp theo là hoàn tất màn hình, ledger, các ca biên và Quality Gate. Tích hợp main và nghiệm thu trực quan thuộc chủ dự án.
+
+### Checkpoint triển khai và kiểm chứng V2
+
+- Code và test tại 2f74fd9. 81/81 operation OpenAPI khớp handoff, 226 điều khiển nguồn đã đối chiếu, 160 liên hệ FR trong ledger và 37/37 biến thể route-vai trò có ảnh. Hồi quy lint/build, Jest 67/67, Vitest 2/2, Chrome và Edge 21/21.
+- Sau khi xem ảnh thực, đã chuyển hàng chờ/lịch sử giao sang bảng, thao tác giao và hóa đơn sang drawer, gom điều hướng tài khoản và thêm phân bố M09 từ số liệu server. Đã xử lý tràn topbar ở viewport 360px và đồng bộ thao tác test khuyến mãi với lúc form đóng.
+- Ảnh local tại D:/UI_UX_Redesign_V2_Preview/index.html. [Converge](../specs/ui-ux-redesign/convergence.md) · [34 tình huống](ui-ux/redesign/traceability/baseline-E2E.csv). Chưa đo NFR-01 và chưa xác minh trực quan mọi tổ hợp trạng thái hiếm. Chờ nghiệm thu trực tiếp trước tích hợp; F11 chưa bắt đầu.
