@@ -165,3 +165,19 @@ it('retains active sessions and demo data after reopening the backend', async ()
   const current = await agent().get('/api/auth/me').set('Cookie', session).expect(200);
   expect(current.body).toEqual({ id: accountId, name: 'Quản lý demo', role: 'SUPPORT_MANAGER' });
 });
+
+it('serializes concurrent activity and logout and records a single logout', async () => {
+  const client = agent();
+  const signedIn = await login(client, 'cashier.demo');
+  const csrf = await proof(client);
+  const requests = await Promise.all(['/activity', '/logout', '/logout'].map(path =>
+    client.post('/api/auth' + path).set('x-csrf-token', csrf).send(),
+  ));
+  expect([204, 401]).toContain(requests[0].status);
+  expect(requests.slice(1).map(response => response.status)).toEqual([204, 204]);
+  await client.get('/api/auth/me').expect(401);
+  const [audit] = await db.query(
+    "SELECT count(*)::int AS count FROM auth_audit WHERE account_id=$1 AND action='logout'", [signedIn.body.id],
+  );
+  expect(audit.count).toBe(1);
+});

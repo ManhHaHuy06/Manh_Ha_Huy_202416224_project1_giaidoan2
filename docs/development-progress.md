@@ -7,8 +7,8 @@ Ngày cập nhật 2026-12-13. Phạm vi được ủy quyền F01–F10, dừng
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Nhánh tích hợp | Main cục bộ tại c9222ce, tích hợp F01–F04. |
-| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001–T003 đã kiểm chứng. Backend T004–T006 có API và worker, đã chạy test API; chuẩn bị xác minh Compose và UI T007. |
-| Thay đổi chưa commit | UI danh mục và thao tác thêm giỏ đang triển khai, chưa commit tại mốc API thanh toán. |
+| Task đang thực hiện | F05 đã Specify, đang Clarify trên codex/005-cart-order-payment-loyalty. Implement F05. T001–T003 đã kiểm chứng. Backend, worker và UI F05 đã chạy trên Compose. Đang hoàn tất Converge và hồi quy trình duyệt. |
+| Thay đổi chưa commit | Mốc sửa hồi quy AUTH đã ghi nhận. UI F05 và các kiểm tra Converge đang chờ commit tích hợp. |
 | Bước tiếp theo | Kiểm chứng worker trên Compose, hoàn thiện trang giỏ, đơn và điểm, thêm browser E2E. |
 | GitHub | Không push hoặc merge từ xa. GitHub Actions chưa chạy trên remote. |
 
@@ -69,3 +69,5 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - Bộ riêng F05 đạt 6/6 trên PostgreSQL. Bao gồm tồn cuối cạnh tranh giữa hai hội viên, điểm/lượt cuối theo hội viên, từ chối địa chỉ của người khác và snapshot tồn tại sau khi đổi dữ liệu nguồn.
 
 - Build/lint, Jest 32/32, Vitest 2/2 sau nhóm API theo dõi, hết hạn, thanh toán và sổ điểm. Ca F05 chạy retry, PAID khi hoàn khoản dư, hủy lặp, thu đến muộn, quyết toán một lần. T004–T006 còn kiểm chứng tích hợp Compose và giao quyền cho luồng giao hàng F06.
+
+- Converge phát hiện lỗi thứ tự khóa AUTH giữa đăng xuất và cập nhật hoạt động, đã sửa và chạy Jest 36/36 gồm ca cạnh tranh, Vitest 2/2 và lint. Kiểm tra trình duyệt đang xác minh lại trên bản Compose mới.
