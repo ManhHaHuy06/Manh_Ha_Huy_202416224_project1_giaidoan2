@@ -32,8 +32,9 @@ test('F09 member submits a closed-ticket review and manager reads it in the supp
   await page.getByLabel('Số điện thoại').fill(mobile);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button',{name:'Đăng nhập'}).click();
-  await page.getByRole('link',{name:'Hỗ trợ khách hàng'}).click();
-  await page.getByRole('button',{name:'Xem yêu cầu '+tag}).click();
+  await expect(page).toHaveURL(/\/danh-muc$/);
+  await page.goto('/ho-tro');
+  await page.getByRole('button',{name:tag, exact:true}).click();
   await page.getByRole('radio',{name:'5 sao'}).check();
   await page.getByLabel('Nhận xét (tùy chọn)').fill(text);
   await page.getByRole('button',{name:'Gửi đánh giá'}).click();
@@ -44,8 +45,7 @@ test('F09 member submits a closed-ticket review and manager reads it in the supp
   await page.getByLabel('Tên đăng nhập').fill('manager.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button',{name:'Đăng nhập'}).click();
-  await page.getByRole('link',{name:'Hỗ trợ khách hàng'}).click();
-  await page.getByRole('link',{name:'Tra cứu phản hồi'}).click();
+  await page.getByRole('link',{name:'Phản hồi', exact:true}).click();
   await page.getByRole('radio',{name:'Đánh giá hỗ trợ'}).check();
   await expect(page.getByText(text,{exact:true})).toBeVisible();
   for (const width of [360,768,1280]) {

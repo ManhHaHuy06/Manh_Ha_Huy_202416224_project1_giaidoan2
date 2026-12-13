@@ -6,25 +6,27 @@ const password = process.env.DEMO_PASSWORD;
 if (!password) throw new Error('Set DEMO_PASSWORD in the environment before running the demo E2E tests');
 
 const cases = [
-  ['CUSTOMER', '0300000001', 'Mua sắm'],
-  ['SUPPORT_STAFF', 'support.demo', 'Chăm sóc khách hàng'],
-  ['SUPPORT_MANAGER', 'manager.demo', 'Quản lý'],
-  ['DELIVERY_STAFF', 'delivery.demo', 'Giao hàng'],
-  ['CASHIER', 'cashier.demo', 'Bán hàng tại quầy'],
-  ['INVENTORY_STAFF', 'inventory.demo', 'Quản lý hàng hóa'],
+  ['CUSTOMER', '0300000001', '/danh-muc', 'Danh mục mua sắm'],
+  ['SUPPORT_STAFF', 'support.demo', '/ho-tro', 'Hộp thư hỗ trợ'],
+  ['SUPPORT_MANAGER', 'manager.demo', '/bao-cao', 'Báo cáo hoạt động'],
+  ['DELIVERY_STAFF', 'delivery.demo', '/giao-hang', 'Giao hàng'],
+  ['CASHIER', 'cashier.demo', '/ban-tai-quay', 'Bán hàng tại quầy'],
+  ['INVENTORY_STAFF', 'inventory.demo', '/ton-kho', 'Danh mục và tồn kho'],
 ];
 
-for (const [role, identifier, heading] of cases) {
+for (const [role, identifier, workspace, heading] of cases) {
   test(`F01 six role portals: ${role}`, async ({ page }) => {
     const customer = role === 'CUSTOMER';
     await page.goto(customer ? '/dang-nhap' : '/noi-bo/dang-nhap');
     await page.getByLabel(customer ? 'Số điện thoại' : 'Tên đăng nhập').fill(identifier);
     await page.locator('input[autocomplete="current-password"]').fill(password);
     await page.getByRole('button', { name: 'Đăng nhập' }).click();
+    await expect(page).toHaveURL(new RegExp(workspace + '$'));
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole('button', { name: 'Đăng xuất' })).toBeVisible();
-    await page.getByRole('button', { name: 'Đăng xuất' }).click();
+    await page.goto('/khu-vuc/' + role);
+    await expect(page).toHaveURL(new RegExp(workspace + '$'));
+    await page.getByRole('banner').getByRole('button', { name: /demo/i }).click();
+    await page.getByRole('menuitem', { name: 'Đăng xuất' }).click();
     await expect(page.getByRole('heading', { name: customer ? 'Đăng nhập hội viên' : 'Đăng nhập nội bộ' })).toBeVisible();
   });
 }
@@ -48,7 +50,7 @@ test('UX-AUTH-01 confines cashier navigation and opens account actions within PO
   await page.getByLabel('Tên đăng nhập').fill('cashier.demo');
   await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await page.getByRole('link', { name: 'Bán hàng tại quầy' }).click();
+  await expect(page).toHaveURL(/\/ban-tai-quay$/);
   await expect(page.getByRole('heading', { name: 'Bán hàng tại quầy' })).toBeVisible();
   await page.getByRole('button', { name: 'Thu ngân demo' }).click();
   await page.getByRole('menuitem', { name: 'Đổi mật khẩu' }).click();
@@ -67,8 +69,9 @@ test('E2E-34 excludes OTP and recovery and requires the current password', async
   await page.getByLabel('Số điện thoại').fill('0300000001');
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await expect(page.getByRole('heading', { name: 'Mua sắm' })).toBeVisible();
-  await page.getByRole('button', { name: 'Đổi mật khẩu' }).click();
+  await expect(page.getByRole('heading', { name: 'Danh mục mua sắm' })).toBeVisible();
+  await page.getByRole('banner').getByRole('button', { name: /demo/i }).click();
+  await page.getByRole('menuitem', { name: 'Đổi mật khẩu' }).click();
   await page.getByLabel('Mật khẩu hiện tại').fill(fresh);
   await page.getByLabel('Mật khẩu mới').fill(fresh);
   await page.getByRole('button', { name: 'Lưu mật khẩu' }).click();

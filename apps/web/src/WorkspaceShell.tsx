@@ -8,19 +8,30 @@ export const roleTitles: Record<string, string> = {
   DELIVERY_STAFF: 'Nhân viên giao hàng', SUPPORT_STAFF: 'Nhân viên CSKH', SUPPORT_MANAGER: 'Quản lý',
 };
 
-export const links: Record<string, [string, string][]> = {
-  CUSTOMER: [['/danh-muc','Xem danh mục'],['/gio-hang','Giỏ hàng'],['/don-hang','Đơn hàng'],
-    ['/hoi-vien','Hồ sơ và địa chỉ'],['/diem','Điểm hội viên'],['/uu-dai','Kiểm tra ưu đãi'],['/ho-tro','Hỗ trợ khách hàng']],
-  CASHIER: [['/ban-tai-quay','Bán hàng tại quầy'],['/tra-cuu-hoi-vien','Tra cứu hội viên'],
-    ['/uu-dai','Kiểm tra ưu đãi'],['/danh-muc','Xem danh mục']],
-  INVENTORY_STAFF: [['/ton-kho','Danh mục và tồn kho']],
-  DELIVERY_STAFF: [['/giao-hang','Đơn giao hàng']],
-  SUPPORT_STAFF: [['/ho-tro','Hỗ trợ khách hàng'],['/tra-cuu-hoi-vien','Tra cứu hội viên'],['/phan-hoi','Phản hồi khách hàng']],
-  SUPPORT_MANAGER: [['/bao-cao','Báo cáo hoạt động'],['/ho-tro','Hỗ trợ khách hàng'],['/phan-hoi','Phản hồi khách hàng'],
-    ['/tra-cuu-hoi-vien','Tra cứu hội viên'],['/nhan-vien','Danh sách nhân viên'],['/khuyen-mai','Quản lý khuyến mãi']],
+export const workspaceHome: Record<string, string> = {
+  CUSTOMER: '/danh-muc', CASHIER: '/ban-tai-quay', INVENTORY_STAFF: '/ton-kho',
+  DELIVERY_STAFF: '/giao-hang', SUPPORT_STAFF: '/ho-tro', SUPPORT_MANAGER: '/bao-cao',
 };
 
-function AccountMenu({ account, home }: { account: Account; home: string }) {
+const accountLinks = [
+  ['/don-hang', 'Đơn hàng'], ['/diem', 'Điểm & lịch sử mua'],
+  ['/hoi-vien', 'Hồ sơ & địa chỉ'], ['/ho-tro', 'Hỗ trợ'],
+];
+
+const links: Record<string, { heading?: string; items: string[][] }[]> = {
+  CASHIER: [{ items: [['/ban-tai-quay', 'Bán tại quầy'], ['/tra-cuu-hoi-vien', 'Tra cứu hội viên'],
+    ['/uu-dai', 'Kiểm tra ưu đãi'], ['/danh-muc', 'Danh mục sản phẩm']] }],
+  INVENTORY_STAFF: [{ items: [['/ton-kho', 'Kho hàng']] }],
+  DELIVERY_STAFF: [{ items: [['/giao-hang', 'Công việc giao hàng']] }],
+  SUPPORT_STAFF: [{ items: [['/ho-tro', 'Hộp thư hỗ trợ'], ['/tra-cuu-hoi-vien', 'Tra cứu hội viên'], ['/phan-hoi', 'Phản hồi khách hàng']] }],
+  SUPPORT_MANAGER: [
+    { items: [['/bao-cao', 'Báo cáo hoạt động']] },
+    { heading: 'Quản trị', items: [['/tra-cuu-hoi-vien', 'Hội viên'], ['/nhan-vien', 'Nhân viên'], ['/khuyen-mai', 'Khuyến mãi']] },
+    { heading: 'Dịch vụ khách hàng', items: [['/ho-tro', 'Giám sát hỗ trợ'], ['/phan-hoi', 'Phản hồi']] },
+  ],
+};
+
+function AccountMenu({ account }: { account: Account }) {
   const navigate = useNavigate();
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -44,12 +55,12 @@ function AccountMenu({ account, home }: { account: Account; home: string }) {
   return <>
     <Dropdown trigger={['click']} menu={{
       items: [
-        { key: 'account', label: 'Khu vực tài khoản' },
+        ...(account.role === 'CUSTOMER' ? [{ key: 'account', label: 'Hồ sơ & địa chỉ' }] : []),
         { key: 'password', label: 'Đổi mật khẩu' },
         { key: 'logout', label: 'Đăng xuất' },
       ],
       onClick: ({ key }) => {
-        if (key === 'account') navigate(home);
+        if (key === 'account') navigate('/hoi-vien');
         if (key === 'password') { setError(''); setPasswordOpen(true); }
         if (key === 'logout') void submit(auth.logout);
       },
@@ -75,13 +86,45 @@ function AccountMenu({ account, home }: { account: Account; home: string }) {
   </>;
 }
 
-export function WorkspaceShell({ account, children, landing = false }: {
-  account: Account; children: ReactNode; landing?: boolean;
-}) {
+function StoreHeader({ account }: { account?: Account }) {
+  return <header className="storefront-topbar">
+    <Link className="app-brand" to="/danh-muc"><span className="brand-mark" aria-hidden="true">SC</span><strong>Supermarket CRM</strong></Link>
+    <nav aria-label="Mua sắm và hội viên">
+      <NavLink to="/danh-muc">{account ? 'Mua sắm' : 'Danh mục'}</NavLink>
+      {account ? <>
+        <NavLink to="/uu-dai">Kiểm tra ưu đãi</NavLink>
+        <NavLink to="/gio-hang">Giỏ hàng</NavLink>
+        <AccountMenu account={account} />
+      </> : <>
+        <NavLink to="/dang-nhap">Đăng nhập</NavLink>
+        <NavLink to="/dang-ky">Đăng ký</NavLink>
+      </>}
+    </nav>
+  </header>;
+}
+
+export function WorkspaceShell({ account, children }: { account: Account; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const location = useLocation();
-  const home = '/khu-vuc/' + account.role;
-  const navigation = links[account.role] ?? [];
+  const home = workspaceHome[account.role];
+  if (account.role === 'CUSTOMER') {
+    const accountArea = accountLinks.some(([to]) => location.pathname === to || location.pathname.startsWith(to + '/'))
+      || location.pathname.startsWith('/danh-gia/tai-quay/');
+    return <div className="storefront-shell">
+      <StoreHeader account={account} />
+      {accountArea ? <div className="customer-account-layout">
+        <nav aria-label="Khu vực tài khoản">
+          {accountLinks.map(([to, title]) => <NavLink key={to} to={to}
+            className={({ isActive }) => isActive || to === '/diem' && location.pathname.startsWith('/danh-gia/tai-quay/') ? 'active' : undefined}
+          >{title}</NavLink>)}
+        </nav>
+        <div className="app-shell-body">{children}</div>
+      </div> : children}
+    </div>;
+  }
+  const groups = links[account.role] ?? [];
+  const title = groups.flatMap(group => group.items).find(([path]) =>
+    location.pathname === path || location.pathname.startsWith(path + '/'))?.[1];
   return <div className="app-shell">
     <aside className={'app-sidebar' + (menu ? ' is-open' : '')} id="workspace-navigation">
       <Link to={home} className="app-brand" onClick={() => setMenu(false)}>
@@ -89,18 +132,18 @@ export function WorkspaceShell({ account, children, landing = false }: {
         <strong>Supermarket CRM</strong>
       </Link>
       <nav aria-label="Điều hướng nghiệp vụ">
-        <NavLink end to={home} onClick={() => setMenu(false)}>Tổng quan</NavLink>
-        {!landing && navigation.map(([to, title]) => <NavLink key={to} to={to} onClick={() => setMenu(false)}>{title}</NavLink>)}
+        {groups.map(({ heading, items }) => <div className="app-nav-group" key={items[0][0]}>
+          {heading && <p>{heading}</p>}
+          {items.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setMenu(false)}>{label}</NavLink>)}
+        </div>)}
       </nav>
     </aside>
     <div className="app-shell-body">
       <header className="app-topbar">
         <Button className="app-menu-toggle" aria-controls="workspace-navigation" aria-expanded={menu}
           aria-label="Danh mục chức năng" onClick={() => setMenu(!menu)}>Menu</Button>
-        <span className="app-breadcrumb">{roleTitles[account.role]} <span aria-hidden="true">/</span> {
-          navigation.find(([to]) => location.pathname === to || location.pathname.startsWith(to + '/'))?.[1] ?? 'Tổng quan'
-        }</span>
-        {landing ? <Link className="app-account" to={home}>{account.name}</Link> : <AccountMenu account={account} home={home} />}
+        <span className="app-breadcrumb">{roleTitles[account.role]}{title && <> <span aria-hidden="true">/</span> {title}</>}</span>
+        <AccountMenu account={account} />
       </header>
       {children}
     </div>
@@ -126,7 +169,7 @@ export function ProtectedWorkspace({ roles, children }: { roles: string[]; child
   if (!account || !roles.includes(account.role)) return <main className="access-state">
     <h1>{account ? 'Không có quyền truy cập' : 'Kiểm tra phiên đăng nhập'}</h1>
     <Alert type={account ? 'warning' : 'error'} title={error || 'Tài khoản hiện tại không được phép mở trang này.'} showIcon />
-    <p><Link to={account ? '/khu-vuc/' + account.role : login} state={{ from: location.pathname }}>
+    <p><Link to={account ? workspaceHome[account.role] : login} state={{ from: location.pathname }}>
       {account ? 'Về khu vực tài khoản' : 'Về trang đăng nhập'}
     </Link></p>
   </main>;
@@ -135,11 +178,13 @@ export function ProtectedWorkspace({ roles, children }: { roles: string[]; child
 }
 
 export function StorefrontShell({ children }: { children: ReactNode }) {
-  return <div className="storefront-shell">
-    <header className="storefront-topbar">
-      <Link className="app-brand" to="/danh-muc"><span className="brand-mark" aria-hidden="true">SC</span><strong>Supermarket CRM</strong></Link>
-      <nav aria-label="Mua sắm và hội viên"><NavLink to="/danh-muc">Danh mục</NavLink><NavLink to="/dang-nhap">Hội viên</NavLink></nav>
-    </header>
-    {children}
-  </div>;
+  const [account, setAccount] = useState<Account>();
+  useEffect(() => {
+    let current = true;
+    void auth.me().then(value => { if (current) setAccount(value); }).catch(() => undefined);
+    return () => { current = false; };
+  }, []);
+  return account && ['CUSTOMER', 'CASHIER'].includes(account.role)
+    ? <WorkspaceShell account={account}>{children}</WorkspaceShell>
+    : <div className="storefront-shell"><StoreHeader />{children}</div>;
 }

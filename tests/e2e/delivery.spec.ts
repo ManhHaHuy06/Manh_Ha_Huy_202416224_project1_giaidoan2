@@ -39,7 +39,7 @@ test('F06 confirms COD and keeps delivery assigned until failed stock is returne
   await page.getByLabel('Tên đăng nhập').fill('delivery.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await page.getByRole('link', { name: 'Đơn giao hàng' }).click();
+  await page.getByRole('link', { name: 'Công việc giao hàng' }).click();
   await expect(page.getByRole('heading', { name: 'Giao hàng', exact: true })).toBeVisible();
   await expect(page.getByText('Người nhận F06', { exact: false })).toHaveCount(0);
   const card = (id: string) => page.locator('.ant-card:visible').filter({ hasText: 'Đơn ' + id.slice(0, 8) });

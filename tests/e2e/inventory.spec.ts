@@ -10,7 +10,7 @@ test('F03 warehouse workflows and public search use real data', async ({ page })
   await page.getByLabel('Tên đăng nhập').fill('inventory.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button', { name:'Đăng nhập' }).click();
-  await page.getByRole('link', { name:'Danh mục và tồn kho' }).click();
+  await page.getByRole('link', { name:'Kho hàng' }).click();
   await page.getByRole('tab', { name:'Danh mục', exact:true }).click();
   await page.getByRole('button', { name:'Thêm danh mục' }).click();
   await page.getByLabel('Mã danh mục').fill(prefix);

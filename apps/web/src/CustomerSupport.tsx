@@ -1,6 +1,6 @@
-import { Alert, Button, Card, Form, Input, Popconfirm, Select, Space, Switch } from 'antd';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Alert, Button, Drawer, Empty, Form, Input, Modal, Popconfirm, Segmented, Select, Space, Spin, Switch } from 'antd';
+import { isAxiosError } from 'axios';
+import { useEffect, useRef, useState } from 'react';
 import { auth, getCrm, messageFor, writeCrm } from './api';
 import { useSessionActivity } from './useSessionActivity';
 
@@ -30,6 +30,10 @@ export function CustomerSupport() {
   const [role, setRole] = useState<Role>();
   const [available, setAvailable] = useState(false);
   const [list, setList] = useState<Ticket[]>([]);
+  const [group, setGroup] = useState('open');
+  const [creating, setCreating] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  const [transferring, setTransferring] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>();
   const [selected, setSelected] = useState<string>();
   const [detail, setDetail] = useState<Ticket>();
@@ -39,17 +43,20 @@ export function CustomerSupport() {
   const [resolving, setResolving] = useState(false);
   const [createForm] = Form.useForm();
   const [replyForm] = Form.useForm();
+  const [resolutionForm] = Form.useForm();
+  const foreground = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const login = role === 'CUSTOMER' ? '/dang-nhap' : '/noi-bo/dang-nhap';
   useSessionActivity(Boolean(role), login);
 
   async function run(task: () => Promise<void>) {
+    foreground.current = true;
     setError('');
     setBusy(true);
     try { await task(); }
     catch (cause) { setError(messageFor(cause)); }
-    finally { setBusy(false); }
+    finally { foreground.current = false; setBusy(false); }
   }
 
   async function readTicket(id: string) {
@@ -65,7 +72,6 @@ export function CustomerSupport() {
       if (user.role !== 'CUSTOMER' && user.role !== 'SUPPORT_STAFF' && user.role !== 'SUPPORT_MANAGER') return;
       setList(rows);
       if (user.role === 'SUPPORT_STAFF') setAvailable((await getCrm<{available: boolean}>('/support/availability')).available);
-      if (user.role === 'SUPPORT_MANAGER') setRecipients(await getCrm('/support/recipients'));
       if (user.role === 'CUSTOMER') {
         const [online, points] = await Promise.all([
           getCrm<Order[]>('/sales/orders'), getCrm<{ purchases: Order[] }>('/sales/loyalty'),
@@ -73,29 +79,56 @@ export function CustomerSupport() {
         setOrders([...new Map([...online, ...points.purchases].map(order => [order.id,order])).values()]);
       }
       setRole(user.role);
+      const first = rows.find(ticket => ticket.status !== 'CLOSED') ?? rows[0];
+      if (user.role === 'CUSTOMER') setGroup('all');
+      if (first) {
+        await readTicket(first.id);
+      }
     });
   }, []);
 
   useEffect(() => {
-    if (!role) return;
-    let open = true;
-    const timer = window.setInterval(() => {
-      void getCrm<Ticket[]>(endpoint).then(rows => {
-        if (!open) return;
+    if (!role || busy) return;
+    const abort = new AbortController();
+    let running = false;
+
+    function clearLostTicket() {
+      setSelected(undefined);
+      setDetail(undefined);
+      replyForm.resetFields();
+      resolutionForm.resetFields();
+      setResolving(false);
+      setTransferring(false);
+      setTarget(undefined);
+      setShowDetails(false);
+      setError('Yêu cầu đã chọn không còn thuộc phạm vi truy cập.');
+    }
+
+    const timer = window.setInterval(async () => {
+      if (running || foreground.current) return;
+      running = true;
+      try {
+        const rows = await getCrm<Ticket[]>(endpoint, undefined, abort.signal);
+        if (abort.signal.aborted || foreground.current) return;
         setList(rows);
         if (!selected) return;
         if (!rows.some(ticket => ticket.id === selected)) {
-          setSelected(undefined);
-          setDetail(undefined);
+          clearLostTicket();
           return;
         }
-        return getCrm<Ticket>(endpoint + '/' + selected).then(ticket => {
-          if (open) setDetail(existing => existing?.id === selected ? ticket : existing);
-        });
-      }).catch(() => undefined);
+        const ticket = await getCrm<Ticket>(endpoint + '/' + selected, undefined, abort.signal);
+        if (!abort.signal.aborted && !foreground.current) {
+          setDetail(existing => existing?.id === selected ? ticket : existing);
+        }
+      } catch (cause) {
+        if (!abort.signal.aborted && !foreground.current && selected && isAxiosError(cause)
+          && [401, 403, 404].includes(cause.response?.status ?? 0)) clearLostTicket();
+      } finally {
+        running = false;
+      }
     }, 1500);
-    return () => { open = false; window.clearInterval(timer); };
-  }, [role, selected]);
+    return () => { abort.abort(); window.clearInterval(timer); };
+  }, [role, selected, busy, replyForm, resolutionForm]);
 
   async function submit(action: string, input?: object) {
     if (!selected) return;
@@ -103,113 +136,175 @@ export function CustomerSupport() {
       await writeCrm('POST', endpoint + '/' + selected + '/' + action, input ?? {});
       setList(await getCrm(endpoint));
       await readTicket(selected);
-      replyForm.resetFields();
-      setResolving(false);
-      setTarget(undefined);
+      if (action === 'messages') replyForm.resetFields();
+      if (action === 'resolve') {
+        resolutionForm.resetFields();
+        setResolving(false);
+      }
+      if (action === 'transfer') {
+        setTransferring(false);
+        setTarget(undefined);
+      }
     });
   }
 
-  return <main className="workspace">
-    <header className="workspace-header">Supermarket CRM</header>
-    <section className="workspace-content">
-      {role ? <Link to={'/khu-vuc/' + role}>Về khu vực tài khoản</Link> : <Link to={login}>Về đăng nhập</Link>}
-      <h1>Hỗ trợ khách hàng</h1>
-      {(role === 'SUPPORT_STAFF' || role === 'SUPPORT_MANAGER') && <Link to="/phan-hoi">Tra cứu phản hồi</Link>}
-      {error && <Alert type="error" title={error} showIcon />}
-      {role === 'SUPPORT_STAFF' && <p>
+  const canResolve = role === 'SUPPORT_STAFF' && detail
+    && ['IN_PROGRESS', 'WAITING_CUSTOMER'].includes(detail.status);
+  const canTransfer = role === 'SUPPORT_MANAGER' && detail?.assigneeId
+    && ['IN_PROGRESS', 'WAITING_CUSTOMER', 'RESOLVED'].includes(detail.status);
+  const groups = [
+    { label: 'Chưa đóng', value: 'open' },
+    { label: 'Tất cả', value: 'all' },
+    { label: 'Đã đóng', value: 'closed' },
+    ...(role === 'SUPPORT_MANAGER' ? [{ label: 'Chờ phân công', value: 'queue' }] : []),
+  ];
+  const visible = list.filter(ticket => (!statusFilter || ticket.status === statusFilter)
+    && (group === 'all' || group === 'open' && ticket.status !== 'CLOSED'
+      || group === 'closed' && ticket.status === 'CLOSED' || group === 'queue' && ticket.status === 'OPEN'));
+
+  const history = detail && <>
+    <h2>Lịch sử xử lý</h2>
+    <p>Mã yêu cầu · {detail.id.slice(0, 8)}</p>
+    <p>{detail.category} · {time(detail.createdAt)}</p>
+    {detail.orderId && <p>Đơn liên quan · {detail.orderId.slice(0, 8)}</p>}
+    {detail.history?.map(row => <p key={row.id}>
+      {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
+      {role === 'SUPPORT_MANAGER' && row.fromName && row.toName && ' · ' + row.fromName + ' → ' + row.toName}
+    </p>)}
+  </>;
+
+  return <main className={'support-workspace' + (role === 'CUSTOMER' ? ' support-customer' : '')}>
+    <header className="support-toolbar">
+      <h1>{role === 'SUPPORT_STAFF' ? 'Hộp thư hỗ trợ'
+        : role === 'SUPPORT_MANAGER' ? 'Giám sát hỗ trợ' : 'Yêu cầu hỗ trợ'}</h1>
+      {role === 'SUPPORT_STAFF' && <Space>
         <Switch aria-label="Sẵn sàng nhận việc" checked={available} loading={busy} onChange={value => void run(async () =>
-          setAvailable((await writeCrm<{available:boolean}>('PATCH','/support/availability',{available:value})).available),
-        )} /> {available ? 'Đang nhận việc' : 'Tắt nhận việc'}
-      </p>}
-      {role === 'CUSTOMER' && <Card title="Tạo yêu cầu hỗ trợ">
-        <Form form={createForm} layout="vertical" onFinish={input => run(async () => {
-          const ticket = await writeCrm<Ticket>('POST',endpoint,input);
-          setList(await getCrm(endpoint));
-          await readTicket(ticket.id);
-          createForm.resetFields();
-        })}>
-          <Form.Item label="Chủ đề" name="subject" rules={[{ required:true, whitespace:true }]}>
-            <Input maxLength={160} />
-          </Form.Item>
-          <Form.Item label="Nhóm yêu cầu" name="category" rules={[{ required:true, whitespace:true }]}>
-            <Input maxLength={80} />
-          </Form.Item>
-          <Form.Item label="Đơn liên quan" name="orderId">
-            <Select allowClear placeholder="Có thể bỏ trống" options={orders.map(order => ({
-              value:order.id,label:'Đơn '+order.id.slice(0,8),
-            }))} />
-          </Form.Item>
-          <Form.Item label="Nội dung yêu cầu" name="message" rules={[{ required:true, whitespace:true }]}>
-            <Input.TextArea maxLength={4000} />
-          </Form.Item>
-          <Button type="primary" htmlType="submit" loading={busy}>Gửi yêu cầu</Button>
-        </Form>
-      </Card>}
-      <div className="helpdesk-layout"><section className="work-panel helpdesk-inbox">
-      {role && <>
-        <h2>{role === 'SUPPORT_MANAGER' ? 'Toàn bộ yêu cầu và hàng chờ' : 'Yêu cầu của tôi'}</h2>
-        <Select className="inbox-filter" aria-label="Lọc trạng thái yêu cầu" placeholder="Tất cả trạng thái"
-          value={statusFilter} allowClear onChange={setStatusFilter}
-          options={Object.entries(labels).map(([value,label]) => ({value,label}))} />
-        {!list.some(ticket => !statusFilter || ticket.status === statusFilter) && <p>Không có yêu cầu phù hợp.</p>}
-        <div className="inbox-records">{list.filter(ticket => !statusFilter || ticket.status === statusFilter).map(ticket => <Card key={ticket.id} size="small" className={selected === ticket.id ? "ticket-selected" : undefined} title={ticket.subject}>
-          <p>{ticket.category} · {labels[ticket.status]}</p>
-          <Button disabled={busy} onClick={() => void run(async () => {
-            setTarget(undefined);
-            setResolving(false);
-            replyForm.resetFields();
-            await readTicket(ticket.id);
-          })}>Xem yêu cầu {ticket.subject}</Button>
-        </Card>)}</div>
-      </>}
-      </section><section className="helpdesk-thread">
-      {!detail && role && <div className="work-panel"><h2>Chi tiết yêu cầu</h2><p>Chọn yêu cầu trong danh sách để xem cuộc trao đổi.</p></div>}
-      {detail && <Card title={detail.subject}>
-        <p>Trạng thái · {labels[detail.status]}</p>
-        {detail.orderId && <p>Đơn liên quan · {detail.orderId.slice(0,8)}</p>}
-        {detail.resolution && <p style={{ overflowWrap:'anywhere' }}>Kết quả · {detail.resolution}</p>}
-        <h2>Trao đổi văn bản</h2>
-        {detail.messages?.map(message => <div key={message.id}>
-          <strong>{message.sender}</strong> · {time(message.createdAt)}
-          <p style={{ overflowWrap:'anywhere', whiteSpace:'pre-wrap' }}>{message.body}</p>
-        </div>)}
-        {role && role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED' &&
-          <Form form={replyForm} layout="vertical" onFinish={values => submit(resolving ? 'resolve' : 'messages',values)}>
-            <Form.Item label={resolving ? 'Kết quả giải quyết' : 'Tin nhắn'} name="text" rules={[{ required:true, whitespace:true }]}>
-              <Input.TextArea maxLength={4000} />
-            </Form.Item>
+          setAvailable((await writeCrm<{ available: boolean }>('PATCH', '/support/availability', { available: value })).available),
+        )} />
+        {available ? 'Đang nhận việc' : 'Tắt nhận việc'}
+      </Space>}
+      {role === 'CUSTOMER' && <Button type="primary" onClick={() => setCreating(true)}>Tạo yêu cầu</Button>}
+    </header>
+    {error && <Alert type="error" title={error} showIcon />}
+    {!role && busy && <Spin aria-label="Đang tải yêu cầu" />}
+    {role && <div className="support-panes">
+      <section className="support-list" aria-label="Danh sách yêu cầu">
+        {role !== 'CUSTOMER' && <Segmented aria-label="Nhóm yêu cầu hỗ trợ" value={group} options={groups}
+          onChange={value => { setGroup(value); setStatusFilter(undefined); }} />}
+        <Select aria-label="Lọc trạng thái yêu cầu" placeholder="Tất cả trạng thái" value={statusFilter}
+          allowClear onChange={setStatusFilter}
+          options={Object.entries(labels).map(([value, label]) => ({ value, label }))} />
+        <div className="support-records">
+          {!visible.length && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Không có yêu cầu phù hợp." />}
+          {visible.map(ticket => <button key={ticket.id} type="button" className="support-record"
+            aria-label={ticket.subject} aria-pressed={selected === ticket.id} disabled={busy}
+            onClick={() => {
+              if (selected === ticket.id) return;
+              void run(async () => {
+                await readTicket(ticket.id);
+                replyForm.resetFields();
+                resolutionForm.resetFields();
+                setResolving(false);
+                setTransferring(false);
+                setTarget(undefined);
+              });
+            }}>
+            <strong>{ticket.subject}</strong>
+            <span>{ticket.category} · {labels[ticket.status]}</span>
+            <small>{time(ticket.createdAt)}</small>
+          </button>)}
+        </div>
+      </section>
+      <section className="support-conversation" aria-label="Hội thoại">
+        {!detail && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chọn yêu cầu để xem cuộc trao đổi." />}
+        {detail && <>
+          <div className="support-thread-header">
+            <h2>{detail.subject}</h2>
+            <div>Trạng thái · {labels[detail.status]}</div>
             <Space wrap>
-              <Button type="primary" htmlType="submit" loading={busy}>{resolving ? 'Lưu kết quả' : 'Gửi tin nhắn'}</Button>
-              {resolving && <Button onClick={() => { setResolving(false); replyForm.resetFields(); }}>Quay lại</Button>}
+              <Button className="support-details-button" onClick={() => setShowDetails(true)}>Chi tiết</Button>
               {role === 'SUPPORT_STAFF' && detail.status === 'IN_PROGRESS' &&
                 <Button disabled={busy} onClick={() => void submit('wait')}>Chờ khách phản hồi</Button>}
-              {role === 'SUPPORT_STAFF' && ['IN_PROGRESS','WAITING_CUSTOMER'].includes(detail.status) && !resolving &&
-                <Button disabled={busy} onClick={() => { replyForm.resetFields(); setResolving(true); }}>Ghi kết quả giải quyết</Button>}
-              {role === 'CUSTOMER' && detail.status === 'RESOLVED' && <>
-                <Button disabled={busy} onClick={() => void submit('reopen')}>Yêu cầu xử lý lại</Button>
-                <Popconfirm title="Xác nhận đã giải quyết yêu cầu?" onConfirm={() => submit('close')} okText="Xác nhận" cancelText="Quay lại">
-                  <Button disabled={busy}>Xác nhận đóng</Button>
-                </Popconfirm>
-              </>}
+              {canResolve && <Button disabled={busy} onClick={() => setResolving(true)}>Ghi kết quả giải quyết</Button>}
+              {canTransfer && <Button disabled={busy} onClick={() => void run(async () => {
+                setRecipients(await getCrm<Recipient[]>('/support/recipients'));
+                setTarget(undefined);
+                setTransferring(true);
+              })}>Chuyển giao</Button>}
             </Space>
-          </Form>}
-        {role === 'SUPPORT_MANAGER' && detail.assigneeId && detail.status !== 'CLOSED' && <Space wrap>
-          <Select aria-label="Nhân viên nhận bàn giao" value={target} onChange={setTarget} placeholder="Nhân viên nhận bàn giao"
-            onOpenChange={open => { if (open) void getCrm<Recipient[]>('/support/recipients').then(setRecipients).catch(cause => setError(messageFor(cause))); }}
-            style={{ minWidth:190 }} options={recipients.filter(row => row.id !== detail.assigneeId).map(row => ({
-              value:row.id,label:row.name+' · '+row.code,
-            }))} />
-          <Button disabled={busy || !target} onClick={() => void submit('transfer',{recipientId:target})}>Chuyển giao</Button>
-        </Space>}
-        {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel key={detail.id} kind="tickets" id={detail.id} />}
-      </Card>}
-      </section><aside className="work-panel helpdesk-history" aria-label="Lịch sử yêu cầu">
-      <h2>Lịch sử xử lý</h2>
-        {detail?.history?.map(row => <p key={row.id}>
-          {time(row.createdAt)} · {actions[row.action] ?? row.action} · {labels[row.status]}
-          {role === 'SUPPORT_MANAGER' && row.fromName && row.toName && ' · '+row.fromName+' → '+row.toName}
-        </p>)}
-      </aside></div>
-    </section>
+          </div>
+          <div className="support-messages">
+            {detail.resolution && <p><strong>Kết quả</strong> · {detail.resolution}</p>}
+            {detail.messages?.map(message => <article key={message.id}>
+              <strong>{message.sender}</strong> <time dateTime={message.createdAt}>{time(message.createdAt)}</time>
+              <p>{message.body}</p>
+            </article>)}
+            {role === 'CUSTOMER' && detail.status === 'CLOSED' && <ReviewPanel key={detail.id} kind="tickets" id={detail.id} />}
+          </div>
+          {role !== 'SUPPORT_MANAGER' && detail.status !== 'CLOSED' && <div className="support-compose">
+            <Form name="support-reply" form={replyForm} layout="vertical" onFinish={values => submit('messages', values)}>
+              <Form.Item label="Tin nhắn" name="text" rules={[{ required: true, whitespace: true }]}>
+                <Input.TextArea maxLength={4000} autoSize={{ minRows: 1, maxRows: 3 }} />
+              </Form.Item>
+              <Space wrap>
+                <Button type="primary" htmlType="submit" loading={busy}>Gửi tin nhắn</Button>
+                {role === 'CUSTOMER' && detail.status === 'RESOLVED' && <>
+                  <Button disabled={busy} onClick={() => void submit('reopen')}>Yêu cầu xử lý lại</Button>
+                  <Popconfirm title="Xác nhận đã giải quyết yêu cầu?" onConfirm={() => submit('close')} okText="Xác nhận" cancelText="Quay lại">
+                    <Button disabled={busy}>Xác nhận đóng</Button>
+                  </Popconfirm>
+                </>}
+              </Space>
+            </Form>
+          </div>}
+        </>}
+      </section>
+      {role !== 'CUSTOMER' && <aside className="support-details" aria-label="Chi tiết yêu cầu">
+        {history ?? <p>Chưa chọn yêu cầu.</p>}
+      </aside>}
+    </div>}
+    <Drawer open={showDetails && Boolean(detail)} title="Chi tiết yêu cầu" width="min(540px, 100vw)" onClose={() => setShowDetails(false)}>
+      {history}
+    </Drawer>
+    <Modal open={creating} title="Tạo yêu cầu hỗ trợ" width={600} footer={null} closable={!busy}
+      onCancel={() => setCreating(false)}>
+      <Form form={createForm} layout="vertical" onFinish={input => run(async () => {
+        const ticket = await writeCrm<Ticket>('POST', endpoint, input);
+        setList(await getCrm(endpoint));
+        await readTicket(ticket.id);
+        setGroup('all');
+        setStatusFilter(undefined);
+        createForm.resetFields();
+        setCreating(false);
+      })}>
+        <Form.Item label="Chủ đề" name="subject" rules={[{ required: true, whitespace: true }]}><Input maxLength={160} /></Form.Item>
+        <Form.Item label="Nhóm yêu cầu" name="category" rules={[{ required: true, whitespace: true }]}><Input maxLength={80} /></Form.Item>
+        <Form.Item label="Đơn liên quan" name="orderId">
+          <Select allowClear placeholder="Có thể bỏ trống" options={orders.map(order => ({ value: order.id, label: 'Đơn ' + order.id.slice(0, 8) }))} />
+        </Form.Item>
+        <Form.Item label="Nội dung yêu cầu" name="message" rules={[{ required: true, whitespace: true }]}><Input.TextArea maxLength={4000} /></Form.Item>
+        {error && <Alert type="error" title={error} />}
+        <Button type="primary" htmlType="submit" loading={busy}>Gửi yêu cầu</Button>
+      </Form>
+    </Modal>
+    <Modal open={resolving && Boolean(canResolve)} title="Ghi kết quả giải quyết" footer={null} closable={!busy}
+      onCancel={() => setResolving(false)}>
+      <Form name="support-resolution" form={resolutionForm} layout="vertical" onFinish={values => submit('resolve', values)}>
+        <Form.Item label="Kết quả giải quyết" name="text" rules={[{ required: true, whitespace: true }]}>
+          <Input.TextArea maxLength={4000} />
+        </Form.Item>
+        {error && <Alert type="error" title={error} />}
+        <Button type="primary" htmlType="submit" loading={busy}>Lưu kết quả</Button>
+      </Form>
+    </Modal>
+    <Modal open={transferring && Boolean(canTransfer)} title="Chuyển giao yêu cầu"
+      onCancel={() => setTransferring(false)} onOk={() => submit('transfer', { recipientId: target })}
+      okText="Chuyển giao" cancelText="Hủy" confirmLoading={busy} okButtonProps={{ disabled: !target }}>
+      <Select virtual={false} aria-label="Nhân viên nhận bàn giao" value={target} onChange={setTarget} placeholder="Nhân viên nhận bàn giao"
+        style={{ width: '100%' }} options={recipients.filter(row => row.id !== detail?.assigneeId).map(row => ({
+          value: row.id, label: row.name + ' · ' + row.code,
+        }))} />
+      {error && <Alert type="error" title={error} />}
+    </Modal>
   </main>;
 }

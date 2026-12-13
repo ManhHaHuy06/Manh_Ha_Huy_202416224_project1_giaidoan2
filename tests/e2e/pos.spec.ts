@@ -26,7 +26,7 @@ test('F07 cashier issues guest invoices for cash and simulated transfer', async 
   await page.getByLabel('Tên đăng nhập').fill('cashier.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await page.getByRole('link', { name: 'Bán hàng tại quầy' }).click();
+  await page.getByRole('link', { name: 'Bán tại quầy' }).click();
   const select = page.getByRole('combobox', { name: 'Sản phẩm POS' });
   const add = async () => {
     await page.getByLabel('Tên, SKU hoặc mã vạch').fill(tag);

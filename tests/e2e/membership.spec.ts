@@ -17,7 +17,8 @@ test('F02 registers a member, edits own profile and saves an address', async ({ 
   await page.getByLabel('Số điện thoại').fill(phone);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name:'Đăng nhập' }).click();
-  await page.getByRole('link', { name:'Hồ sơ và địa chỉ' }).click();
+  await expect(page).toHaveURL(/\/danh-muc$/);
+  await page.goto('/hoi-vien');
   await expect(page.getByText(/Điểm khả dụng: 0/)).toBeVisible();
   await page.getByLabel('Email').fill('member@example.test');
   await page.getByRole('button', { name:'Lưu hồ sơ' }).click();
@@ -40,7 +41,7 @@ test('F02 manager creates and locks an inventory staff account', async ({ page }
   await page.getByLabel('Tên đăng nhập').fill('manager.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button', { name:'Đăng nhập' }).click();
-  await page.getByRole('link', { name:'Danh sách nhân viên' }).click();
+  await page.getByRole('link', { name:'Nhân viên' }).click();
   await page.getByRole('button', { name:'Thêm nhân viên' }).click();
   await page.getByLabel('Họ và tên').fill(name);
   await page.getByLabel('Tên đăng nhập nội bộ').fill('staff.' + suffix);

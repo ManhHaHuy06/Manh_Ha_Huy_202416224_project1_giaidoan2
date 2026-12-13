@@ -219,3 +219,10 @@ Sau mỗi nhóm Implement quan trọng, cập nhật bảng trạng thái với 
 - [Artifact Phase 0–2](../specs/ui-ux-redesign-v3/spec.md) ghi phạm vi, Clarify của chủ dự án, plan, checklist, task và đối chiếu ban đầu. Task đang xử lý là T002/T003. Còn phải đối chiếu các dòng action và kiểm chứng runtime trước khi đánh dấu Phase 0 hoàn tất.
 - CI #33 lỗi heading hóa đơn sau xác nhận tiền mặt, CI #34 thành công ở commit chỉ thay tài liệu. Ca POS trên Compose local pass 3/3 baseline. Sau khi bổ sung assertion, local pass 1/1 với POST cash trả 201 và invoiceId, GET cùng lần thu trả COMPLETED/PAID cùng invoiceId, heading hóa đơn và trạng thái hiển thị đúng. Trace ngoài Git tại `%TEMP%/crm-v3-pos-verification`. Nguyên nhân lần #33 chưa tái hiện. Không coi phép thử thành công là bản sửa.
 - Tiếp tục hoàn tất T002/T003 và giữ thứ tự Phase 1 shell, Phase 2 Helpdesk. Cổng chủ dự án nghiệm thu trực tiếp vẫn áp dụng. Backend, main và F11 ngoài phạm vi.
+
+### Checkpoint mã nguồn Phase 1–2
+
+- Shell đã dùng các workspace thực sau xác minh landing. Sidebar trắng 216px, menu theo vai trò, storefront và điều hướng tài khoản. Playwright đã kiểm tra sáu điểm đến, URL landing cũ, từ chối route sai quyền, đổi mật khẩu và đăng xuất. Ảnh shell ở `%TEMP%/crm-v3-shell-screenshots` tại 1440/1366/1280.
+- Helpdesk đã triển khai workspace theo ba vai trò với vùng cuộn riêng, drawer chi tiết, modal tạo/resolve/transfer và dọn lựa chọn/draft khi mất quyền qua polling. Ảnh tại `%TEMP%/crm-v3-helpdesk-screenshots`. Giữ các bảng hiện có cho tra cứu/phản hồi.
+- Lint toàn repo, Compose build web và Jest 67/67, Vitest 2/2 đã chạy. Đợt Chromium đầu sau sửa Helpdesk pass 20/21, phát hiện hai form dùng trùng ID khiến label kết quả mơ hồ, đã đặt tên form riêng. Đang chạy lại suite trên bản Compose mới. CI #36 ở SHA `1191969` đã thành công với assertion POS bổ sung.
+- Dữ liệu ảnh là demo. Không có thay đổi backend, schema hay API trong nhóm này. Bước tiếp theo là chốt kết quả suite, kiểm tra thao tác chuyển giao, cập nhật Converge và bằng chứng, rồi dừng trước Phase 3 để chủ dự án rà soát.

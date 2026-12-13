@@ -1,10 +1,9 @@
-import { Alert, Button, Form, Input, Spin, Tag } from 'antd';
+import { Alert, Button, Form, Input, Spin } from 'antd';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
-import { Account, auth, isUnauthenticated, messageFor, Portal } from './api';
+import { auth, isUnauthenticated, messageFor, Portal } from './api';
 
-import { useSessionActivity } from './useSessionActivity';
-import { links, ProtectedWorkspace, StorefrontShell, WorkspaceShell } from './WorkspaceShell';
+import { ProtectedWorkspace, StorefrontShell, workspaceHome } from './WorkspaceShell';
 
 const OperationalReports = lazy(() => import('./OperationalReports').then(module => ({ default: module.OperationalReports })));
 const Inventory = lazy(() => import('./Inventory').then(module => ({ default: module.Inventory })));
@@ -26,15 +25,6 @@ const OrderDetail = lazy(() => import('./Sales').then(module => ({ default: modu
 const LoyaltyPage = lazy(() => import('./Sales').then(module => ({ default: module.LoyaltyPage })));
 
 const PromotionPreview = lazy(() => import('./Promotion').then(module => ({ default: module.PromotionPreview })));
-
-const destinations: Record<string, string> = {
-  CUSTOMER: 'Mua sắm',
-  SUPPORT_STAFF: 'Chăm sóc khách hàng',
-  SUPPORT_MANAGER: 'Quản lý',
-  DELIVERY_STAFF: 'Giao hàng',
-  CASHIER: 'Bán hàng tại quầy',
-  INVENTORY_STAFF: 'Quản lý hàng hóa',
-};
 
 function portalFor(role: string): Portal { return role === 'CUSTOMER' ? 'customer' : 'staff'; }
 function loginPath(portal: Portal) { return portal === 'customer' ? '/dang-nhap' : '/noi-bo/dang-nhap'; }
@@ -92,72 +82,33 @@ function Login({ portal }: { portal: Portal }) {
 function Landing() {
   const { role = '' } = useParams<{ role: string }>();
   const navigate = useNavigate();
-  const [account, setAccount] = useState<Account>();
-  const [error, setError] = useState('');
-  const [changing, setChanging] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<{ role: string; message: string }>();
   const login = loginPath(portalFor(role));
 
   useEffect(() => {
     let active = true;
-    setAccount(undefined);
-    setError('');
-    void auth.landing(role).then(value => { if (active) setAccount(value); })
-      .catch(cause => {
-        if (!active) return;
-        if (isUnauthenticated(cause)) navigate(login, { replace: true });
-        else setError(messageFor(cause));
-      });
+    void auth.landing(role).then(account => {
+      if (!active) return;
+      if (account.role !== role || !Object.hasOwn(workspaceHome, account.role)) {
+        setFailure({ role, message: 'Tài khoản hiện tại không được phép mở trang này.' });
+        return;
+      }
+      navigate(workspaceHome[account.role], { replace: true });
+    }).catch(cause => {
+      if (!active) return;
+      if (isUnauthenticated(cause)) navigate(login, { replace: true });
+      else setFailure({ role, message: messageFor(cause) });
+    });
     return () => { active = false; };
   }, [role, login, navigate]);
 
-  useSessionActivity(Boolean(account), login);
-
-  async function action(run: () => Promise<void>) {
-    setError('');
-    setBusy(true);
-    try {
-      await run();
-      navigate(login, { replace: true });
-    } catch (cause) {
-      if (isUnauthenticated(cause)) navigate(login, { replace: true });
-      else setError(messageFor(cause));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const workspace = <main className="workspace landing-page">
-    <header className="workspace-header"><span className="brand-mark" aria-hidden="true">SC</span> Supermarket CRM</header>
-    <section className="workspace-content" aria-labelledby="landing-title">
-      <h1 id="landing-title">{destinations[role] ?? 'Khu vực tài khoản'}</h1>
-      {error && <Alert type="error" showIcon title={error} />}
-      {!account && !error && <Spin aria-label="Đang tải tài khoản" />}
-      {!account && error && <Link to={login}>Về trang đăng nhập</Link>}
-      {account && <>
-        <div className="identity"><strong>{account.name}</strong><Tag color="green">{destinations[account.role]}</Tag></div>
-        <nav className="landing-links" aria-label="Lối tắt nghiệp vụ">
-          {(links[account.role] ?? []).map(([to, title]) => <Link key={to} to={to}>{title}<span aria-hidden="true">→</span></Link>)}
-        </nav>
-        <div className="actions account-actions">
-          <Button onClick={() => setChanging(!changing)} disabled={busy}>{changing ? 'Đóng' : 'Đổi mật khẩu'}</Button>
-          <Button type="primary" onClick={() => void action(auth.logout)} loading={busy && !changing}>Đăng xuất</Button>
-        </div>
-        {changing && <Form className="password-form" layout="vertical" requiredMark={false}
-          onFinish={values => action(() => auth.changePassword(values))}>
-          <Form.Item name="currentPassword" label="Mật khẩu hiện tại" rules={[{ required: true }]}>
-            <Input.Password autoComplete="current-password" />
-          </Form.Item>
-          <Form.Item name="newPassword" label="Mật khẩu mới" extra="Sử dụng từ 15 đến 64 ký tự."
-            rules={[{ required: true }]}>
-            <Input.Password autoComplete="new-password" />
-          </Form.Item>
-          <Button htmlType="submit" type="primary" loading={busy}>Lưu mật khẩu</Button>
-        </Form>}
-      </>}
-    </section>
+  return <main className="access-state">
+    {failure?.role === role ? <>
+      <h1>Không thể mở khu vực làm việc</h1>
+      <Alert type="error" title={failure.message} showIcon />
+      <Link to={login}>Về trang đăng nhập</Link>
+    </> : <Spin aria-label="Đang tải tài khoản" />}
   </main>;
-  return account ? <WorkspaceShell account={account} landing>{workspace}</WorkspaceShell> : workspace;
 }
 
 export function App() {

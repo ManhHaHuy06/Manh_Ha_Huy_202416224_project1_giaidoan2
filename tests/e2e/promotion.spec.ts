@@ -22,7 +22,7 @@ test('F04 manager publishes a campaign and a member sees the real calculated dis
   await page.getByLabel('Tên đăng nhập').fill('manager.demo');
   await page.locator('input[autocomplete="current-password"]').fill(process.env.DEMO_PASSWORD!);
   await page.getByRole('button',{name:'Đăng nhập'}).click();
-  await page.getByRole('link',{name:'Quản lý khuyến mãi'}).click();
+  await page.getByRole('link',{name:'Khuyến mãi'}).click();
   await page.getByRole('button',{name:'Thêm chương trình'}).click();
   await page.getByLabel('Tên chương trình').fill(promoName);
   await page.getByLabel('Mức giảm cố định (VNĐ)').fill('2000');

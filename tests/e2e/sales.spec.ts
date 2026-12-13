@@ -35,7 +35,7 @@ test('F05 customer pays, cancels and sees the worker refund', async ({ page, req
   await page.getByLabel('Số điện thoại').fill(phone);
   await page.locator('input[autocomplete="current-password"]').fill(password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await expect(page.getByRole('link', { name: 'Giỏ hàng' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Giỏ hàng', exact: true })).toBeVisible();
   await page.goto('/danh-muc/' + product.id);
   await page.getByRole('button', { name: 'Thêm vào giỏ' }).click();
   await expect(page.getByText('Đã thêm ' + productName + ' vào giỏ.')).toBeVisible();
